@@ -38,6 +38,11 @@ const lessons=[
 {s:"Thank you for your help.",z:"謝謝你的幫忙。",c:"接受協助後表達感謝。",reply:"You're welcome.",key:"help"},
 {s:"Could you say that again?",z:"你可以再說一次嗎？",c:"沒聽清楚時可以使用。",reply:"Sure.",key:"again"},
 {s:"I have a reservation.",z:"我有預約。",c:"飯店、餐廳報到時使用。",reply:"May I have your name?",key:"reservation"}
+,{s:"I'd like to make an appointment.",z:"我想預約。",c:"預約看診、剪頭髮或安排服務時使用。",reply:"What day works for you?",key:"appointment"}
+,{s:"Do you accept credit cards?",z:"你們接受信用卡嗎？",c:"購物或結帳前確認付款方式。",reply:"Yes, we do.",key:"credit"}
+,{s:"Could I have the bill, please?",z:"麻煩請給我帳單。",c:"在餐廳用餐後，禮貌地請服務人員結帳。",reply:"Of course. I'll bring it right away.",key:"bill"}
+,{s:"I'm looking for the bus stop.",z:"我正在找公車站。",c:"在不熟悉的地方詢問公車站位置。",reply:"It's just around the corner.",key:"bus"}
+,{s:"I don't feel well.",z:"我覺得不太舒服。",c:"身體不舒服時，向身邊的人說明狀況。",reply:"Would you like me to get some help?",key:"well"}
 ];
 const $=id=>document.getElementById(id);
 let index=Math.floor(Date.now()/86400000)%lessons.length,current=lessons[index],results=[],practiced=false;
