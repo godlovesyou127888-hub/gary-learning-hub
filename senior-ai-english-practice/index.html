@@ -6,7 +6,25 @@
 <script>
 const $=x=>document.getElementById(x);let turns=[],lastBot="";
 const openers={餐廳:"Hello. Are you ready to order?",飯店:"Welcome. Do you have a reservation?",機場:"May I see your passport, please?",購物:"Hello. Can I help you?",日常問候:"Hello! How are you today?"};
-function botFor(s,t){t=t.toLowerCase();if(s==="餐廳"){if(t.includes("water"))return "Certainly. Would you like anything else?";if(t.includes("like")||t.includes("order"))return "Great choice. Anything to drink?";return "Please tell me what you would like."}if(s==="飯店"){if(t.includes("reservation"))return "Thank you. May I have your name?";if(t.includes("key"))return "Certainly. Here is your room key.";return "How can I help you with your stay?"}if(s==="機場"){if(t.includes("passport"))return "Thank you. Do you have any bags to check?";if(t.includes("gate"))return "Your gate is shown on your boarding pass.";return "Please tell me what you need at the airport."}if(s==="購物"){if(t.includes("price")||t.includes("much"))return "It is twenty dollars.";if(t.includes("size"))return "Yes, we have a larger size.";return "What are you looking for?"}return t.includes("fine")||t.includes("good")?"I'm glad to hear that. What are you doing today?":"Nice to talk with you. Please tell me more."}
+function botFor(s,t){
+ const q=t.trim().toLowerCase().replace(/[’']/g,"'");
+ if(s==="餐廳"){
+  if(/\b(no thanks|nothing else|that's all|that is all|i don't need anything else|i do not need anything else|no, thank you)\b/.test(q))return "Of course. Enjoy your meal!";
+  if(/\bwater\b/.test(q)){
+   const natural=/\b(i would like|i'd like|could i have|may i have|i want)\b/.test(q);
+   if(!natural)return "A more natural way to say that is: “I would like some water, please.” Certainly. Would you like anything else?";
+   return "Certainly. Would you like anything else?";
+  }
+  if(/\b(yes|please|something else|also)\b/.test(q))return "Certainly. What else would you like?";
+  if(/\b(i would like|i'd like|i want|could i have|may i have|order)\b/.test(q))return "Certainly. Would you like anything to drink?";
+  if(/\b(check|bill|pay)\b/.test(q))return "Certainly. I'll bring you the bill.";
+  return "What would you like to order? You can say, “I would like some water, please.”";
+ }
+ if(s==="飯店"){if(q.includes("reservation"))return "Thank you. May I have your name?";if(q.includes("key"))return "Certainly. Here is your room key.";return "How can I help you with your stay?";}
+ if(s==="機場"){if(q.includes("passport"))return "Thank you. Do you have any bags to check?";if(q.includes("gate"))return "Your gate is shown on your boarding pass.";return "Please tell me what you need at the airport.";}
+ if(s==="購物"){if(q.includes("price")||q.includes("much"))return "It is twenty dollars.";if(q.includes("size"))return "Yes, we have a larger size.";return "What are you looking for?";}
+ return q.includes("fine")||q.includes("good")?"I'm glad to hear that. What are you doing today?":"Nice to talk with you. Please tell me more.";
+}
 function add(role,text){turns.push({role,text});$("chat").innerHTML=turns.map(x=>'<div class="phrase"><b>'+x.role+'</b><br>'+x.text+'</div>').join("");}
 $("start").onclick=()=>{turns=[];lastBot=openers[$("scene").value];add("AI Coach",lastBot)};$("send").onclick=()=>{const t=$("input").value.trim();if(!t)return;add("You",t);lastBot=botFor($("scene").value,t);add("AI Coach",lastBot);$("input").value="";let h=JSON.parse(localStorage.getItem("senior-ai-practice-history-v1")||"[]");h.unshift({date:new Date().toISOString(),scene:$("scene").value,turns:turns.length});localStorage.setItem("senior-ai-practice-history-v1",JSON.stringify(h.slice(0,20)));show()};$("listen").onclick=()=>{if(!lastBot)return;const u=new SpeechSynthesisUtterance(lastBot);u.lang="en-US";u.rate=.6;speechSynthesis.cancel();speechSynthesis.speak(u)};function show(){const h=JSON.parse(localStorage.getItem("senior-ai-practice-history-v1")||"[]");$("history").innerHTML=h.length?h.map(x=>'<p>'+new Date(x.date).toLocaleString()+'｜'+x.scene+'｜'+x.turns+' turns</p>').join(""):"尚無紀錄。"}show();
 </script></main></body></html>
