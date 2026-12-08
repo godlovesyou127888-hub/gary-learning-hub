@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gary Learning Hub｜5大產品入口</title>
+<title>Gary Learning Hub｜英文診斷、檢定備考、樂齡英文與教師 AI 工具</title>
+<meta name="description" content="國小英文老師 Gary 親手打造的 100 個學習網站：成人英文卡關診斷、TOEIC、IELTS、樂齡英文、教師 AI 工具與雙語聖經。先選目標，再開始練習。">
+<meta name="theme-color" content="#496965">
+<link rel="canonical" href="https://gary-learning-hub.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gary Learning Hub">
+<meta property="og:title" content="Gary Learning Hub｜5 大學習主線，100 個學習網站">
+<meta property="og:description" content="成人英文診斷、TOEIC、IELTS、樂齡英文、教師 AI 工具與雙語聖經。先選目標，再開始練習。">
+<meta property="og:url" content="https://gary-learning-hub.onrender.com/">
+<meta property="og:image" content="https://gary-learning-hub.onrender.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23496965'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#f6f4ee;--card:#fffdf8;--text:#314247;--muted:#687b80;--line:#dce7e2;--accent:#648f8a;--accent2:#87aaa5;--soft:#eef6f3;--warn:#9a6b3d}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",Arial,sans-serif;background:var(--bg);color:var(--text)}
@@ -16,16 +30,27 @@ input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:12
 h2{font-size:19px;margin:0 0 8px;line-height:1.35}.desc{color:var(--muted);line-height:1.65;flex:1}.actions{display:flex;gap:9px;margin-top:14px}
 a.btn,button.btn{display:inline-block;text-decoration:none;border:0;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white}.disabled{background:#f3f4f6;color:#9ca3af;cursor:not-allowed}
 .product-gateway{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0 26px}.product-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 26px rgba(74,103,100,.08);display:flex;flex-direction:column}.product-card h2{font-size:24px;margin:0 0 8px}.product-card p{color:var(--muted);line-height:1.65;flex:1}.product-card .actions{flex-wrap:wrap}.product-kicker{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}.section{margin-top:42px}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 22px rgba(74,103,100,.05)}.note{color:var(--muted);font-size:14px;line-height:1.7}form{display:grid;gap:10px;max-width:720px}
-footer{padding:28px 18px 50px;color:var(--muted);text-align:center}@media(max-width:700px){.dashboard{grid-template-columns:1fr}.controls{padding:10px 12px}.controls>*{width:100%;min-width:0}header{padding-top:24px}main{padding:18px 12px 44px}.card{min-height:auto}}
+footer{padding:28px 18px 50px;color:var(--muted);text-align:center}
+.secondary{background:#fff;color:#3f625e;border:1px solid var(--line)!important}.secondary:hover{background:var(--soft)}.primary:hover{filter:brightness(1.06)}
+a.btn,button.btn,.chip{min-height:44px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f0b35b;outline-offset:2px}
+.badge{display:inline-block;margin-bottom:10px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-size:12px;letter-spacing:.06em}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.jump a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}.jump a:hover{background:rgba(255,255,255,.14)}
+.lead a{color:#fff}
+.status.test{background:#fff7ed;color:var(--warn)}.status.old{background:#f1f1f1;color:#6b7280}.status.limited{background:#f3eefc;color:#6b4fa0}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+details.panel summary{cursor:pointer;font-weight:800;font-size:19px}details.panel[open] summary{margin-bottom:8px}
+#directory{scroll-margin-top:8px}
+@media(max-width:700px){.dashboard{grid-template-columns:1fr}.controls{padding:10px 12px}.controls>*{width:100%;min-width:0}header{padding:24px 16px 28px}main{padding:18px 12px 44px}.card{min-height:auto}.toolbar{position:static}.dashboard .metric{padding:14px 18px}.dashboard .metric b{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div style="display:inline-block;margin-bottom:10px;padding:6px 10px;border-radius:999px;background:#1f2937;border:1px solid #374151;font-size:12px;">PRODUCT HUB</div><h1>Gary Learning Hub</h1><p class="lead">從「100 個網站」進入「5 大產品主線」｜先選目標，再進工具；完整網站目錄保留在第二層。</p></div></header>
-<div class="toolbar"><div class="wrap"><div class="controls"><input id="q" type="search" placeholder="搜尋：樂齡、TOEIC、Jasper、AI…"><select id="cat"><option value="">全部分類</option></select><select id="state"><option value="">全部存取</option><option value="public">一般開啟</option><option value="limited">限定／私人</option></select><select id="sort"><option value="original">建議順序</option><option value="category">依分類</option><option value="name">依名稱</option></select></div><div class="stats wrap" id="stats"></div></div></div>
+<header><div class="wrap"><div class="badge">GARY LEARNING HUB</div><h1>Gary Learning Hub</h1><p class="lead">一位國小英文老師，<a href="/100-sites-story/">3.5 個月親手架出 100 個學習網站</a>。<br>先選你的目標，再開始練習。</p><nav class="jump" aria-label="快速前往"><a href="#products">5 大學習主線</a><a href="#directory">完整工具目錄</a><a href="#contact">聯絡 Gary</a></nav></div></header>
 <main class="wrap">
-<section class="panel" style="margin-bottom:18px">
-<h2 style="margin-top:0;font-size:26px">先選一條產品主線</h2>
-<p class="note" style="font-size:16px">首頁只保留真正需要做決策的入口。個別練習站、學生案例站與實驗工具仍保留，但降到下方「完整工具目錄」。</p>
+<section class="panel" id="products" style="margin-bottom:18px">
+<h2 style="margin-top:0;font-size:26px">先選一條學習主線</h2>
+<p class="note" style="font-size:16px">依你的目標選一個入口開始。每條主線都從診斷出發，再安排練習與後續方案；個別練習站與學生專屬網站收在下方「完整工具目錄」。</p>
 <div class="product-gateway">
   <article class="product-card"><div class="product-kicker">01｜DIAGNOSE</div><h2>成人英文診斷</h2><p>先找出英文長期卡關的真正原因，再決定 90 天行動與商務／口說訓練。</p><p class="note"><b>路徑：</b>診斷 → 瓶頸處方 → Gary 教練完整診斷 → 個人化方案</p><div class="actions"><a class="btn primary" href="/english-stuck-diagnosis/">開始英文卡關診斷</a></div></article>
   <article class="product-card"><div class="product-kicker">02｜TOEIC</div><h2>TOEIC</h2><p>從弱點診斷、錯題分析到 90-Day Plan、Part 5–7、聽力與模考，集中走同一條提分路徑。</p><p class="note"><b>路徑：</b>診斷／模考 → 90-Day 處方 → Gary 高分策略診斷 → 提分方案</p><div class="actions"><a class="btn primary" href="/tpass-toeic-command-center/">進入 TOEIC 總站</a></div></article>
@@ -35,13 +60,14 @@ footer{padding:28px 18px 50px;color:var(--muted);text-align:center}@media(max-wi
 </div>
 <p><a class="btn secondary" href="/100-sites-story/">沒有不可能｜3.5 個月架出 100 站</a> <a class="btn secondary" href="/roadmap/">查看 Master Roadmap</a> <a class="btn secondary" href="https://github.com/godlovesyou127888-hub/gary-learning-hub/blob/main/PRODUCT_GOVERNANCE_V1.md" target="_blank" rel="noopener">查看 100站產品治理表 V1</a></p>
 </section>
-<section class="dashboard"><div class="metric"><b>5</b><span>核心產品入口</span></div><div class="metric"><b>100</b><span>Roadmap 治理項目（#2 未使用）</span></div><div class="metric"><b>4</b><span>治理判定：保留／整併／升級／封存</span></div></section>
-<section class="panel" style="margin-bottom:16px"><h2 style="margin-top:0">完整工具目錄｜第二層</h2><p class="note" style="font-size:16px">只有在你已知道要找哪個工具、學生或練習模組時才使用下方目錄。首頁主決策不再以網站數量為中心。</p><div id="quick" class="quick"></div></section>
+<section class="dashboard" aria-label="網站概況"><div class="metric"><b>5</b><span>學習主線</span></div><div class="metric"><b id="m-total">—</b><span>目錄中的學習網站與工具</span></div><div class="metric"><b id="m-cats">—</b><span>主題分類</span></div></section>
+<section class="panel" id="directory" style="margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0"><h2 style="margin-top:0">完整工具目錄</h2><p class="note" style="font-size:16px">已經知道要找哪個練習站、學生專屬網站或教師工具時，用這裡搜尋或依分類篩選。</p><div id="quick" class="quick" role="group" aria-label="依分類篩選"></div></section>
+<div class="toolbar" style="margin-bottom:16px"><div class="controls"><label class="sr-only" for="q">搜尋網站</label><input id="q" type="search" placeholder="搜尋：樂齡、TOEIC、Jasper、AI…"><label class="sr-only" for="cat">分類</label><select id="cat"><option value="">全部分類</option></select><label class="sr-only" for="state">存取方式</label><select id="state"><option value="">全部存取</option><option value="public">一般開啟</option><option value="limited">限定／私人</option></select><label class="sr-only" for="sort">排序</label><select id="sort"><option value="original">建議順序</option><option value="category">依分類</option><option value="name">依名稱</option></select></div><div class="stats" id="stats" aria-live="polite"></div></div>
 <div id="grid" class="grid"></div>
-<section class="section panel"><h2>中央入口規則</h2><p class="note">① Gary Learning Hub 是唯一總入口。② 新網站只在這裡新增一次。③ 子網站只保留「回 Hub／聯絡站長／核心功能」。④ 舊版網站保留但清楚標示，避免和正式版本混淆。</p></section>
+<details class="section panel"><summary>站務說明｜中央入口規則</summary><p class="note">① Gary Learning Hub 是唯一總入口。② 新網站只在這裡新增一次。③ 子網站只保留「回 Hub／聯絡站長／核心功能」。④ 舊版網站保留但清楚標示，避免和正式版本混淆。</p></details>
 <section class="section panel" id="contact"><h2>聯絡站長</h2><p class="note">為避免舊版 FormSubmit 產生空白或重複郵件，Gary Learning Hub 首頁已停用外部表單。需要聯絡站長時，請直接使用 Email。</p><p><a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=godlovesyou127888@gmail.com&su=Gary%20Learning%20Hub%20%E8%81%AF%E7%B5%A1%E7%AB%99%E9%95%B7" target="_blank" rel="noopener">開啟 Gmail 聯絡站長</a></p><p class="note">若未登入 Gmail，會先進入 Google 登入頁。也可直接寄到：godlovesyou127888@gmail.com</p></section>
 </main>
-<footer>Gary Learning Hub｜5大產品入口＋100站治理｜V3</footer>
+<footer>Gary Learning Hub｜5 大學習主線＋完整工具目錄｜首頁 V3.1</footer>
 <script>
 const sites=[
 {"name":"雅思學術組小作文電子書｜Task 1 Band 7","category":"IELTS","audience":"雅思學術組寫作考生","desc":"免費原創教學電子書：六大題型、四段式架構、20 分鐘 SOP、範例與自我檢查；可列印或儲存 PDF。","url":"https://gary-learning-hub.onrender.com/ielts-task1-ebook/","status":"已建立網站"},
@@ -170,10 +196,12 @@ const categories=[...new Set(sites.map(x=>x.category))].sort();
 categories.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;cat.appendChild(o)});
 ["全部",...categories].forEach(c=>{const b=document.createElement("button");b.className="chip"+(c==="全部"?" active":"");b.textContent=c==="全部"?"全部 "+sites.length:c+" "+sites.filter(x=>x.category===c).length;b.onclick=()=>{cat.value=c==="全部"?"":c;[...quick.children].forEach(x=>x.classList.remove("active"));b.classList.add("active");draw()};quick.appendChild(b)});
 function isLimited(s){return /限定|私人/.test(s.status)}
+function statusClass(s){if(isLimited(s))return "limited";if(/舊版/.test(s.status))return "old";if(/測試|QA|待/.test(s.status))return "test";return ""}
+document.getElementById("m-total").textContent=sites.length;document.getElementById("m-cats").textContent=categories.length;
 function draw(){const keyword=q.value.trim().toLowerCase();let filtered=sites.filter(s=>{const hit=[s.name,s.category,s.audience,s.desc,s.status].join(" ").toLowerCase().includes(keyword);const hitCat=!cat.value||s.category===cat.value;const hitState=!state.value||(state.value==="limited"?isLimited(s):!isLimited(s));return hit&&hitCat&&hitState});
 if(sort.value==="category")filtered.sort((a,b)=>a.category.localeCompare(b.category,"zh-Hant")||a.name.localeCompare(b.name,"zh-Hant"));if(sort.value==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
-grid.innerHTML="";filtered.forEach(s=>{const article=document.createElement("article");article.className="card";const limited=isLimited(s);const button=`<a class="btn primary" href="${s.url}" target="_blank" rel="noopener">${limited?"進入限定網站":"進入網站"}</a>`;article.innerHTML=`<div class="meta"><span class="tag">${s.category}</span><span class="tag">${s.audience}</span><span class="tag status">${s.status}</span></div><h2>${s.name}</h2><div class="desc">${s.desc}</div><div class="actions">${button}</div>`;grid.appendChild(article)});
-const limitedCount=sites.filter(isLimited).length;stats.textContent=`完整工具目錄 ${sites.length} 個入口（含延伸／測試／案例）｜${categories.length} 個分類｜限定／私人 ${limitedCount} 站｜目前顯示 ${filtered.length} 站｜主產品決策請使用上方 5 大入口`}
+grid.innerHTML="";if(!filtered.length){grid.innerHTML='<div class="empty">找不到符合的網站。試試其他關鍵字，或點「全部」重新瀏覽。</div>'}filtered.forEach(s=>{const article=document.createElement("article");article.className="card";const limited=isLimited(s);const button=`<a class="btn primary" href="${s.url}" target="_blank" rel="noopener">${limited?"進入限定網站":"進入網站"}</a>`;article.innerHTML=`<div class="meta"><span class="tag">${s.category}</span><span class="tag">${s.audience}</span><span class="tag status ${statusClass(s)}">${s.status}</span></div><h3 style="font-size:19px;margin:0 0 8px;line-height:1.35">${s.name}</h3><div class="desc">${s.desc}</div><div class="actions">${button}</div>`;grid.appendChild(article)});
+const limitedCount=sites.filter(isLimited).length;stats.textContent=`完整工具目錄 ${sites.length} 個入口（含延伸／測試／案例）｜${categories.length} 個分類｜限定／私人 ${limitedCount} 站｜目前顯示 ${filtered.length} 站`}
 [q,cat,state,sort].forEach(el=>el.addEventListener("input",draw));cat.addEventListener("change",()=>{[...quick.children].forEach(x=>x.classList.toggle("active",(cat.value===""&&x.textContent.startsWith("全部"))||x.textContent.startsWith(cat.value+" ")))});
 
 
