@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import pg from "pg";
 import crypto from "crypto";
+import { initRebuilt, registerRebuilt } from "./rebuilt.js";
 
 const { Pool } = pg;
 const app = express();
@@ -117,8 +118,9 @@ async function init(){
 }
 let dbReady=false;
 if(process.env.DATABASE_URL){
-  try{await init();dbReady=true;}catch(err){console.error("Database init failed",err);}
+  try{await init();await initRebuilt(pool);dbReady=true;}catch(err){console.error("Database init failed",err);}
 }
+registerRebuilt(app,pool,()=>dbReady);
 app.get("/health",(req,res)=>res.json({ok:true,database:dbReady?"ready":"not_configured"}));
 
 app.post("/api/submissions", async (req,res)=>{
