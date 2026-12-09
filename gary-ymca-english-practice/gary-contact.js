@@ -12,7 +12,7 @@ export function buildPayload(config, fields, source) {
   let sourceURL = config.url;
   try { const u = new URL(source); if (u.origin === new URL(config.url).origin) sourceURL = u.origin + u.pathname; } catch {}
   return {name, email, _replyto: email, message, website: config.title, source_url: sourceURL,
-    _subject: `${config.title}｜聯絡站長`, _url: config.url + '/contact.html', _template: 'table', _honey: ''};
+    _subject: `${config.title}｜聯絡站長`, _url: config.url + 'contact.html', _template: 'table', _honey: ''};
 }
 
 export async function submitContact(payload, invoke = fetch, timeoutMs = 25000) {
