@@ -116,12 +116,13 @@ async function init(){
     console.log("Conversion V1 DB self-test already present",existingTest.rows[0].n);
   }
 }
-let dbReady=false;
+let dbReady=false,rebuiltReady=false,rebuiltError=null;
 if(process.env.DATABASE_URL){
-  try{await init();await initRebuilt(pool);dbReady=true;}catch(err){console.error("Database init failed",err);}
+  try{await init();dbReady=true;}catch(err){console.error("Database init failed",err);}
+  if(dbReady){try{await initRebuilt(pool);rebuiltReady=true;}catch(err){rebuiltError=String(err?.message||err).slice(0,200);console.error("Rebuilt sites init failed",err);}}
 }
-registerRebuilt(app,pool,()=>dbReady);
-app.get("/health",(req,res)=>res.json({ok:true,database:dbReady?"ready":"not_configured"}));
+registerRebuilt(app,pool,()=>rebuiltReady);
+app.get("/health",(req,res)=>res.json({ok:true,database:!process.env.DATABASE_URL?"not_configured":dbReady?"ready":"init_failed",rebuilt:rebuiltReady?"ready":(rebuiltError?"init_failed":"waiting")}));
 
 app.post("/api/submissions", async (req,res)=>{
   if(!dbReady)return res.status(503).json({ok:false,error:"database_not_configured"});
