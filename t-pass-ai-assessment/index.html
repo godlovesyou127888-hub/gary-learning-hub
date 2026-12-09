@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Gary T-PASS｜多益學習瓶頸診斷</title>
+<meta name="description" content="免費 8–12 分鐘自評問卷，整理單字、文法、閱讀、聽力與應試策略，找出最值得先改善的三件事。">
+<meta name="theme-color" content="#496965">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dr. Gary T-PASS｜多益學習瓶頸診斷">
+<meta property="og:description" content="分數停滯，不一定是努力不夠。先找到卡關原因，再決定怎麼準備。">
+<meta property="og:url" content="https://gary-learning-hub.onrender.com/t-pass-ai-assessment/">
+<meta property="og:image" content="https://gary-learning-hub.onrender.com/assets/og-image.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="./">Dr. Gary T-PASS</a><nav class="topnav"><a href="#start">免費診斷</a><a href="report.html">我的報告</a><a href="/">Gary Learning Hub</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+<span class="pill">T-PASS 90 · 多益學習瓶頸初篩</span>
+<h1>先找到卡關原因，<br>再決定怎麼準備。</h1>
+<p>分數停滯，不一定是努力不夠。用一份自評問卷，整理你的單字、文法、閱讀、聽力與應試策略，找出最值得先改善的三件事。</p>
+<a class="btn light" href="#start">開始免費診斷</a>
+<p style="margin-top:12px;font-size:15px">約 8–12 分鐘 · 先看摘要，再選擇留下 Email 取得完整報告</p>
+</div></div>
+
+<main class="wrap">
+<form id="f" novalidate>
+<section class="card" id="start">
+<h2>01 基本目標</h2>
+<div class="fields">
+<label>姓名／暱稱<input id="name" autocomplete="name" placeholder="例：Gary" maxlength="60"></label>
+<label>每天可投入時間<select id="hours"><option value="0.5">30 分鐘</option><option value="1" selected>1 小時</option><option value="1.5">1.5 小時</option><option value="2">2 小時</option><option value="3">3 小時</option></select></label>
+<label>目前 TOEIC 分數<input id="current" type="number" min="10" max="990" inputmode="numeric" placeholder="例：550"></label>
+<label>目標分數<input id="target" type="number" min="10" max="990" inputmode="numeric" placeholder="例：750"></label>
+<label>最近一次模考／正式成績<input id="recent" type="number" min="10" max="990" inputmode="numeric" placeholder="選填"></label>
+<label>預計考試日期<input id="examDate" type="date"></label>
+</div>
+</section>
+
+<section class="card">
+<h2>02 目前自信程度</h2>
+<p class="note">1 分很沒把握，10 分很有把握。</p>
+<div class="range-row"><label for="confListening">聽力</label><output id="o-confListening">5 分</output><input id="confListening" type="range" min="1" max="10" value="5" style="grid-column:1/-1"></div>
+<div class="range-row"><label for="confReading">閱讀</label><output id="o-confReading">5 分</output><input id="confReading" type="range" min="1" max="10" value="5" style="grid-column:1/-1"></div>
+</section>
+
+<section class="card">
+<h2>03 五個卡關面向</h2>
+<p class="note">1 分不太困難，10 分非常困難。</p>
+<div id="diffs"></div>
+</section>
+
+<div class="progress no-print"><div class="bar"><i id="bar"></i></div><p class="note" id="count" style="margin:6px 0 0">已回答 0 / 15 題</p></div>
+<section class="card">
+<h2>04 最近的準備狀況</h2>
+<p class="note">每一題選 1（很不像我）到 10（非常像我）。</p>
+<div id="qs"></div>
+<button class="btn primary" type="submit" style="margin-top:12px;width:100%">查看免費診斷摘要</button>
+<p class="status err hidden" id="formErr" role="alert"></p>
+</section>
+</form>
+
+<section id="summary" class="hidden">
+<div class="card"><h2>你的診斷摘要</h2>
+<p class="note" style="margin:0">主要瓶頸</p><div class="big" id="sumPrimary"></div>
+<p id="sumGap" style="margin:4px 0 0"></p></div>
+<div class="card" id="saveCard"><h2>保存並查看完整報告</h2>
+<p class="note">完整報告包含五個面向分析、三個優先行動與每日時間分配，會寄一份到你的 Email，也可以用連結再次查看。</p>
+<div class="fields"><label>姓名<input id="saveName" autocomplete="name" maxlength="60"></label><label>Email<input id="saveEmail" type="email" autocomplete="email" maxlength="200"></label></div>
+<label class="check"><input type="checkbox" id="consent">我同意使用本次填寫的姓名、Email 與問卷回答，產生並保存診斷報告，並寄送給我與 Gary 教練。</label>
+<label class="check"><input type="checkbox" id="marketing">我也願意收到課程消息與學習建議（選填）。</label>
+<details style="margin-top:10px"><summary>資料使用說明</summary><p class="note" style="margin-top:8px">本服務由 Skywalker Co., Ltd. 神隊友有限公司提供。資料存放於 Gary Learning Hub 的資料庫，只用於產生與寄送你的報告、以及 Gary 教練回覆諮詢；只有另外勾選同意時才會收到課程消息。報告連結請勿轉傳。需要更正或刪除資料、撤回同意，請寫信到 godlovesyou127888@gmail.com。</p></details>
+<button class="btn primary" id="saveBtn" type="button" style="margin-top:14px;width:100%">保存並查看完整報告</button>
+<p class="status hidden" id="saveMsg" role="status"></p>
+</div>
+<div id="full"></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>本服務提供自評分析與規則式學習建議，不是 TOEIC 正式測驗，亦不保證提分。</p>
+<p>有問題隨時可以寫信問 Gary 教練：<a href="mailto:godlovesyou127888@gmail.com?subject=%5BT-PASS%20%E5%85%A5%E5%AD%B8%E8%A8%BA%E6%96%B7%5D%20%E6%88%91%E6%83%B3%E5%95%8F">godlovesyou127888@gmail.com</a></p>
+<p><a href="/tpass-toeic-command-center/">TOEIC 總站</a><a href="/">← Gary Learning Hub</a></p>
+<p>Skywalker Co., Ltd. 神隊友有限公司</p>
+</div></footer>
+
+<script src="report-core.js"></script>
+<script>
+const T = window.TPASS, $ = id => document.getElementById(id);
+$("diffs").innerHTML = T.DIMS.map(d => `<div class="range-row"><label for="d-${d.key}">${d.label}</label><output id="o-d-${d.key}">5 分</output><input id="d-${d.key}" type="range" min="1" max="10" value="5" style="grid-column:1/-1"></div>`).join("");
+$("qs").innerHTML = T.QUESTIONS.map((q, i) => `<fieldset class="q" style="border:0;margin:0;padding:14px 0;border-top:1px solid var(--line)"><legend style="padding:0"><p>Q${String(i + 1).padStart(2, "0")} ${q}</p></legend>
+  <div class="scale">${Array.from({ length: 10 }, (_, k) => `<label><input type="radio" name="q${i}" value="${k + 1}"><span>${k + 1}</span></label>`).join("")}</div>
+  <div class="ends"><span>1 很不像我</span><span>10 非常像我</span></div></fieldset>`).join("");
+document.querySelectorAll('input[type=range]').forEach(r => r.addEventListener("input", () => { $("o-" + r.id).textContent = r.value + " 分"; }));
+function answered() { return T.QUESTIONS.filter((_, i) => document.querySelector(`input[name=q${i}]:checked`)).length; }
+$("qs").addEventListener("change", () => { const n = answered(); $("count").textContent = `已回答 ${n} / 15 題`; $("bar").style.width = (n / 15 * 100) + "%"; saveDraft(); });
+function collect() {
+  return { name: $("name").value.trim(), hours: $("hours").value, current: $("current").value, target: $("target").value, recent: $("recent").value,
+    examDate: $("examDate").value, confListening: $("confListening").value, confReading: $("confReading").value,
+    difficulty: Object.fromEntries(T.DIMS.map(d => [d.key, $("d-" + d.key).value])),
+    items: T.QUESTIONS.map((_, i) => (document.querySelector(`input[name=q${i}]:checked`) || {}).value || null) };
+}
+function saveDraft() { try { localStorage.setItem("tpass_assess_draft", JSON.stringify(collect())); } catch {} }
+(function restore() { try { const a = JSON.parse(localStorage.getItem("tpass_assess_draft") || "null"); if (!a) return;
+  ["name", "hours", "current", "target", "recent", "examDate", "confListening", "confReading"].forEach(k => { if (a[k] != null) $(k).value = a[k]; });
+  T.DIMS.forEach(d => { if (a.difficulty?.[d.key]) $("d-" + d.key).value = a.difficulty[d.key]; });
+  (a.items || []).forEach((v, i) => { if (v) { const el = document.querySelector(`input[name=q${i}][value="${v}"]`); if (el) el.checked = true; } });
+  document.querySelectorAll('input[type=range]').forEach(r => $("o-" + r.id).textContent = r.value + " 分");
+  $("qs").dispatchEvent(new Event("change")); } catch {} })();
+["name", "hours", "current", "target", "recent", "examDate"].forEach(k => $(k).addEventListener("change", saveDraft));
+
+let answers = null, report = null;
+$("f").addEventListener("submit", e => {
+  e.preventDefault(); const a = collect(); const err = $("formErr");
+  const missing = a.items.findIndex(v => !v);
+  let msg = "";
+  if (!a.current || !a.target) msg = "請填寫目前分數與目標分數。";
+  else if (+a.current < 10 || +a.current > 990 || +a.target < 10 || +a.target > 990) msg = "分數請填 10–990。";
+  else if (missing >= 0) msg = `Q${String(missing + 1).padStart(2, "0")} 尚未作答。`;
+  if (msg) { err.textContent = msg; err.classList.remove("hidden"); if (missing >= 0 && a.current && a.target) document.querySelector(`input[name=q${missing}]`).closest("fieldset").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  err.classList.add("hidden");
+  answers = a; report = T.build(a);
+  $("sumPrimary").textContent = report.primary;
+  $("sumGap").textContent = `目前 ${a.current} 分，目標 ${a.target} 分。` + (report.gap ? `差距 ${report.gap} 分，` : "") + `每天可投入 ${report.minutes} 分鐘。`;
+  $("saveName").value = a.name;
+  $("summary").classList.remove("hidden"); $("full").innerHTML = ""; $("saveCard").classList.remove("hidden");
+  $("summary").scrollIntoView({ behavior: "smooth" });
+});
+
+$("saveBtn").addEventListener("click", async () => {
+  const name = $("saveName").value.trim(), email = $("saveEmail").value.trim(), msg = $("saveMsg");
+  const show = (t, bad) => { msg.textContent = t; msg.classList.remove("hidden"); msg.classList.toggle("err", !!bad); };
+  if (!name) return show("請填姓名。", true);
+  if (!$("saveEmail").checkValidity() || !email) return show("請填有效的 Email。", true);
+  if (!$("consent").checked) return show("請勾選同意資料使用，才能保存報告。", true);
+  $("saveBtn").disabled = true; show("保存中…");
+  try {
+    const r = await fetch(T.API + "/api/tpass-assessment/reports", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ student_name: name, student_email: email, consent: true, marketing_ok: $("marketing").checked, answers, report }) });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || "save_failed");
+    const url = `report.html?id=${j.report_id}&k=${j.view_token}`;
+    try { const list = JSON.parse(localStorage.getItem("tpass_reports") || "[]"); list.unshift({ url, primary: report.primary, at: new Date().toISOString() }); localStorage.setItem("tpass_reports", JSON.stringify(list.slice(0, 10))); localStorage.removeItem("tpass_assess_draft"); } catch {}
+    show(j.email_status === "sent" ? "已保存，報告連結也寄到你的 Email。" : "已保存。Email 這次沒有寄出，請用下方「報告連結」收藏，或寫信給 Gary 教練。");
+    $("full").innerHTML = `<div class="card"><p style="margin:0">報告連結：<a href="${url}">${location.origin}${location.pathname.replace(/index\.html$/, "")}${url}</a></p></div>` + T.renderFull(report, answers, name);
+  } catch (e) {
+    $("saveBtn").disabled = false;
+    show("目前無法保存（伺服器可能正在啟動，請 30 秒後再試）。你仍可以先看下方完整報告並列印保存。", true);
+    $("full").innerHTML = T.renderFull(report, answers, name) + `<p class="no-print"><button class="btn secondary" onclick="print()">列印／存成 PDF</button></p>`;
+  }
+});
+</script>
+</body>
+</html>

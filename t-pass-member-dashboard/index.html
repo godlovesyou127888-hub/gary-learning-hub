@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dr. Gary T-PASS Member Dashboard｜會員學習儀表板</title>
+<link rel="stylesheet" href="/t-pass-ai-assessment/style.css">
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:26px}
+.stat span{color:var(--muted);font-size:14px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.task input{transform:scale(1.4);margin:6px 4px 0}
+.task.done .t{text-decoration:line-through;color:var(--muted)}
+.task .d{color:var(--muted);font-size:15px}
+.week{font-weight:800;color:var(--accent);margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><span class="brand">Dr. Gary T-PASS｜會員</span><nav class="topnav"><a href="/t-pass-ai-assessment/">免費診斷</a><a href="/tpass-toeic-command-center/">TOEIC 總站</a></nav></div></header>
+<main class="wrap">
+<section class="card hidden" id="login">
+<h2>會員學習儀表板</h2>
+<p class="note">請輸入 Gary 教練給你的會員代碼，或直接打開教練傳給你的專屬連結。</p>
+<form id="codeForm"><label>會員代碼<input id="code" autocomplete="off" spellcheck="false"></label>
+<label class="check"><input type="checkbox" id="remember">在這台裝置記住我（公用電腦請不要勾選）</label>
+<button class="btn primary" style="margin-top:12px">進入儀表板</button></form>
+<p class="status err hidden" id="loginErr" role="alert"></p>
+</section>
+<div id="dash" class="hidden">
+<section class="card"><p class="note" style="margin:0" id="plan"></p><h2 id="hello" style="font-size:26px"></h2><p id="next" style="margin:0"></p><p class="note" id="coach" style="margin:8px 0 0"></p></section>
+<div class="stats" style="margin-bottom:16px">
+<div class="stat"><span>任務完成</span><b id="sDone">—</b></div>
+<div class="stat"><span>目前／目標分數</span><b id="sScore">—</b></div>
+<div class="stat"><span>距離考試</span><b id="sExam">—</b></div>
+</div>
+<section class="card"><h2>本期任務</h2><p class="note">完成一項就勾選，Gary 教練會看到你的進度。</p><div id="tasks"></div></section>
+<section class="card"><h2>模考紀錄</h2><div id="scores"></div></section>
+<section class="card"><h2>診斷報告</h2><div id="reports"></div></section>
+<section class="card"><h2>有問題嗎？</h2><p class="note">有問題隨時可以寫信問 Gary 教練。</p><a class="btn primary" id="mail" href="mailto:godlovesyou127888@gmail.com">寫信問 Gary 教練</a>
+<p style="margin-top:14px"><button class="btn secondary" id="logout" type="button">登出這台裝置</button></p></section>
+</div>
+</main>
+<footer><div class="wrap"><p>請勿把會員連結或代碼傳給他人。</p><p><a href="/">← Gary Learning Hub</a></p><p>Skywalker Co., Ltd. 神隊友有限公司</p></div></footer>
+<script src="/t-pass-ai-assessment/report-core.js"></script>
+<script>
+const T = window.TPASS, $ = id => document.getElementById(id), esc = T.esc;
+const KEY = "tpass_member_code";
+let code = new URLSearchParams(location.search).get("code");
+if (code) { history.replaceState(null, "", location.pathname); try { sessionStorage.setItem(KEY, code); } catch {} }
+code = code || (() => { try { return sessionStorage.getItem(KEY) || localStorage.getItem(KEY); } catch { return null; } })();
+
+async function load() {
+  if (!code) { $("login").classList.remove("hidden"); return; }
+  try {
+    const r = await fetch(`${T.API}/api/member/${encodeURIComponent(code)}`); const j = await r.json();
+    if (!j.ok) throw new Error(r.status === 404 ? "notfound" : "server");
+    render(j);
+  } catch (e) {
+    $("login").classList.remove("hidden"); $("dash").classList.add("hidden");
+    const m = $("loginErr"); m.classList.remove("hidden");
+    m.textContent = e.message === "notfound" ? "找不到這個會員代碼，請確認後再試，或寫信問 Gary 教練。" : "伺服器可能正在啟動，請 30 秒後重新整理。";
+    try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch {}
+    code = null;
+  }
+}
+function fmtDate(d) { return d ? new Date(d).toLocaleDateString("zh-TW") : "—"; }
+function render(j) {
+  const p = j.profile; $("login").classList.add("hidden"); $("dash").classList.remove("hidden");
+  $("plan").textContent = p.plan_name || "T-PASS 90"; $("hello").textContent = `${p.name}，歡迎回來`;
+  $("next").textContent = p.next_session ? "下次上課：" + new Date(p.next_session).toLocaleString("zh-TW", { dateStyle: "medium", timeStyle: "short" }) : "下次上課時間：等 Gary 教練安排";
+  $("coach").textContent = p.coach_note ? "教練的話：" + p.coach_note : "";
+  const done = j.tasks.filter(t => t.done).length; $("sDone").textContent = `${done} / ${j.tasks.length}`;
+  const last = j.scores.length ? j.scores[j.scores.length - 1].total : null;
+  $("sScore").textContent = `${last ?? p.current_score ?? "—"} / ${p.target_score ?? "—"}`;
+  if (p.exam_date) { const w = Math.round((new Date(p.exam_date) - new Date()) / 6048e5); $("sExam").textContent = w >= 0 ? `${w} 週` : "已考完"; } else $("sExam").textContent = "未設定";
+  let wk = null;
+  $("tasks").innerHTML = j.tasks.length ? j.tasks.map(t => {
+    const head = t.week !== wk ? `<div class="week">${t.week ? "第 " + t.week + " 週" : "其他"}</div>` : ""; wk = t.week;
+    return head + `<label class="task${t.done ? " done" : ""}"><input type="checkbox" data-id="${esc(t.task_id)}" ${t.done ? "checked" : ""}><span><span class="t">${esc(t.title)}</span>${t.detail ? `<br><span class="d">${esc(t.detail)}</span>` : ""}${t.link ? ` <a href="${esc(t.link)}">前往練習</a>` : ""}</span></label>`;
+  }).join("") : `<p class="note">Gary 教練還沒有安排任務。</p>`;
+  $("scores").innerHTML = j.scores.length ? `<table><tr><th>日期</th><th>類型</th><th>聽力</th><th>閱讀</th><th>總分</th></tr>${j.scores.map(s => `<tr><td>${fmtDate(s.taken_on)}</td><td>${esc(s.kind)}</td><td>${s.listening ?? "—"}</td><td>${s.reading ?? "—"}</td><td><b>${s.total ?? "—"}</b></td></tr>`).join("")}</table>` : `<p class="note">還沒有模考紀錄。完成模考後把分數告訴 Gary 教練，會記錄在這裡。</p>`;
+  $("reports").innerHTML = j.reports.length ? `<ul class="actions-list">${j.reports.map(r => `<li><a href="${esc(r.url)}">${fmtDate(r.created_at)}｜${esc(r.primary || "診斷報告")}</a></li>`).join("")}</ul>` : `<p class="note">用會員 Email 完成 <a href="/t-pass-ai-assessment/">T-PASS 入學診斷</a> 後，報告會出現在這裡。</p>`;
+  $("mail").href = "mailto:godlovesyou127888@gmail.com?subject=" + encodeURIComponent(`[T-PASS 會員] ${p.name} 我想問`);
+}
+$("tasks").addEventListener("change", async e => {
+  const cb = e.target; if (!cb.dataset.id) return; cb.disabled = true;
+  try {
+    const r = await fetch(`${T.API}/api/member/${encodeURIComponent(code)}/tasks/${cb.dataset.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ done: cb.checked }) });
+    if (!r.ok) throw 0; cb.closest(".task").classList.toggle("done", cb.checked);
+    const all = [...document.querySelectorAll("#tasks input")]; $("sDone").textContent = `${all.filter(x => x.checked).length} / ${all.length}`;
+  } catch { cb.checked = !cb.checked; alert("沒有存到，請稍後再試。"); } finally { cb.disabled = false; }
+});
+$("codeForm").addEventListener("submit", e => { e.preventDefault(); code = $("code").value.trim(); if (!code) return;
+  try { sessionStorage.setItem(KEY, code); if ($("remember").checked) localStorage.setItem(KEY, code); } catch {} $("loginErr").classList.add("hidden"); load(); });
+$("logout").addEventListener("click", () => { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch {} code = null; $("dash").classList.add("hidden"); $("login").classList.remove("hidden"); });
+load();
+</script>
+</body>
+</html>

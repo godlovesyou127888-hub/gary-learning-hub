@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>T-PASS 會員管理｜Gary 教練</title>
+<link rel="stylesheet" href="/t-pass-ai-assessment/style.css">
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>label{flex:1;min-width:140px}
+.small{font-size:14px;padding:6px 10px;min-height:36px}
+.link{word-break:break-all;background:var(--soft);padding:10px;border-radius:10px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><span class="brand">T-PASS 會員管理（教練用）</span><nav class="topnav"><a href="./">會員儀表板</a><a href="/">Hub</a></nav></div></header>
+<main class="wrap">
+<section class="card" id="auth"><h2>教練登入</h2><p class="note">輸入 Render 後端設定的 ADMIN_TOKEN。只存在這個分頁，關掉就會清除。</p>
+<form id="authForm" class="row"><label>ADMIN_TOKEN<input id="tok" type="password" autocomplete="off"></label><button class="btn primary">登入</button></form><p class="status err hidden" id="authErr"></p></section>
+
+<div id="app" class="hidden">
+<section class="card"><h2>新增會員</h2>
+<form id="newForm"><div class="fields">
+<label>姓名<input name="name" required maxlength="60"></label><label>Email（用來串接診斷報告）<input name="email" type="email"></label>
+<label>方案<input name="plan_name" value="T-PASS 90"></label><label>開始日期<input name="start_date" type="date"></label>
+<label>目前分數<input name="current_score" type="number"></label><label>目標分數<input name="target_score" type="number"></label>
+<label>考試日期<input name="exam_date" type="date"></label><label>下次上課<input name="next_session" type="datetime-local"></label>
+</div><label class="check"><input type="checkbox" name="with_default_plan" checked>套用 12 週預設任務</label>
+<button class="btn primary" style="margin-top:10px">建立會員</button></form><div id="newOut"></div></section>
+
+<section class="card"><h2>會員列表</h2><div id="list"></div></section>
+<section class="card hidden" id="detail"></section>
+<section class="card"><h2>最近的 T-PASS 入學診斷</h2><div id="reports"></div></section>
+</div>
+</main>
+<script src="/t-pass-ai-assessment/report-core.js"></script>
+<script>
+const T = window.TPASS, $ = id => document.getElementById(id), esc = T.esc;
+let tok = sessionStorage.getItem("tpass_admin") || "";
+const api = async (path, opt = {}) => {
+  const r = await fetch(T.API + path, { ...opt, headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok, ...(opt.headers || {}) } });
+  const j = await r.json().catch(() => ({})); if (r.status === 401) throw new Error("401"); if (!r.ok || j.ok === false) throw new Error(j.error || r.status); return j;
+};
+const form2obj = f => { const o = Object.fromEntries(new FormData(f)); f.querySelectorAll("input[type=checkbox]").forEach(c => o[c.name] = c.checked); if (o.next_session) o.next_session = new Date(o.next_session).toISOString(); return o; };
+const dashUrl = c => `${location.origin}/t-pass-member-dashboard/?code=${encodeURIComponent(c)}`;
+
+async function start() {
+  try { await loadList(); $("auth").classList.add("hidden"); $("app").classList.remove("hidden"); loadReports(); }
+  catch (e) { $("auth").classList.remove("hidden"); $("app").classList.add("hidden"); if (tok) { $("authErr").textContent = e.message === "401" ? "ADMIN_TOKEN 不正確。" : "後端沒有回應，可能正在啟動，請稍後再試。"; $("authErr").classList.remove("hidden"); } }
+}
+async function loadList() {
+  const j = await api("/api/admin/members");
+  $("list").innerHTML = j.items.length ? `<table><tr><th>會員</th><th>進度</th><th>目標</th><th></th></tr>${j.items.map(m => `<tr><td>${esc(m.name)}${m.active ? "" : "（停用）"}<br><span class="note">${esc(m.email || "")}</span></td><td>${m.done_count}/${m.task_count}</td><td>${m.current_score ?? "—"} → ${m.target_score ?? "—"}</td><td><button class="btn secondary small" data-open="${m.member_id}">管理</button></td></tr>`).join("")}</table>` : `<p class="note">還沒有會員。</p>`;
+}
+async function loadReports() {
+  try { const j = await api("/api/admin/tpass-assessment/reports");
+    $("reports").innerHTML = j.items.length ? `<table><tr><th>日期</th><th>學員</th><th>主要瓶頸</th><th>寄信</th></tr>${j.items.slice(0, 50).map(r => `<tr><td>${new Date(r.created_at).toLocaleDateString("zh-TW")}</td><td>${esc(r.student_name)}<br><span class="note">${esc(r.student_email)}${r.marketing_ok ? "｜同意行銷" : ""}</span></td><td><a href="/t-pass-ai-assessment/report.html?id=${r.report_id}&k=${esc(r.view_token)}" target="_blank">${esc(r.report?.primary || "")}</a></td><td>${esc(r.email_status)}</td></tr>`).join("")}</table>` : `<p class="note">還沒有診斷紀錄。</p>`;
+  } catch { $("reports").innerHTML = `<p class="note">讀取失敗。</p>`; }
+}
+async function openMember(id) {
+  const j = await api("/api/admin/members/" + id), m = j.member, d = $("detail");
+  const v = x => x == null ? "" : esc(x), dt = x => x ? String(x).slice(0, 10) : "";
+  const local = x => { if (!x) return ""; const t = new Date(x); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); return t.toISOString().slice(0, 16); };
+  d.innerHTML = `<h2>${esc(m.name)}</h2>
+  <p class="link">會員連結：<span id="mlink">${esc(dashUrl(m.access_code))}</span></p>
+  <p class="row"><button class="btn secondary small" id="copy">複製連結</button><button class="btn secondary small" id="rotate">重設代碼（舊連結失效）</button></p>
+  <form id="editForm"><div class="fields">
+  <label>姓名<input name="name" value="${v(m.name)}"></label><label>Email<input name="email" type="email" value="${v(m.email)}"></label>
+  <label>方案<input name="plan_name" value="${v(m.plan_name)}"></label><label>開始日期<input name="start_date" type="date" value="${dt(m.start_date)}"></label>
+  <label>目前分數<input name="current_score" type="number" value="${v(m.current_score)}"></label><label>目標分數<input name="target_score" type="number" value="${v(m.target_score)}"></label>
+  <label>考試日期<input name="exam_date" type="date" value="${dt(m.exam_date)}"></label><label>下次上課<input name="next_session" type="datetime-local" value="${local(m.next_session)}"></label>
+  </div><label>給學員的話<input name="coach_note" value="${v(m.coach_note)}"></label>
+  <label class="check"><input type="checkbox" name="active" ${m.active ? "checked" : ""}>啟用</label>
+  <button class="btn primary" style="margin-top:10px">儲存</button></form>
+  <h2 style="margin-top:20px">任務</h2>
+  <table>${j.tasks.map(t => `<tr><td>${t.week ? "W" + t.week : ""}</td><td>${t.done ? "✔ " : ""}${esc(t.title)}<br><span class="note">${esc(t.detail || "")}</span></td><td><button class="btn secondary small" data-del="${t.task_id}">刪除</button></td></tr>`).join("")}</table>
+  <form id="taskForm" class="row" style="margin-top:10px"><label style="max-width:90px">週<input name="week" type="number" min="1" max="52"></label><label>任務<input name="title" required></label><label>說明<input name="detail"></label><label>連結<input name="link" placeholder="/toeic-part5-grammar-lab/"></label><button class="btn primary small">新增任務</button></form>
+  <h2 style="margin-top:20px">模考紀錄</h2>
+  <table>${j.scores.map(s => `<tr><td>${dt(s.taken_on)}</td><td>${esc(s.kind)}</td><td>L ${s.listening ?? "—"}</td><td>R ${s.reading ?? "—"}</td><td><b>${s.total ?? "—"}</b></td></tr>`).join("")}</table>
+  <form id="scoreForm" class="row" style="margin-top:10px"><label>日期<input name="taken_on" type="date" required></label><label>類型<select name="kind"><option>模考</option><option>正式</option></select></label><label>聽力<input name="listening" type="number"></label><label>閱讀<input name="reading" type="number"></label><button class="btn primary small">新增分數</button></form>`;
+  d.classList.remove("hidden"); d.scrollIntoView({ behavior: "smooth" });
+  $("copy").onclick = () => navigator.clipboard.writeText($("mlink").textContent).then(() => $("copy").textContent = "已複製");
+  $("rotate").onclick = async () => { if (!confirm("重設後舊連結會失效，確定嗎？")) return; await api(`/api/admin/members/${id}/rotate-code`, { method: "POST" }); openMember(id); };
+  $("editForm").onsubmit = async e => { e.preventDefault(); await api("/api/admin/members/" + id, { method: "PATCH", body: JSON.stringify(form2obj(e.target)) }); await loadList(); openMember(id); };
+  $("taskForm").onsubmit = async e => { e.preventDefault(); await api(`/api/admin/members/${id}/tasks`, { method: "POST", body: JSON.stringify(form2obj(e.target)) }); openMember(id); loadList(); };
+  $("scoreForm").onsubmit = async e => { e.preventDefault(); await api(`/api/admin/members/${id}/scores`, { method: "POST", body: JSON.stringify(form2obj(e.target)) }); openMember(id); };
+  d.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (!confirm("刪除這個任務？")) return; await api(`/api/admin/members/${id}/tasks/${b.dataset.del}`, { method: "DELETE" }); openMember(id); loadList(); });
+}
+$("list").addEventListener("click", e => { const id = e.target.dataset?.open; if (id) openMember(id).catch(err => alert("讀取失敗：" + err.message)); });
+$("newForm").addEventListener("submit", async e => { e.preventDefault();
+  try { const j = await api("/api/admin/members", { method: "POST", body: JSON.stringify(form2obj(e.target)) });
+    $("newOut").innerHTML = `<p class="link">已建立。傳給學員的連結：<br>${esc(dashUrl(j.access_code))}</p>`; e.target.reset(); loadList();
+  } catch (err) { $("newOut").innerHTML = `<p class="status err">建立失敗：${esc(err.message)}</p>`; } });
+$("authForm").addEventListener("submit", e => { e.preventDefault(); tok = $("tok").value.trim(); sessionStorage.setItem("tpass_admin", tok); start(); });
+if (tok) start();
+</script>
+</body>
+</html>

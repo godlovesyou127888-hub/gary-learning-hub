@@ -103,3 +103,16 @@ Where relevant, also preserve playback count, accent, speed, response time, expl
 For self-report scales without a correct answer, preserve `question_id`, dimension, prompt, selected score, and response label. For Mistake Doctor-style user-entered error logs, preserve every entered item as an item-level record.
 
 Item-level data must be included in local result persistence and in coach/result delivery when that page provides email delivery. Do not claim a personalized wrong-answer analysis when only aggregate scores are available.
+
+## 從 chatgpt.site 重建的網站（2026-12）
+
+| 網站 | 前端 | 後端路由（tpass-results-api） |
+|---|---|---|
+| T-PASS 入學診斷 | `/t-pass-ai-assessment/`（報告頁 `report.html`） | `/api/tpass-assessment/*` |
+| T-PASS 會員儀表板 | `/t-pass-member-dashboard/`；教練管理 `admin.html` | `/api/member/*`、`/api/admin/members/*` |
+| Threads 客戶雷達 | `/gary-threads-radar/`（教練專用） | `/api/radar/*` |
+
+- 後端程式在 `backend/rebuilt.js`，資料表啟動時自動建立。
+- 教練頁面用後端環境變數 `ADMIN_TOKEN` 登入。
+- 診斷報告經 FormSubmit 寄給 Gary，並自動回覆一份給學員；本機測試可設 `MAIL_DISABLED=1`。
+- 目前全部為規則式，未接 AI。

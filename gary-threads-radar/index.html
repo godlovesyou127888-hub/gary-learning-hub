@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gary Threads 客戶雷達 V2｜教練用</title>
+<link rel="stylesheet" href="/t-pass-ai-assessment/style.css">
+<style>
+.wrap{max-width:980px}
+.counts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.counts button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;font:inherit;cursor:pointer;text-align:left}
+.counts button.on{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep) inset}
+.counts b{display:block;font-size:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;font-size:15px}
+.chip a{font-weight:700}.chip button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:16px}
+.lead{border-top:1px solid var(--line);padding:16px 0}
+.lead .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.score{display:inline-block;min-width:46px;text-align:center;font-weight:900;border-radius:10px;padding:2px 8px;background:var(--soft)}
+.score.hot{background:#fdebd3;color:#8a4b2f}
+.why{color:var(--muted);font-size:14px}
+.post{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:15px}
+textarea{width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid #c9d8d2;border-radius:12px;margin-top:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.small{font-size:14px;padding:6px 12px;min-height:38px}
+.tag{font-size:13px;border-radius:999px;padding:3px 10px;background:#e9f3ef;color:#4b6f69}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.counts{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><span class="brand">Gary Threads 客戶雷達 V2</span><nav class="topnav"><a href="#leads">名單</a><a href="#history">紀錄</a><a href="/">Hub</a></nav></div></header>
+<main class="wrap">
+<section class="card" id="auth"><h2>教練登入</h2><p class="note">輸入 Render 後端設定的 ADMIN_TOKEN（和會員管理同一組）。只存在這個分頁。</p>
+<form id="authForm" class="row"><input id="tok" type="password" autocomplete="off" style="flex:1"><button class="btn primary">登入</button></form><p class="status err hidden" id="authErr"></p></section>
+
+<div id="app" class="hidden">
+<div class="counts" id="counts"></div>
+
+<section class="card"><h2>1. 關鍵字</h2><p class="note">點關鍵字會在新分頁打開 Threads 搜尋，找到合適的貼文再貼到下方。</p>
+<div class="chips" id="kw"></div>
+<form id="kwForm" class="row"><input id="kwIn" placeholder="新增關鍵字，例：多益 卡關" style="flex:1;margin:0"><button class="btn secondary small">加入</button></form></section>
+
+<section class="card"><h2>2. 新增潛在客戶</h2>
+<form id="leadForm"><div class="fields">
+<label>貼文網址（threads.net）<input name="post_url" placeholder="https://www.threads.net/@帳號/post/..."></label>
+<label>作者帳號<input name="author" placeholder="@帳號"></label></div>
+<label>貼文內容（複製貼上）<textarea name="post_text" required></textarea></label>
+<div class="row"><label style="flex:1">來源關鍵字<select name="keyword" id="kwSel"></select></label><button class="btn primary">評分並加入</button></div></form>
+<p class="note" style="margin-top:8px">評分為規則式：提到多益／雅思、描述卡關、在找方法或推薦、考慮上課、有明確目標、在發問，各有加分，滿分 100。</p></section>
+
+<section class="card" id="leads"><h2>3. 名單、草稿與核准</h2><p class="note">流程：草擬回覆 → 你核准 → 自己到 Threads 貼上回覆 → 標記已回覆。系統不會自動發文。</p><div id="list"></div></section>
+
+<section class="card"><h2>回覆範本</h2><p class="note">{作者} 會換成對方帳號。</p><div id="tpls"></div>
+<form id="tplForm"><div class="fields"><label>範本名稱<input name="name"></label></div><label>內容<textarea name="text"></textarea></label><button class="btn secondary small">新增範本</button></form></section>
+
+<section class="card" id="history"><h2>操作紀錄</h2><div id="hist"></div></section>
+</div>
+</main>
+<script src="/t-pass-ai-assessment/report-core.js"></script>
+<script>
+const T = window.TPASS, $ = id => document.getElementById(id), esc = T.esc;
+let tok = sessionStorage.getItem("tpass_admin") || "", ws = { keywords: [], templates: [] }, leads = [], filter = null, stages = [];
+const DEFAULT_TPL = [
+  { name: "關心卡關", text: "{作者} 你好，看到你提到多益卡關，我是教多益的 Gary。很多人卡住其實是某一個面向拖住整體，可以先用這份免費 10 分鐘診斷找出主因：https://gary-learning-hub.onrender.com/t-pass-ai-assessment/ 有問題也可以直接問我。" },
+  { name: "推薦方法", text: "{作者} 你好！如果還在找準備方法，可以先確認自己最卡的是單字、文法、閱讀速度、聽力還是策略，再決定練什麼，會比一直刷題有效。這裡有免費診斷可以參考：https://gary-learning-hub.onrender.com/t-pass-ai-assessment/" }
+];
+const api = async (path, opt = {}) => {
+  const r = await fetch(T.API + path, { ...opt, headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok } });
+  const j = await r.json().catch(() => ({})); if (r.status === 401) throw new Error("401"); if (!r.ok || j.ok === false) throw new Error(j.error || r.status); return j;
+};
+async function start() {
+  try {
+    const [s, w] = await Promise.all([api("/api/radar/status"), api("/api/radar/workspace")]);
+    stages = s.stages; ws = w.workspace;
+    if (!ws.templates?.length) { ws.templates = DEFAULT_TPL; ws.keywords = ws.keywords?.length ? ws.keywords : ["多益 卡關", "多益 推薦", "TOEIC 準備", "雅思 卡關"]; await saveWs(); }
+    $("auth").classList.add("hidden"); $("app").classList.remove("hidden");
+    renderCounts(s.counts); renderWs(); await loadLeads(); loadHist();
+  } catch (e) { $("auth").classList.remove("hidden"); $("app").classList.add("hidden");
+    if (tok) { $("authErr").textContent = e.message === "401" ? "ADMIN_TOKEN 不正確。" : "後端沒有回應，可能正在啟動，請稍後再試。"; $("authErr").classList.remove("hidden"); } }
+}
+const saveWs = () => api("/api/radar/workspace", { method: "PUT", body: JSON.stringify(ws) });
+function renderCounts(c) {
+  $("counts").innerHTML = stages.map(s => `<button type="button" data-stage="${esc(s)}" class="${filter === s ? "on" : ""}"><span class="note" style="margin:0">${esc(s)}</span><b>${c[s] ?? 0}</b></button>`).join("");
+}
+function renderWs() {
+  $("kw").innerHTML = ws.keywords.map((k, i) => `<span class="chip"><a href="https://www.threads.net/search?q=${encodeURIComponent(k)}" target="_blank" rel="noopener">${esc(k)}</a><button type="button" data-rmkw="${i}" aria-label="移除 ${esc(k)}">×</button></span>`).join("") || `<span class="note">還沒有關鍵字。</span>`;
+  $("kwSel").innerHTML = `<option value="">（未指定）</option>` + ws.keywords.map(k => `<option>${esc(k)}</option>`).join("");
+  $("tpls").innerHTML = ws.templates.map((t, i) => `<div class="post"><b>${esc(t.name)}</b>\n${esc(t.text)}\n<button class="btn secondary small" data-rmtpl="${i}" type="button">刪除範本</button></div>`).join("");
+}
+async function loadLeads() {
+  const [j, s] = await Promise.all([api("/api/radar/leads"), api("/api/radar/status")]); leads = j.items; renderCounts(s.counts);
+  const shown = filter ? leads.filter(l => l.stage === filter) : leads;
+  $("list").innerHTML = shown.length ? shown.map(l => {
+    const tplBtns = ws.templates.map((t, i) => `<button type="button" class="btn secondary small" data-tpl="${i}" data-id="${l.lead_id}">套用「${esc(t.name)}」</button>`).join("");
+    const next = { "新發現": [["已草擬", "存成草稿"], ["略過", "略過"]], "已草擬": [["已核准", "核准這則回覆"], ["略過", "略過"]], "已核准": [["已回覆", "我已在 Threads 回覆"]], "已回覆": [], "略過": [["新發現", "重新列入"]] }[l.stage] || [];
+    return `<div class="lead"><div class="top"><span><span class="score${l.score >= 60 ? " hot" : ""}">${l.score}</span> <b>${esc(l.author || "未填作者")}</b> <span class="tag">${esc(l.stage)}</span> ${l.keyword ? `<span class="tag">${esc(l.keyword)}</span>` : ""}</span><span class="note" style="margin:0">${new Date(l.created_at).toLocaleDateString("zh-TW")}</span></div>
+      <div class="why">${(l.score_reasons || []).map(esc).join("、") || "沒有命中加分條件"}</div>
+      <div class="post">${esc(l.post_text)}</div>
+      ${l.post_url ? `<a href="${esc(l.post_url)}" target="_blank" rel="noopener">打開原貼文</a>` : ""}
+      <label>回覆草稿<textarea data-draft="${l.lead_id}" ${l.stage === "已回覆" ? "readonly" : ""}>${esc(l.draft || "")}</textarea></label>
+      <div class="row">${l.stage === "已回覆" ? "" : tplBtns}${l.draft ? `<button type="button" class="btn secondary small" data-copy="${l.lead_id}">複製草稿</button>` : ""}${next.map(([s, label]) => `<button type="button" class="btn ${s === "已核准" || s === "已回覆" ? "primary" : "secondary"} small" data-move="${esc(s)}" data-id="${l.lead_id}">${esc(label)}</button>`).join("")}</div></div>`;
+  }).join("") : `<p class="note">這個分類沒有名單。</p>`;
+}
+async function loadHist() {
+  const j = await api("/api/radar/history");
+  $("hist").innerHTML = j.items.length ? `<table>${j.items.slice(0, 60).map(h => `<tr><td>${new Date(h.created_at).toLocaleString("zh-TW", { dateStyle: "short", timeStyle: "short" })}</td><td>${esc(h.action)}</td><td>${esc(h.author || "")}</td><td>${esc(h.detail || "")}</td></tr>`).join("")}</table>` : `<p class="note">還沒有紀錄。</p>`;
+}
+const draftOf = id => document.querySelector(`[data-draft="${id}"]`).value;
+document.addEventListener("click", async e => {
+  const d = e.target.dataset || {}, stageBtn = e.target.closest("#counts [data-stage]");
+  try {
+    if (stageBtn) { const s = stageBtn.dataset.stage; filter = filter === s ? null : s; await loadLeads(); }
+    else if (d.rmkw) { ws.keywords.splice(+d.rmkw, 1); await saveWs(); renderWs(); }
+    else if (d.rmtpl) { if (!confirm("刪除這個範本？")) return; ws.templates.splice(+d.rmtpl, 1); await saveWs(); renderWs(); await loadLeads(); }
+    else if (d.tpl) { const l = leads.find(x => x.lead_id === d.id); document.querySelector(`[data-draft="${d.id}"]`).value = ws.templates[+d.tpl].text.replaceAll("{作者}", l.author || ""); }
+    else if (d.copy) { await navigator.clipboard.writeText(draftOf(d.copy)); e.target.textContent = "已複製"; }
+    else if (d.move) {
+      const body = { stage: d.move, draft: draftOf(d.id) };
+      if (d.move === "已核准" && !body.draft.trim()) return alert("請先寫好回覆草稿再核准。");
+      if (d.move === "已草擬" && !body.draft.trim()) return alert("請先套用範本或寫草稿。");
+      await api("/api/radar/leads/" + d.id, { method: "PATCH", body: JSON.stringify(body) });
+      if (d.move === "已核准") { const l = leads.find(x => x.lead_id === d.id); try { await navigator.clipboard.writeText(body.draft); } catch {} if (l?.post_url) window.open(l.post_url, "_blank", "noopener"); }
+      await loadLeads(); loadHist();
+    }
+  } catch (err) { alert("沒有存到：" + (err.message === "approve_before_reply" ? "請先核准再標記已回覆。" : err.message)); }
+});
+document.addEventListener("focusout", async e => {
+  const id = e.target.dataset?.draft; if (!id) return; const l = leads.find(x => x.lead_id === id);
+  if (!l || l.stage === "已回覆" || (l.draft || "") === e.target.value) return;
+  try { await api("/api/radar/leads/" + id, { method: "PATCH", body: JSON.stringify({ draft: e.target.value }) }); l.draft = e.target.value; } catch {}
+});
+$("kwForm").addEventListener("submit", async e => { e.preventDefault(); const k = $("kwIn").value.trim(); if (!k || ws.keywords.includes(k)) return; ws.keywords.push(k); await saveWs(); $("kwIn").value = ""; renderWs(); });
+$("tplForm").addEventListener("submit", async e => { e.preventDefault(); const o = Object.fromEntries(new FormData(e.target)); if (!o.text.trim()) return; ws.templates.push({ name: o.name || "範本", text: o.text }); await saveWs(); e.target.reset(); renderWs(); await loadLeads(); });
+$("leadForm").addEventListener("submit", async e => { e.preventDefault(); const o = Object.fromEntries(new FormData(e.target));
+  try { await api("/api/radar/leads", { method: "POST", body: JSON.stringify(o) }); e.target.reset(); filter = null; await loadLeads(); loadHist(); $("leads").scrollIntoView({ behavior: "smooth" }); }
+  catch (err) { alert(err.message === "post_url_must_be_threads" ? "貼文網址需要是 threads.net 的連結。" : "新增失敗：" + err.message); } });
+$("authForm").addEventListener("submit", e => { e.preventDefault(); tok = $("tok").value.trim(); sessionStorage.setItem("tpass_admin", tok); start(); });
+if (tok) start();
+</script>
+</body>
+</html>

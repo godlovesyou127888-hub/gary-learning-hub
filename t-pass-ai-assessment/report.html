@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>我的診斷報告｜Dr. Gary T-PASS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="./">Dr. Gary T-PASS</a><nav class="topnav"><a href="./#start">免費診斷</a><a href="report.html">我的報告</a><a href="/">Gary Learning Hub</a></nav></div></header>
+<main class="wrap">
+<div id="out"><div class="card"><p class="note" style="margin:0">讀取中…</p></div></div>
+<p class="no-print"><button class="btn secondary hidden" id="printBtn" onclick="print()">列印／存成 PDF</button></p>
+</main>
+<footer><div class="wrap">
+<p>本服務提供自評分析與規則式學習建議，不是 TOEIC 正式測驗，亦不保證提分。請勿轉傳報告連結。</p>
+<p>有問題隨時可以寫信問 Gary 教練：<a href="mailto:godlovesyou127888@gmail.com?subject=%5BT-PASS%20%E5%85%A5%E5%AD%B8%E8%A8%BA%E6%96%B7%5D%20%E6%88%91%E6%83%B3%E5%95%8F">godlovesyou127888@gmail.com</a></p>
+</div></footer>
+<script src="report-core.js"></script>
+<script>
+const T = window.TPASS, out = document.getElementById("out");
+const q = new URLSearchParams(location.search), id = q.get("id"), k = q.get("k");
+function listLocal() {
+  let list = []; try { list = JSON.parse(localStorage.getItem("tpass_reports") || "[]"); } catch {}
+  out.innerHTML = `<div class="card"><h2>我的報告</h2>` + (list.length
+    ? `<p class="note">這台裝置上保存過的報告：</p><ul class="actions-list">${list.map(x => `<li><a href="${T.esc(x.url)}">${T.esc(new Date(x.at).toLocaleDateString("zh-TW"))}｜${T.esc(x.primary)}</a></li>`).join("")}</ul>`
+    : `<p class="note">這台裝置上還沒有報告。完成診斷並保存後，報告連結會寄到你的 Email，也會列在這裡。</p>`)
+    + `<a class="btn primary" href="./#start">開始免費診斷</a></div>`;
+}
+if (!id || !k) listLocal();
+else fetch(`${T.API}/api/tpass-assessment/reports/${encodeURIComponent(id)}?k=${encodeURIComponent(k)}`)
+  .then(r => r.json()).then(j => {
+    if (!j.ok) throw new Error();
+    const it = j.item;
+    out.innerHTML = `<p class="note">報告日期：${T.esc(new Date(it.created_at).toLocaleString("zh-TW"))}</p>` + T.renderFull(it.report, it.answers, it.student_name);
+    document.getElementById("printBtn").classList.remove("hidden");
+  }).catch(() => { out.innerHTML = `<div class="card"><h2>找不到這份報告</h2><p class="note">連結可能不完整，或伺服器正在啟動。請 30 秒後重新整理；仍不行請寫信給 Gary 教練。</p></div>`; });
+</script>
+</body>
+</html>
