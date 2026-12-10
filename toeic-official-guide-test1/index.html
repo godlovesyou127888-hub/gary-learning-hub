@@ -104,7 +104,7 @@ audio{width:100%;margin:10px 0}
 .coach{display:flex;gap:12px;background:light-dark(#fff8df,#2e2810);border:1.5px solid #e0a800;border-radius:12px;padding:12px;margin-top:10px;font-size:15px}
 .coach svg{flex:none;width:44px;height:44px}
 .exp{margin-top:10px;padding:12px;border-radius:12px;font-size:15px;background:var(--okbg)}.exp.bad{background:var(--redbg)}.exp b{display:block;margin-bottom:4px}
-.tr p{margin:6px 0}.tr b{color:var(--red);font-family:Archivo;margin-right:6px}
+.tr p{margin:6px 0}.tr .zh,.zhp{display:block;color:var(--mute);font-size:15px;margin-top:2px}.exp .sec{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.exp .sec>i{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--red);margin-bottom:2px}.exp .en{color:var(--ink)}.voc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}.voc li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}.voc b{display:inline;margin:0 4px 0 0}.ztr{margin-top:12px}.ztr p{color:var(--mute);font-size:15px}.notes h4{margin:18px 0 6px;font-size:16px}.notes table{border-collapse:collapse;width:100%;font-size:15px}.notes td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}.notes td:first-child{font-weight:700}.notes td.n{white-space:nowrap;color:var(--mute);text-align:right;font-size:13px}.tr b{color:var(--red);font-family:Archivo;margin-right:6px}
 .nav{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.nav .go{width:auto;padding-inline:28px}
 </style>
 <section id="prac" class="band hide"><div class="wrap">
@@ -125,6 +125,7 @@ details{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;marg
  <div class="rows" id="rparts"></div>
  <div class="tools"><button class="go" style="width:auto" id="again">再練一次錯題</button><button id="home2">回選單</button></div>
  <h3 style="margin:26px 0 8px">錯題檢討</h3><div id="rwrong"></div>
+ <div class="notes"><h3 style="margin:30px 0 4px">本回重點整理</h3><p class="note" style="margin-top:0">這次練過的題目裡出現的重點單字與文法，錯題的排在前面。<button id="copyn" style="min-height:34px;padding:2px 12px;font-size:14px;margin-left:6px">複製整理</button></p><div id="rnotes"></div></div>
 </div></section>
 </main>
 
@@ -194,7 +195,8 @@ function unit(){const u=run.list[run.i],L=u.sec==='L';
  if(u.part===2)left+='<p class="note">Part 2 題本上沒有文字，請專心聽題目和三個回應。</p>';
  if(u.graphic)left+=u.graphic;
  if(u.text)left+=`<div class="passage">${esc(u.text).replace(/---(\d+)---/g,'<b style="color:var(--red)">［$1］</b>').replace(/\n---\n/g,'\n<hr style="border:0;border-top:2px dashed var(--line)">')}</div>`;
- if(L)left+=`<div class="tr hide" id="tr"><h3 style="font-size:16px;margin-top:14px">聽力原文</h3>${u.lines?u.lines.map(([s,t])=>`<p>${s?`<b>${esc(s)}</b>`:''}${esc(t)}</p>`).join(''):''}${u.script?`<p><b>Q</b>${esc(u.script)}</p>`:''}</div>`;
+ if(!L&&u.zh)left+=`<div class="ztr hide" id="tr"><h3 style="font-size:16px">全文中譯</h3>${u.zh.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
+ if(L)left+=`<div class="tr hide" id="tr"><h3 style="font-size:16px;margin-top:14px">聽力原文</h3>${u.lines?(u.part===3&&u.zh?u.lines.map(([s,t],i)=>`<p>${s?`<b>${esc(s)}</b>`:''}${esc(t)}<span class="zh">${esc(u.zh[i]||'')}</span></p>`).join(''):u.lines.map(([s,t])=>`<p>${esc(t)}</p>`).join('')+(u.zh?`<p class="zhp">${esc(u.zh.join(''))}</p>`:'')):''}${u.script?`<p><b>Q</b>${esc(u.script)}</p>`:''}</div>`;
  const hideOpt=u.part<=2;
  right=u.qs.map((q,k)=>`<div class="q" data-k="${k}"><h4><span>${q.n}.</span>${esc(q.q)}</h4>
   ${q.o.map((t,j)=>`<button class="opt" data-j="${j}"><span class="bub">${LET[j]}</span><span class="ot${hideOpt?' hide':''}">${esc(t)}</span></button>`).join('')}
@@ -221,11 +223,12 @@ $('#stage').onclick=e=>{const u=run.list[run.i];
  if(e.target.closest('.reveal')){e.target.closest('.q').querySelectorAll('.ot').forEach(x=>x.classList.remove('hide'));e.target.closest('.reveal').remove();return}
  const b=e.target.closest('.opt');if(!b||b.disabled)return;const box=b.closest('.q'),q=u.qs[+box.dataset.k];answer(box,q,+b.dataset.j)};
 
+function expHtml(q){return`<div><i style="display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--red)">中文詳解</i>${esc(q.e)}</div>`+(q.en?`<div class="sec"><i>English explanation</i><span class="en">${esc(q.en)}</span></div>`:'')+(q.tr?`<div class="sec"><i>中譯</i>${esc(q.tr)}</div>`:'')+(q.v&&q.v.length?`<div class="sec"><i>重點單字</i><ul class="voc">${q.v.map(([w,m])=>`<li><b>${esc(w)}</b>${esc(m)}</li>`).join('')}</ul></div>`:'')+(q.g?`<div class="sec"><i>文法重點</i>${esc(q.g)}</div>`:'')}
 function answer(box,q,j){const u=run.list[run.i];run.ans[q.n]=j;const ok=j===q.a&&!(run.help[q.n]>=3);
  rec[q.n]={question_id:'OG-T1-'+q.n,part:u.part,skill:'Part '+u.part+' '+PN[u.part],student_answer:j<0?'':LET[j],student_index:j,correct_answer:LET[q.a],correct_index:q.a,is_correct:ok,ok,hint_level:run.help[q.n]||0,date:new Date().toString()};save();
  box.querySelectorAll('.opt').forEach(o=>{o.disabled=true;const k=+o.dataset.j;if(k===j)o.classList.add('pick');if(k===q.a)o.classList.add('right');o.querySelector('.ot').classList.remove('hide')});
  box.querySelector('.tools').innerHTML='';
- box.querySelector('.ebox').innerHTML=`<div class="exp${ok?'':' bad'}"><b>${j<0?'正確答案是 '+LET[q.a]:ok?'答對了！':'答錯了，正確答案是 '+LET[q.a]}</b>${esc(q.e)}</div>`;
+ box.querySelector('.ebox').innerHTML=`<div class="exp${ok?'':' bad'}"><b>${j<0?'正確答案是 '+LET[q.a]:ok?'答對了！':'答錯了，正確答案是 '+LET[q.a]}</b>${expHtml(q)}</div>`;
  const allDone=u.qs.every(x=>run.ans[x.n]!==undefined);
  if(allDone){$('#next').disabled=false;const tr=$('#tr');if(tr)tr.classList.remove('hide')}
  const done=Object.keys(run.ans).length,tot=run.list.reduce((a,x)=>a+x.qs.length,0);$('#pbar').style.width=done/tot*100+'%';$('#ptxt').textContent=`${done} / ${tot} 題`}
@@ -241,7 +244,11 @@ function result(){const qs=run.list.flatMap(u=>u.qs.map(q=>({...q,part:u.part,u}
  const ps=[...new Set(qs.map(q=>q.part))].sort();
  $('#rparts').innerHTML=ps.map(p=>{const a=qs.filter(q=>q.part===p),k=a.filter(ok).length;return`<div class="row"><span>Part ${p}</span><span class="t"><i style="width:${k/a.length*100}%"></i></span><span>${k} / ${a.length}</span></div>`}).join('');
  const wr=qs.filter(q=>!ok(q));
- $('#rwrong').innerHTML=wr.length?wr.map(q=>`<details><summary>第 ${q.n} 題（Part ${q.part}）　你的答案 ${run.ans[q.n]<0?'—':LET[run.ans[q.n]]}　正解 ${LET[q.a]}</summary>${q.q?`<p>${esc(q.q)}</p>`:''}<p>${q.o.map((t,j)=>`(${LET[j]}) ${esc(t)}`).join('<br>')}</p><p style="color:var(--mute)">${esc(q.e)}</p></details>`).join(''):'<p>全對！太厲害了！</p>';
+ $('#rwrong').innerHTML=wr.length?wr.map(q=>`<details><summary>第 ${q.n} 題（Part ${q.part}）　你的答案 ${run.ans[q.n]<0?'—':LET[run.ans[q.n]]}　正解 ${LET[q.a]}</summary>${q.q?`<p>${esc(q.q)}</p>`:''}<p>${q.o.map((t,j)=>`(${LET[j]}) ${esc(t)}`).join('<br>')}</p><div class="exp bad">${expHtml(q)}</div></details>`).join(''):'<p>全對！太厲害了！</p>';
+ const ord=[...wr,...qs.filter(ok)],seen=new Set(),vs=[],gs=[];
+ for(const q of ord){for(const [w,m] of q.v||[]){const k=w.toLowerCase();if(!seen.has(k)){seen.add(k);vs.push([w,m,q.n])}}if(q.g&&!gs.some(x=>x[0]===q.g))gs.push([q.g,q.n])}
+ $('#rnotes').innerHTML=`<h4>重點單字（${vs.length}）</h4><table><tbody>${vs.map(([w,m,n])=>`<tr><td>${esc(w)}</td><td>${esc(m)}</td><td class="n">第 ${n} 題</td></tr>`).join('')}</tbody></table><h4>文法重點（${gs.length}）</h4><table><tbody>${gs.map(([g,n])=>`<tr><td style="white-space:nowrap">第 ${n} 題</td><td>${esc(g)}</td></tr>`).join('')}</tbody></table>`;
+ $('#copyn').onclick=()=>{const t='【重點單字】\n'+vs.map(([w,m])=>w+'　'+m).join('\n')+'\n\n【文法重點】\n'+gs.map(([g,n])=>n+'. '+g).join('\n');navigator.clipboard.writeText(t).then(()=>{$('#copyn').textContent='已複製'},()=>{$('#copyn').textContent='無法複製，請手動選取'})};
  $('#again').classList.toggle('hide',!wr.length);
  $('#again').onclick=()=>start(run.list.filter(u=>u.qs.some(q=>wr.some(w=>w.n===q.n))));
  show('res')}
