@@ -94,11 +94,12 @@ function addRow(){
  <select class="confidence"><option value="3">高信心但錯</option><option value="2">不確定</option><option value="1">猜的</option></select>
  <input class="note" placeholder="錯因備註（選填）">`;
  document.getElementById("rows").appendChild(d);
- if(typeof MISTAKE_DRAFT_KEY!=="undefined")saveMistakeDraft();
+ if(mistakeRowsReady)saveMistakeDraft();
 }
-for(let i=0;i<5;i++)addRow();
-
 const MISTAKE_DRAFT_KEY="toeic_mistake_doctor_v1_draft";
+let mistakeRowsReady=false;
+for(let i=0;i<5;i++)addRow();
+mistakeRowsReady=true;
 function collectMistakeDraft(){
  return {
   name:studentName.value||"",
