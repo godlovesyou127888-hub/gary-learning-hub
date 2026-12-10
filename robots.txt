@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /backend/
+Disallow: /apps-script/
+Disallow: /t-pass-member-dashboard/admin.html
+
+Sitemap: https://gary-learning-hub.onrender.com/sitemap.xml
