@@ -70,6 +70,7 @@ Gary 提出新增或修改需求 → ChatGPT 修改 repository → 自動部署�
 - #34 TOEIC Part 7 Reading Lab → Step 4 專項訓練
 - #31 TOEIC Mock Test Lab → Step 5 模考驗證
 - Gary's Official Guide Test 1（`/toeic-official-guide-test1/`）→ Step 5 模考驗證（做完到 #31 記錄分數）
+- Gary's Official Guide Test 2（`/toeic-official-guide-test2/`）→ Step 5 模考驗證（做完到 #31 記錄分數）
 
 Step 2「教練解讀」與 Step 6「教練校準」回到 Command Center 的付費教練申請入口。
 
