@@ -69,7 +69,7 @@ details.panel summary{cursor:pointer;font-weight:800;font-size:19px}details.pane
 </main>
 <footer>Gary Learning Hub｜5 大學習主線＋完整工具目錄｜<a href="/privacy/" style="color:inherit">資料使用說明</a>｜首頁 V3.1</footer>
 <script>
-const sites=[
+const sites=[{"name":"Gary IELTS Command Center｜雅思總站","category":"IELTS","audience":"IELTS學習者","desc":"先測出最低科，再只練一個瓶頸，最後再測驗證。IELTS 主線從這裡開始。","url":"https://gary-learning-hub.onrender.com/ielts-command-center/","status":"可以使用"},{"name":"Gary 樂齡學習總站｜7 步主線","category":"樂齡英語","audience":"樂齡學員","desc":"從 ABC、KK 音標、單字到生活句子的 7 步學習地圖，可記錄完成進度。","url":"https://gary-learning-hub.onrender.com/senior-learning-center/","status":"可以使用"},{"name":"樂齡 ABC × Phonics 入門","category":"樂齡英語","audience":"零基礎／樂齡","desc":"A–Z 大小寫、字母名稱與基礎字母音，大字介面、慢速發音。","url":"https://gary-learning-hub.onrender.com/senior-abc-phonics/","status":"可以使用"},{"name":"樂齡 KK 音標入門","category":"樂齡英語","audience":"零基礎／樂齡","desc":"常見 KK 母音與子音、代表單字與口型提示，慢速發音。","url":"https://gary-learning-hub.onrender.com/senior-kk-phonetics/","status":"可以使用"},{"name":"樂齡 IPA 國際音標入門","category":"樂齡英語","audience":"零基礎／樂齡","desc":"IPA 國際音標入門，搭配代表單字與發音練習。","url":"https://gary-learning-hub.onrender.com/senior-ipa-phonetics/","status":"可以使用"},{"name":"2026 Q4 IELTS Speaking 高頻題","category":"IELTS","audience":"IELTS學習者","desc":"2026 年 9–12 月 Part 1–3 高頻題與可延伸到多題的 Band 7 回答架構。","url":"https://gary-learning-hub.onrender.com/ielts-speaking-2026-q4/","status":"可以使用"},{"name":"IELTS Writing Task 2 線上電子書","category":"IELTS","audience":"IELTS學習者","desc":"Gary 老師原創電子書：五大題型、PEEL 段落與 40 分鐘寫作流程。","url":"https://gary-learning-hub.onrender.com/ielts-task2-ebook/","status":"可以使用"},{"name":"10 天雅思核心 1500 詞","category":"IELTS","audience":"IELTS學習者","desc":"每天 150 詞的雅思核心字彙學習與檢測。","url":"https://gary-learning-hub.onrender.com/ielts-day1/","status":"可以使用"},{"name":"國二英文文法特訓站","category":"文法與單字","audience":"國中生","desc":"國二英文文法練習與詳解。","url":"https://gary-learning-hub.onrender.com/junior-grammar-2/","status":"可以使用"},
 {"name":"雅思學術組小作文電子書｜Task 1 Band 7","category":"IELTS","audience":"雅思學術組寫作考生","desc":"免費原創教學電子書：六大題型、四段式架構、20 分鐘 SOP、範例與自我檢查；可列印或儲存 PDF。","url":"https://gary-learning-hub.onrender.com/ielts-task1-ebook/","status":"可以使用"},
 
 {"name":"字源創世紀｜福爾摩思學院 × Gary 老師","category":"文法與單字","audience":"英語字彙學習者","desc":"2020 公益課 24 堂上集、5 支延伸影片、觀看進度與附時間連結的 Gmail 提問。","url":"https://gary-learning-hub.onrender.com/word-origins/","status":"可以使用"},
@@ -80,14 +80,14 @@ const sites=[
 {"name":"10天搞定雅思核心1500词｜Day 1 教育與學習","category":"IELTS","audience":"IELTS 準備考生","desc":"10天1500詞課程導覽；Day 1 已開放150詞閃視卡、英美發音、搭配詞、分組檢測、30題總測、成績匯出及免費PDF教材。Day 2–10 預留中。","url":"https://gary-ielts-day1-150.onrender.com/","status":"可以使用"},
 {"name":"IELTS Speaking Mini Mock｜原創口說模考","category":"IELTS","audience":"IELTS學習者","desc":"Part 1–3原創題組、分段計時、錄音回聽、四構面自評，錄音與自評可寄給 Gary 教練。","url":"https://gary-learning-hub.onrender.com/ielts-speaking-mini-test/","status":"新功能試用中"},
 {"name":"IELTS Academic Reading Mini Mock｜15分鐘原創閱讀模考","category":"IELTS","audience":"IELTS學習者","desc":"原創文章、10題、15分鐘倒數、TFNG／Heading／填空／選擇、錯題解析與結果報告。","url":"https://gary-learning-hub.onrender.com/ielts-academic-reading-mini-test/","status":"可以使用"},
-{"name":"Jasper English Mastery Dashboard｜英文學習總覽","category":"個人化學習","audience":"Jasper","desc":"六領域學習進度、加權正確率、弱點優先排序、可備份紀錄。","url":"https://gary-learning-hub.onrender.com/jasper-english-mastery-dashboard/","status":"新功能試用中"},
+
 {"name":"IELTS Listening Accent Lab｜英澳口音辨識","category":"IELTS","audience":"IELTS學習者","desc":"英澳語音播放、六題聽力理解、答案解析與紀錄備份。","url":"https://gary-learning-hub.onrender.com/ielts-listening-accent-lab/","status":"新功能試用中"},
 {"name":"IELTS Vocabulary & Collocation Lab｜學術搭配詞","category":"IELTS","audience":"IELTS學習者","desc":"12組搭配詞、答題解析、錯誤庫、例句與可備份紀錄。","url":"https://gary-learning-hub.onrender.com/ielts-vocabulary-collocation-lab/","status":"新功能試用中"},
 {"name":"IELTS Band 7 Sentence Lab｜學術句型升級","category":"IELTS","audience":"IELTS學習者","desc":"六類句型改寫、解析、自評、練習紀錄與可備份紀錄。","url":"https://gary-learning-hub.onrender.com/ielts-band7-sentence-lab/","status":"新功能試用中"},
 {"name":"IELTS Task 1 Graph Lab｜雅思圖表寫作","category":"IELTS","audience":"IELTS學習者","desc":"圖表理解、Introduction／Overview／Body 1／Body 2 分段訓練、可備份紀錄。","url":"https://gary-learning-hub.onrender.com/ielts-task1-graph-lab/","status":"新功能試用中"},
-{"name":"Kate IELTS Speaking Lab｜雅思口說訓練","category":"IELTS","audience":"Kate","desc":"Part 1–3 題庫、錄音、四構面自評、重錄與備份。","url":"https://gary-learning-hub.onrender.com/kate-ielts-speaking-lab/","status":"新功能試用中"},
-{"name":"Kate IELTS Writing Lab｜雅思寫作訓練","category":"IELTS","audience":"Kate","desc":"Task 2寫作論證與文法練習。","url":"https://gary-learning-hub.onrender.com/kate-ielts-writing-lab/","status":"新功能試用中"},
-{"name":"Sylvia IELTS Error Tracker｜四科錯誤追蹤","category":"IELTS","audience":"Sylvia","desc":"長期錯誤去重與排序、間隔複習、可備份紀錄並存成 PDF。","url":"https://gary-learning-hub.onrender.com/sylvia-ielts-error-tracker/","status":"新功能試用中"},
+
+
+
 {"name":"English Speaking Confidence Lab｜英文開口信心實驗室","category":"成人英語","audience":"成人／上班族","desc":"15題五構面診斷、15/30/60秒短答、計時、語音播放、可備份紀錄並存成 PDF。","url":"https://gary-learning-hub.onrender.com/english-speaking-confidence-lab/","status":"新功能試用中"},
 {"name":"Presentation English Coach｜英文簡報教練","category":"商務英語","audience":"上班族／主管","desc":"15題簡報診斷、五角色演練、雙語解析與本機備份。","url":"https://gary-learning-hub.onrender.com/presentation-english-coach/","status":"新功能試用中"},
 {"name":"Meeting English Coach｜英文會議教練","category":"商務英語","audience":"上班族／主管","desc":"15題會議情境診斷、五角色演練、逐題解析、可存成 PDF。","url":"https://gary-learning-hub.onrender.com/meeting-english-coach/","status":"新功能試用中"},
@@ -105,22 +105,22 @@ const sites=[
 {"name":"T-PASS AI 入學診斷","category":"英語檢定","audience":"TOEIC／成人","desc":"15 題自評問卷＋五面向瓶頸分析、三個優先行動與每日時間分配；報告存檔並寄給學員與教練（規則式）。","url":"https://gary-learning-hub.onrender.com/t-pass-ai-assessment/","status":"可以使用"},
 {"name":"T-PASS Member Dashboard V1","category":"英語檢定","audience":"T-PASS會員","desc":"會員專屬連結登入：每週任務勾選、模考紀錄、診斷報告與下次上課時間；教練另有管理頁。","url":"https://gary-learning-hub.onrender.com/t-pass-member-dashboard/","status":"限定存取"},
 {"name":"Gary 英文文法複習站","category":"文法與單字","audience":"英語學習者","desc":"30題隨機文法練習、中文詳解、成績記錄。","url":"https://gary-learning-hub.onrender.com/gary-grammar-review-2026/","status":"可以使用"},
-{"name":"Jasper 文法複習站","category":"文法與單字","audience":"Jasper","desc":"文法練習、中文詳解、作品目錄。","url":"https://gary-learning-hub.onrender.com/jasper-grammar-review/","status":"可以使用"},
-{"name":"Jasper IS 複習站","category":"學科複習","audience":"Jasper","desc":"隨機選擇題＋Word Bank填空、中文詳解、PDF、成績紀錄。","url":"https://gary-learning-hub.onrender.com/jasper-is-review/","status":"可以使用"},
-{"name":"yo-yo 國文複習站","category":"學科複習","audience":"yo-yo","desc":"選擇＋填空、白話詳解、PDF、成績紀錄。","url":"https://gary-learning-hub.onrender.com/yoyo-chinese-review/","status":"可以使用"},
-{"name":"MA 數學英語複習站","category":"學科複習","audience":"MA","desc":"數學英語隨機選擇＋填空、中文詳解、可存成 PDF。","url":"https://gary-learning-hub.onrender.com/ma-math-review/","status":"可以使用"},
-{"name":"Judy 英語練習室 V1.1","category":"學科複習","audience":"Judy","desc":"拼字、閱讀中英對照、中文詳解、逐題成績。","url":"https://gary-learning-hub.onrender.com/judy-english-lab/","status":"私人存取"},
+
+
+
+
+
 {"name":"Gary 蛋・自由彩繪工作室","category":"創意教學","audience":"兒童／教師","desc":"手機與 iPad 可操作的2D／3D彩繪互動網站。","url":"https://gary-learning-hub.onrender.com/gary-egg-paint/","status":"可以使用"},
 {"name":"Gary 國小老師的一天","category":"創意教學","audience":"教師／教育","desc":"國小主任、組長、導師、科任角色情境學習。","url":"https://gary-learning-hub.onrender.com/gary-school-day/","status":"可以使用"},
 {"name":"神隊友雙語聖經品格教育","category":"雙語品格","audience":"5–12歲兒童／家長","desc":"雙語英文、AI活動、聖經故事與品格任務。","url":"https://gary-learning-hub.onrender.com/skywalker-bilingual-bible/","status":"可以使用"},
 {"name":"Gary AI Threads 客戶雷達","category":"AI工具","audience":"工作／行銷","desc":"關鍵字一鍵搜尋 Threads、規則式潛在客戶評分、回覆範本、人工核准與操作紀錄（教練專用）。","url":"https://gary-learning-hub.onrender.com/gary-threads-radar/","status":"限定存取"},
 {"name":"Skywalker AI Content Factory","category":"AI工具","audience":"工作／內容","desc":"AI內容工作流程與產製工具。","url":"https://skywalker-content-factory.gary2049.chatgpt.site","status":"可以使用"},
 {"name":"Gary 社群發文助手","category":"AI工具","audience":"社群／內容","desc":"協助規劃與整理社群貼文內容。","url":"https://gary-learning-hub.onrender.com/gary-social-helper/","status":"可以使用"},
-{"name":"樂樂的英語練習基地","category":"文法與單字","audience":"國中英語／樂樂","desc":"英語單字與複習練習基地。","url":"https://gary-learning-hub.onrender.com/lele-english-review/","status":"可以使用"},
+
 {"name":"Gary 雅思考試的一天","category":"英語檢定","audience":"IELTS 學習者","desc":"IELTS 考試流程與學習情境網站。","url":"https://gary-learning-hub.onrender.com/gary-ielts-day/","status":"可以使用"},
-{"name":"Jasper｜Unit 6 英語練習室","category":"學科複習","audience":"Jasper","desc":"Unit 6 英語課程練習與複習。","url":"https://gary-learning-hub.onrender.com/jasper-unit-practice/","status":"可以使用"},
-{"name":"Module 6 英語練習室","category":"學科複習","audience":"Rita","desc":"Module 6 英語課程練習與複習。","url":"https://gary-learning-hub.onrender.com/rita-unit-practice/","status":"可以使用"},
-{"name":"yo-yo 國文複習所（舊版）","category":"學科複習","audience":"yo-yo","desc":"早期版本，保留供舊連結與內容查閱；新版請優先使用「yo-yo 國文複習站」。","url":"https://gary-learning-hub.onrender.com/yo-yo-chinese-review/","status":"舊版保留"},
+
+
+
 {"name":"Gary 英文卡關診斷中心","category":"成人英語","audience":"成人／上班族","desc":"中英雙語20題、五構面、Likert五點量表；輸出主要卡點，並支援研究資料匯出。","url":"https://gary-learning-hub.onrender.com/english-stuck-diagnosis/","status":"可以使用"},
 {"name":"Gary 成人英文程度雷達","category":"成人英語","audience":"成人／上班族","desc":"中英雙語20題，從聽、說、讀、寫與語言基礎建立成人英文自評能力輪廓。","url":"https://gary-learning-hub.onrender.com/adult-english-radar/","status":"可以使用"},
 {"name":"Gary 英文90天進步計畫","category":"成人英語","audience":"成人／上班族","desc":"把卡點診斷與程度雷達轉成90天三階段行動計畫、每週任務與進度追蹤。","url":"https://gary-learning-hub.onrender.com/english-90day-plan/","status":"可以使用"},
@@ -136,32 +136,32 @@ const sites=[
 {"name":"Business English Survival Kit","category":"商務英語","audience":"上班族／主管","desc":"5大職場情境×15題診斷，完成後提供逐題中英詳解、弱點排序與專屬實戰句型包。","url":"https://gary-learning-hub.onrender.com/business-english-survival-kit/","status":"可以使用"},
 {"name":"Gary Learning Hub","category":"中央管理","audience":"Gary／所有使用者","desc":"100網站唯一入口與管理控制台","url":"https://gary-learning-hub.onrender.com","status":"可以使用"},
 {"name":"Interview English Coach","category":"成人英語","audience":"求職者／轉職者","desc":"12題面試診斷、8題高頻演練、STAR Builder、五構面自評、本機紀錄、可存成 PDF","url":"https://gary-learning-hub.onrender.com/interview-english-coach/","status":"可以使用"},
-{"name":"Sylvia IELTS Writing Sprint","category":"IELTS","audience":"Sylvia","desc":"30天寫作衝刺、每日作答、Gary四項評分、個人錯誤庫、Band進步曲線、診斷處方與自動派課","url":"https://gary-learning-hub.onrender.com/sylvia-ielts-30day/","status":"可以使用"},
-{"name":"Sylvia IELTS Speaking Lab","category":"IELTS","audience":"Sylvia","desc":"Part 1–3題庫、錄音回聽、Gary四項評分、Speaking Error Tracker、Band進步曲線、診斷處方與自動派課","url":"https://gary-learning-hub.onrender.com/sylvia-ielts-speaking/","status":"可以使用"},
+
+
 {"name":"IELTS Task 2 Idea Builder","category":"IELTS","audience":"IELTS學習者","desc":"5類題型、立場決策、雙PEEL論證、反方回應、四段式規劃、四構面自評、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/ielts-task2-idea-builder/","status":"可以使用"},
 {"name":"IELTS Reading Speed Lab","category":"IELTS","audience":"IELTS學習者","desc":"三篇原創閱讀、計時、關鍵字定位、12題題庫、逐題解說、可存成 PDF","url":"https://gary-learning-hub.onrender.com/ielts-reading-speed-lab/","status":"新功能試用中"},
 {"name":"IELTS Speaking Daily 5","category":"IELTS","audience":"IELTS學習者","desc":"每日5題、Part 1–3、計時、錄音回聽、逐字稿、四構面自評、重錄、Streak、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/ielts-speaking-daily-5/","status":"可以使用"},
-{"name":"Jasper Vocabulary Lab","category":"個人化學習","audience":"Jasper","desc":"20字字卡、10題隨機測驗、逐題解析、寄給 Gary 教練的郵件草稿與紀錄備份","url":"https://gary-learning-hub.onrender.com/jasper-vocabulary-lab/","status":"新功能試用中"},
-{"name":"Jasper Reading Lab","category":"個人化學習","audience":"Jasper","desc":"3篇原創短文、15題題庫、每回隨機10題、主旨／細節／推論／證據定位、逐題中英詳解、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/jasper-reading-lab/","status":"可以使用"},
-{"name":"Jasper Exam 100 Lab","category":"個人化學習","audience":"Jasper","desc":"10題考前診斷、五類弱點、即時計分、錯題重練、100分進度、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/jasper-exam-100-lab/","status":"可以使用"},
-{"name":"Judy Spelling Doctor","category":"個人化學習","audience":"Judy","desc":"10題拼字診斷、自動判分、錯字位置分析、錯題重練、歷程保存、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/judy-spelling-doctor/","status":"可以使用"},
-{"name":"Judy Reading Lab","category":"個人化學習","audience":"Judy","desc":"3篇原創短文、15題題庫、每回隨機10題、主旨／細節／推論／證據定位、英文解析＋中文詳解＋全文翻譯、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/judy-reading-lab/","status":"可以使用"},
-{"name":"Judy Grammar Lab","category":"個人化學習","audience":"Judy","desc":"20題文法題庫、每回隨機10題、錯誤類型統計、優先弱點診斷、逐題中英詳解、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/judy-grammar-lab/","status":"可以使用"},
-{"name":"Jerry English Practice Lab","category":"個人化學習","audience":"Jerry","desc":"24題綜合題庫、每回隨機10題，涵蓋字彙／文法／閱讀／句型，四類能力表現、優先弱點診斷、逐題中英詳解、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/jerry-english-practice-lab/","status":"可以使用"},
-{"name":"樂樂 2500 單字診斷站","category":"個人化學習","audience":"樂樂","desc":"5層核心字彙抽樣診斷、30題分層測驗、估計2500字掌握區間、錯詞清單、優先複習層級、錯詞重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/lele-2500-vocabulary-diagnostic/","status":"可以使用"},
-{"name":"樂樂 Word Detective","category":"個人化學習","audience":"樂樂","desc":"Prefix／Root／Suffix／Whole-word 四類拆字診斷、每回12題、陌生字推義、同族字延伸、優先弱點診斷、逐題中英詳解、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/lele-word-detective/","status":"可以使用"},
-{"name":"樂樂 Exam Booster","category":"個人化學習","audience":"樂樂","desc":"20題考前混合診斷，涵蓋單字／文法／閱讀／句型，最弱項目診斷、最後20%衝刺策略、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/lele-exam-booster/","status":"可以使用"},
-{"name":"yo-yo 國文錯題醫生","category":"個人化學習","audience":"yo-yo","desc":"字詞／成語／修辭／語句／文意／閱讀六類診斷、每回12題、優先錯因分類、白話解析、易錯原因、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/yoyo-chinese-mistake-doctor/","status":"可以使用"},
-{"name":"yo-yo 閱讀理解訓練站","category":"個人化學習","audience":"yo-yo","desc":"3篇原創短文、主旨／細節／推論／詞義／證據定位五類診斷、每回隨機10題、白話解析、證據句、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/yoyo-reading-training/","status":"可以使用"},
-{"name":"MA Math Vocabulary Lab","category":"個人化學習","audience":"MA","desc":"Operation／Fraction／Equation／Geometry／Word Problem 五類數學英文詞彙診斷、每回15題、中英詳解、數學例子、優先弱點、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/ma-math-vocabulary-lab/","status":"可以使用"},
-{"name":"MA Math Exam Booster","category":"個人化學習","audience":"MA","desc":"20題數學考前混合診斷，整合 Vocabulary／Calculation／Equation／Geometry／Word Problem／Fraction，最弱類型診斷、最後衝刺策略、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/ma-math-exam-booster/","status":"可以使用"},
-{"name":"Rita English Mastery Lab","category":"個人化學習","audience":"Rita","desc":"20題單元整合診斷，涵蓋 Vocabulary／Grammar／Sentence／Reading／Application，最弱單元診斷、下一輪複習順序、錯題重練、本機歷程、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/rita-english-mastery-lab/","status":"可以使用"},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 {"name":"Gary 樂齡英文每日5字","category":"樂齡英語","audience":"樂齡初學者","desc":"每日5字微學習、大字介面、中英對照、慢速發音、例句、5題小測、每日完成紀錄、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/gary-senior-english-5-words/","status":"可以使用"},
 {"name":"Gary 樂齡英文每日一句","category":"樂齡英語","audience":"樂齡初學者","desc":"每日一句生活英文、大字介面、中英對照、慢速／正常語速播放、三次跟讀、情境回應小測、每日完成紀錄、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/gary-senior-english-daily-sentence/","status":"可以使用"},
 {"name":"樂齡旅遊英文 Survival English","category":"樂齡英語","audience":"樂齡旅遊者","desc":"機場／飯店／餐廳／交通／購物／求助六大情境、每情境5句、大字中英對照、慢速／正常語速播放、5題小測、完成紀錄、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/senior-survival-english/","status":"可以使用"},
-{"name":"Sylvia IELTS Command Center","category":"IELTS","audience":"Sylvia","desc":"整合 Listening／Reading／Writing／Speaking：最新 Band、最大瓶頸、今天唯一任務、下次模考日期與考試倒數","url":"https://gary-learning-hub.onrender.com/sylvia-ielts-command-center/","status":"可以使用"},
-{"name":"Sylvia IELTS Reading Lab","category":"IELTS","audience":"Sylvia","desc":"Reading Band、正確題數、時間管理、錯誤類型、診斷處方與下一次專項","url":"https://gary-learning-hub.onrender.com/sylvia-ielts-reading/","status":"可以使用"},
-{"name":"Sylvia IELTS Listening Lab","category":"IELTS","audience":"Sylvia","desc":"Listening Band、正確題數、錯誤類型、診斷處方、微聽力訓練與下一次專項","url":"https://gary-learning-hub.onrender.com/sylvia-ielts-listening/","status":"可以使用"},
+
+
+
 {"name":"IELTS Mock Test Lab","category":"IELTS","audience":"IELTS學習者","desc":"Listening／Reading／Writing／Speaking 四科模考、Overall Band、最低科目、前後趨勢、錯誤分類、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/ielts-mock-test-lab/","status":"可以使用"},
 {"name":"IELTS Listening Mini Test","category":"IELTS","audience":"IELTS學習者","desc":"原創10題：Part 1生活對話＋Part 4學術獨白、正式模式一次播放、自動判分、中文詳解、錯題重練、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/ielts-listening-mini-test/","status":"可以使用"},
 {"name":"IELTS Academic Writing Mini Test","category":"IELTS","audience":"IELTS學習者","desc":"原創 Task 1 表格題＋Task 2 Discussion Essay、60分鐘計時、150／250字、四構面自評、完成度檢查、可存成 PDF 並寄給 Gary 教練","url":"https://gary-learning-hub.onrender.com/ielts-writing-mini-test/","status":"可以使用"},
