@@ -1,4 +1,11 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TOEIC Part 6 Context Lab｜T-PASS</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TOEIC Part 6 Context Lab｜T-PASS</title>
+<meta name="description" content="篇章填空、上下文判斷、句子插入、中文詳解、錯誤分類、PDF與成績紀錄。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TOEIC Part 6 Context Lab｜T-PASS">
+<meta property="og:description" content="篇章填空、上下文判斷、句子插入、中文詳解、錯誤分類、PDF與成績紀錄。">
+<meta property="og:url" content="https://gary-learning-hub.onrender.com/toeic-part6-context-lab/">
+<meta property="og:image" content="https://gary-learning-hub.onrender.com/assets/og-image.png">
+<meta property="og:locale" content="zh_TW"><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",system-ui,sans-serif;color:#14213d;background:#f6f8fb}
 *{box-sizing:border-box}body{margin:0;background:#f6f8fb}.wrap{max-width:920px;margin:auto;padding:18px}
 .hero{background:#14213d;color:#fff;padding:24px;border-radius:20px;margin:12px 0}.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}
@@ -10,7 +17,9 @@ h2{color:#203864}.muted{color:#64748b;line-height:1.7}.passage{background:#f8faf
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f4f7fb;border-radius:12px;padding:14px;text-align:center}.stat b{display:block;font-size:24px}
 input[type=text],input[type=email]{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:17px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:700px){.row,.statgrid{grid-template-columns:1fr}.wrap{padding:10px}.btn{width:100%;margin:5px 0}}
-</style></head><body><main class="wrap">
+</style><script src="/assets/hub-nav.js" defer></script>
+<script src="/assets/privacy-notice.js" defer></script>
+</head><body><main class="wrap">
 <section class="hero"><h1>TOEIC Part 6 Context Lab</h1><p>篇章填空｜上下文判斷｜句子插入｜文法與字彙整合</p></section>
 <section class="card"><div class="row"><input id="name" type="text" placeholder="姓名"><input id="email" type="email" placeholder="Email（選填）"></div><p class="muted">本練習為自編 TOEIC 類型題，非 ETS 官方題目。完成後會提供中文詳解、錯誤分類與 PDF。</p></section>
 <section class="card"><h2>Part 6 模擬題組</h2><div id="sets"></div></section>
@@ -46,7 +55,7 @@ function grade(){
  state.records.unshift({date:last.date,score,primary});state.records=state.records.slice(0,20);localStorage.setItem(KEY,JSON.stringify(state));
  result.innerHTML='<div class="resultBox"><div class="statgrid"><div class="stat">成績<b>'+score+'</b></div><div class="stat">答對<b>'+details.filter(x=>x.ok).length+'/5</b></div><div class="stat">主要弱點<b>'+primary+'</b></div></div>'+details.map((d,i)=>'<div class="review '+(d.ok?'correct':'wrong')+'"><b>'+(i+1)+'. '+d.id+' '+(d.ok?'✓':'✗')+'</b><br>你的答案：'+d.student_text+'<br>正確答案：'+d.correct_text+'<br>類型：'+d.type+'<br>解析：'+d.exp+'</div>').join('')+'</div>'
 }
-function printPdf(){if(!last){alert("請先完成測驗。");return}const w=window.open('','_blank');w.document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>Part 6 Result</title><style>body{font-family:Arial,"Noto Sans TC";padding:28px;color:#14213d}table{width:100%;border-collapse:collapse}th,td{border:1px solid #aaa;padding:8px;text-align:left}@media print{button{display:none}}</style></head><body><h1>TOEIC Part 6 Context Lab 結果</h1><p>姓名：'+last.name+'</p><p>日期：'+last.date+'</p><p>成績：'+last.score+' 分</p><p>主要弱點：'+last.primary+'</p><table><tr><th>#</th><th>題號</th><th>你的答案</th><th>正解</th><th>類型</th><th>結果</th></tr>'+last.details.map((d,i)=>'<tr><td>'+(i+1)+'</td><td>'+d.id+'</td><td>'+d.student_text+'</td><td>'+d.correct_text+'</td><td>'+d.type+'</td><td>'+(d.ok?'O':'X')+'</td></tr>').join('')+'</table><p>請使用瀏覽器「列印／分享」並選擇「儲存為 PDF」。</p><button onclick="window.print()">列印／儲存 PDF</button><script src="/assets/toeic-return.js?v=20261101"></script>
-</body></html>');w.document.close();setTimeout(()=>w.print(),300)}
+function printPdf(){if(!last){alert("請先完成測驗。");return}const w=window.open('','_blank');w.document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>Part 6 Result</title><style>body{font-family:Arial,"Noto Sans TC";padding:28px;color:#14213d}table{width:100%;border-collapse:collapse}th,td{border:1px solid #aaa;padding:8px;text-align:left}@media print{button{display:none}}</style></head><body><h1>TOEIC Part 6 Context Lab 結果</h1><p>姓名：'+last.name+'</p><p>日期：'+last.date+'</p><p>成績：'+last.score+' 分</p><p>主要弱點：'+last.primary+'</p><table><tr><th>#</th><th>題號</th><th>你的答案</th><th>正解</th><th>類型</th><th>結果</th></tr>'+last.details.map((d,i)=>'<tr><td>'+(i+1)+'</td><td>'+d.id+'</td><td>'+d.student_text+'</td><td>'+d.correct_text+'</td><td>'+d.type+'</td><td>'+(d.ok?'O':'X')+'</td></tr>').join('')+'</table><p>請使用瀏覽器「列印／分享」並選擇「儲存為 PDF」。</p><button onclick="window.print()">列印／儲存 PDF</button></body></html>');w.document.close();setTimeout(()=>w.print(),300)}
 grade.onclick=grade;retry.onclick=make;pdf.onclick=printPdf;make();
-</script></body></html>
+</script><script src="/assets/toeic-return.js?v=20261101"></script>
+</body></html>
