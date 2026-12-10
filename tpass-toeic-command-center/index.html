@@ -121,19 +121,40 @@
 <p><b>驗證：</b>Mock Test Lab → Gary 教練校準</p>
 <p><b>主線：</b>目前所有正式學習決策、進度與下一步都以本 Command Center 為準；舊 Member Dashboard 保留待日後整合。</p>
 </section>
-<section class="panel"><h2>T-PASS 90 教練版</h2><p><b>方案價格：NT$29,800 起</b></p><p>適合已經投入不少時間，但仍不知道自己真正卡在哪裡，或分數長期停滯的 TOEIC 學習者。</p><div class="steps"><div class="step"><h3>你會得到</h3><p>初始診斷解讀、90 天個人化提分路徑、專項訓練安排、模考數據追蹤、關鍵節點校準。</p></div><div class="step"><h3>Gary 親自介入</h3><p>Step 2 教練解讀與 Step 6 教練校準。標準練習由系統處理，真正需要判斷的地方由教練處理。</p></div></div><p><a class="btn primary" href="#coach-apply">申請 T-PASS 90 教練版</a></p></section><section class="panel" id="coach-apply"><h2>預約 Gary 教練</h2><p>FIONA 從 290 分進步到 705 分；JIM 在七百多分時繼續朝更高目標前進。你的起點與目標是什麼？留下資料，讓 Gary 從你的學習狀況開始判斷。</p><p class="muted">留下目前分數、目標分數與方便聯絡時段，Gary 再確認是否適合進入 T-PASS 90。</p><form action="https://formsubmit.co/godlovesyou127888@gmail.com" method="POST">
+<section class="panel"><h2>T-PASS 90 教練版</h2><p><b>方案價格：NT$29,800 起</b></p><p>適合已經投入不少時間，但仍不知道自己真正卡在哪裡，或分數長期停滯的 TOEIC 學習者。</p><div class="steps"><div class="step"><h3>你會得到</h3><p>初始診斷解讀、90 天個人化提分路徑、專項訓練安排、模考數據追蹤、關鍵節點校準。</p></div><div class="step"><h3>Gary 親自介入</h3><p>Step 2 教練解讀與 Step 6 教練校準。標準練習由系統處理，真正需要判斷的地方由教練處理。</p></div></div><p><a class="btn primary" href="#coach-apply">申請 T-PASS 90 教練版</a></p></section><section class="panel" id="coach-apply"><h2>預約 Gary 教練</h2><p>FIONA 從 290 分進步到 705 分；JIM 在七百多分時繼續朝更高目標前進。你的起點與目標是什麼？留下資料，讓 Gary 從你的學習狀況開始判斷。</p><p class="muted">留下目前分數、目標分數與方便聯絡時段，Gary 再確認是否適合進入 T-PASS 90。</p><form id="coachForm" action="https://formsubmit.co/godlovesyou127888@gmail.com" method="POST" novalidate>
 <input type="hidden" name="_subject" value="T-PASS 90 教練版申請">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_autoresponse" value="已收到你的 T-PASS 90 教練版申請。Gary 會依你提供的目前分數、目標分數與學習狀況進一步確認。">
 <input type="hidden" name="_next" value="https://gary-learning-hub.onrender.com/toeic-submit-complete/">
-<p><label>姓名<br><input name="name" required style="width:100%;padding:11px;border:1px solid #dce7e2;border-radius:10px"></label></p>
-<p><label>Email<br><input type="email" name="email" required style="width:100%;padding:11px;border:1px solid #dce7e2;border-radius:10px"></label></p>
+<p><label>姓名（必填）<br><input name="name" required autocomplete="name" style="width:100%;padding:11px;border:1px solid #dce7e2;border-radius:10px"></label></p>
+<p><label>Email（必填）<br><input type="email" name="email" required autocomplete="email" inputmode="email" style="width:100%;padding:11px;border:1px solid #dce7e2;border-radius:10px"></label></p>
 <p><label>目前 TOEIC 分數<br><input name="current_score" placeholder="例如 550" style="width:100%;padding:11px;border:1px solid #dce7e2;border-radius:10px"></label></p>
 <p><label>目標 TOEIC 分數<br><input name="target_score" placeholder="例如 750" style="width:100%;padding:11px;border:1px solid #dce7e2;border-radius:10px"></label></p>
 <p><label>目前最困擾的問題<br><textarea name="main_problem" rows="4" style="width:100%;padding:11px;border:1px solid #dce7e2;border-radius:10px"></textarea></label></p>
 <p><label>方便聯絡時段<br><input name="preferred_time" placeholder="例如 平日 19:00–21:00" style="width:100%;padding:11px;border:1px solid #dce7e2;border-radius:10px"></label></p>
-<button class="btn primary" type="submit">送出教練版申請</button>
-</form></section>
+<p id="coachMsg" role="alert" aria-live="assertive" style="display:none;margin:8px 0;padding:10px 12px;border-radius:10px;background:#fdecea;color:#8a1c1c;font-weight:700"></p>
+<button class="btn primary" type="submit" id="coachSubmit">送出教練版申請</button>
+<p class="muted" style="margin-top:8px">送出後會跳到確認頁。如果一直沒有反應，也可以直接寫信到 godlovesyou127888@gmail.com。</p>
+</form>
+<script>
+{
+const f=document.getElementById('coachForm'),msg=document.getElementById('coachMsg'),btn=document.getElementById('coachSubmit');
+const show=t=>{msg.textContent=t;msg.style.display='block'};
+f.addEventListener('input',e=>{e.target.style.borderColor='';if(msg.style.display==='block'&&f.checkValidity())msg.style.display='none'});
+f.addEventListener('submit',e=>{
+ f.querySelectorAll('input,textarea').forEach(x=>{if(x.type!=='hidden')x.value=x.value.trim()});
+ const bad=[...f.querySelectorAll('input,textarea')].filter(x=>x.type!=='hidden'&&!x.checkValidity());
+ if(bad.length){e.preventDefault();
+  bad.forEach(x=>x.style.borderColor='#c0392b');
+  const x=bad[0],lab=(x.closest('label')?.firstChild?.textContent||'').replace('（必填）','').trim();
+  show(x.validity.valueMissing?'請填寫「'+lab+'」，才能送出申請。':'「'+lab+'」格式不正確，請檢查後再送出。');
+  x.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>x.focus({preventScroll:true}),300);return}
+ btn.disabled=true;btn.textContent='送出中，請稍候…';msg.style.display='none';
+ setTimeout(()=>{btn.disabled=false;btn.textContent='送出教練版申請'},15000);
+});
+window.addEventListener('pageshow',()=>{btn.disabled=false;btn.textContent='送出教練版申請'});
+}
+</script></section>
 <section class="panel" id="paid-conversion">
 <h2>TOEIC 唯一轉換路徑</h2>
 <p><strong>入口</strong> Command Center → <strong>診斷</strong> Weakness Radar／模考 → <strong>處方</strong> 90-Day Plan → <strong>CTA</strong> Gary 高分策略診斷 → <strong>服務</strong> 個人化提分方案</p>
