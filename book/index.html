@@ -97,8 +97,8 @@ footer{padding:1.5rem 0 3rem;color:var(--muted);font-size:.9em}
     <p>一次旅行、一份手藝、一段想留給家人的回憶。先從第一節開始。</p>
   </div></header>
   <main class="wrap">
+    <a class="btn big hidden" href="#step1" id="resumeBtn">繼續寫上次的書 →</a>
     <a class="btn big" href="#step1" id="startBtn">免費用 AI 寫一本書 →</a>
-    <a class="btn light hidden" href="#step1" id="resumeBtn">繼續寫上次的書</a>
     <div class="card">
       <h2>只要 5 步</h2>
       <ol class="steplist">
@@ -324,7 +324,7 @@ function refresh(){
   var started=S.topic||S.title||S.sections.some(function(s){return s.text;});
   $("resumeBtn").classList.toggle("hidden",!started);
   $("startBtn").textContent=started?"從第 1 步重新看一次":"免費用 AI 寫一本書 →";
-  $("startBtn").classList.toggle("light",!!started);
+  $("startBtn").classList.toggle("light",!!started);$("startBtn").classList.toggle("big",!started);
   $("resumeBtn").setAttribute("href","#"+(S.sections.some(function(s){return s.text;})?"step4":S.title?"step3":S.topic?"step2":"step1"));
 }
 function show(){
