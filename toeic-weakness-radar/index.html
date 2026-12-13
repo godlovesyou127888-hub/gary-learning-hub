@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TOEIC Weakness Radar｜Gary Learning Hub</title>
-<meta name="description" content="中英雙語20題，診斷聽力、閱讀、字彙文法、解題策略、時間與考場表現；結果同時寄給你和 Gary 教練。">
+<title>多益免費線上測驗｜20 題找出你的失分弱點（免註冊）</title>
+<meta name="description" content="免費、免註冊的多益線上弱點測驗：20 題約 5 分鐘，立即看到聽力、閱讀、字彙文法、解題策略與考場表現哪裡最拖分，並拿到下一步練習建議。">
+<link rel="canonical" href="https://gary-learning-hub.onrender.com/toeic-weakness-radar/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TOEIC Weakness Radar｜Gary Learning Hub">
-<meta property="og:description" content="中英雙語20題，診斷聽力、閱讀、字彙文法、解題策略、時間與考場表現；結果同時寄給你和 Gary 教練。">
+<meta property="og:title" content="多益免費線上測驗｜20 題找出你的失分弱點（免註冊）">
+<meta property="og:description" content="免費、免註冊的多益線上弱點測驗：20 題約 5 分鐘，立即看到聽力、閱讀、字彙文法、解題策略與考場表現哪裡最拖分，並拿到下一步練習建議。">
 <meta property="og:url" content="https://gary-learning-hub.onrender.com/toeic-weakness-radar/">
 <meta property="og:image" content="https://gary-learning-hub.onrender.com/assets/og-image.png">
 <meta property="og:locale" content="zh_TW">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "多益免費線上測驗｜20 題找出你的失分弱點（免註冊）", "url": "https://gary-learning-hub.onrender.com/toeic-weakness-radar/", "description": "免費、免註冊的多益線上弱點測驗：20 題約 5 分鐘，立即看到聽力、閱讀、字彙文法、解題策略與考場表現哪裡最拖分，並拿到下一步練習建議。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "zh-TW", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "provider": {"@type": "Organization", "name": "Skywalker Co., Ltd. 神隊友有限公司"}}, {"@context": "https://schema.org", "@type": "Quiz", "name": "多益弱點自我診斷 20 題", "about": {"@type": "Thing", "name": "TOEIC"}, "educationalLevel": "多益準備者", "inLanguage": "zh-TW", "isAccessibleForFree": true, "url": "https://gary-learning-hub.onrender.com/toeic-weakness-radar/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "要註冊或留 Email 才能做嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不用。打開頁面就能直接作答，結果立即顯示在畫面上。只有想把結果寄給自己或 Gary 教練時，才需要填姓名與 Email。"}}, {"@type": "Question", "name": "總共幾題？要做多久？", "acceptedAnswer": {"@type": "Answer", "text": "20 題，每題選 1 到 5，通常 5 分鐘內可以完成。"}}, {"@type": "Question", "name": "這是多益模擬考嗎？會算出分數嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不是模擬考，也不會預測分數。這是依你最近三個月準備狀況作答的弱點自我診斷，幫你找出五個面向中最拖分的地方。"}}, {"@type": "Question", "name": "結果準嗎？", "acceptedAnswer": {"@type": "Answer", "text": "結果反映你自己的作答，越貼近真實狀況越準。建議搭配一次模考或錯題整理一起看，判斷會更穩。"}}, {"@type": "Question", "name": "跟正式多益考試差在哪？", "acceptedAnswer": {"@type": "Answer", "text": "正式多益測的是英文能力；這份測驗找的是你準備時卡住的原因，例如單字反應慢、長句看不懂、時間不夠或考場緊張。"}}, {"@type": "Question", "name": "做完之後要練什麼？", "acceptedAnswer": {"@type": "Answer", "text": "結果會列出第一優先與第二優先的弱點和練習方向，也可以接著用免費的錯題醫生與 Part 5、Part 7 練習站。"}}]}]</script>
 <style>
 :root{--bg:#f6f4ee;--card:#fffdf8;--text:#314247;--muted:#687b80;--line:#dce7e2;--accent:#6f9993;--accent2:#8fb1ab;--soft:#eef6f3;--amber:#b28959}
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:20px;line-height:1.8}
@@ -22,28 +24,33 @@ main{padding:30px 20px 64px}.panel{background:var(--card);border:2px solid var(-
 .progress{height:16px;background:#e7efec;border-radius:999px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#7ba29c,#9bbdb7);width:0}
 .result{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#f7faf8}.score{font-size:34px;font-weight:900}.path{padding:14px;border-left:5px solid var(--accent);background:#f1f7f4;border-radius:10px;margin:12px 0}.hidden{display:none}
 @media(max-width:760px){.grid,.result,.scale{grid-template-columns:1fr}.scale label{text-align:left}.scale input{display:inline-block;margin-right:8px}}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:15px;font-weight:700}
+@media(max-width:600px){header h1{font-size:28px;line-height:1.35;margin-bottom:10px}header .lead{font-size:17px;line-height:1.75}.cc-bar strong{display:none}.cc-bar{padding:6px 12px!important}.cc-bar a{padding:5px 8px!important;font-size:14px}}
 </style>
 <script src="/tpass-next/core.js?v=20261101-toeic-unify-pilot"></script><script src="/assets/privacy-notice.js" defer></script>
 </head>
-<body><div style="background:#314247;color:#fff;padding:10px 16px;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif"><div style="max-width:1100px;margin:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><strong>T-PASS TOEIC Command Center｜Step 1｜初始診斷</strong><a href="/tpass-toeic-command-center/" style="color:#fff;background:#6f9993;padding:7px 10px;border-radius:9px;text-decoration:none;font-weight:700">← 回 Command Center</a><a href="/toeic-mistake-doctor/" style="color:#314247;background:#fffdf8;padding:7px 10px;border-radius:9px;text-decoration:none;font-weight:700">下一步：Mistake Doctor →</a></div></div>
-<header><div class="wrap"><h1>#28 TOEIC Weakness Radar<br><span style="font-size:.58em">TOEIC Weakness Diagnostic Radar</span></h1><p class="lead">用 20 題快速定位多益真正弱點：Listening、Reading、Vocabulary & Grammar、Strategy、Time & Performance。</p><p><a class="btn secondary" href="/">← Gary Learning Hub</a> <a class="btn secondary" href="/english-stuck-diagnosis/">#25 卡關診斷</a> <a class="btn secondary" href="/english-90day-plan/">#27 90天計畫</a></p></div></header>
+<body><div class="cc-bar" style="background:#314247;color:#fff;padding:10px 16px;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif"><div style="max-width:1100px;margin:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><strong>T-PASS TOEIC Command Center｜Step 1｜初始診斷</strong><a href="/tpass-toeic-command-center/" style="color:#fff;background:#6f9993;padding:7px 10px;border-radius:9px;text-decoration:none;font-weight:700">← 回 Command Center</a><a href="/toeic-mistake-doctor/" style="color:#314247;background:#fffdf8;padding:7px 10px;border-radius:9px;text-decoration:none;font-weight:700">下一步：Mistake Doctor →</a></div></div>
+<header><div class="wrap"><h1>多益免費線上測驗：20 題找出你的失分弱點</h1>
+<p class="facts" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><span class="tag">20 題</span><span class="tag">約 5 分鐘</span><span class="tag">免註冊</span><span class="tag">結果立即顯示</span></p>
+<p><a class="btn primary" href="#quiz" onclick="setTimeout(function(){var f=document.querySelector('#quiz input');if(f)f.focus()},300)">立即開始測驗（免註冊）</a> <a class="btn secondary" href="#faq">常見問題</a></p>
+<p class="lead">不用註冊、不用留 Email，打開就能做。這份測驗依你最近三個月準備多益的狀況，用 20 題找出聽力、閱讀、字彙文法、解題策略、時間與考場表現中，哪一項最拖你的分數。約 5 分鐘完成，結果立即顯示，並附上第一優先和第二優先的練習方向。適合分數卡住、不知道下一步該練什麼的多益考生。</p></div></header>
 <main class="wrap">
-<section class="panel"><h2>基本資料｜Profile</h2><div class="grid">
-<div class="field"><label>姓名｜Name</label><input id="studentName" name="student_name" form="weaknessDeliveryForm" required></div>
-<div class="field"><label>Email</label><input id="studentEmail" name="email" form="weaknessDeliveryForm" type="email" required></div>
-<div class="field"><label>目前 TOEIC 分數｜Current Score</label><input id="currentScore" type="number" min="10" max="990" placeholder="例如 570"></div>
-<div class="field"><label>目標分數｜Target Score</label><input id="targetScore" type="number" min="10" max="990" placeholder="例如 800"></div>
+
+<section class="panel"><h2>作答方式</h2><p class="muted">請依最近三個月準備 TOEIC 的真實狀況作答。1 = 幾乎不是問題，5 = 非常明顯。分數越高，代表該弱點越需要優先處理。</p><div class="progress"><div class="bar" id="bar"></div></div><p class="foot" id="pt">0 / 20</p></section>
+
+<div id="draftStatus" class="path" style="margin-bottom:12px"><b>作答會自動保存在這台裝置：</b>重新整理或下次打開，都能從上次的進度繼續。</div><form id="quiz"></form>
+
+<section class="panel"><h2>想把結果寄給自己或 Gary 教練？（選填）</h2><p class="muted">不填也能看到結果。分數用來計算和目標的差距；姓名與 Email 只在寄送結果時使用。</p><div class="grid">
+<div class="field"><label for="studentName">姓名（選填）</label><input id="studentName" name="student_name" form="weaknessDeliveryForm"></div>
+<div class="field"><label for="studentEmail">Email（選填）</label><input id="studentEmail" name="email" form="weaknessDeliveryForm" type="email"></div>
+<div class="field"><label for="currentScore">目前多益分數（選填）</label><input id="currentScore" type="number" min="10" max="990" placeholder="例如 570"></div>
+<div class="field"><label for="targetScore">目標分數（選填）</label><input id="targetScore" type="number" min="10" max="990" placeholder="例如 800"></div>
 </div></section>
-
-<section class="panel"><h2>作答方式｜Instructions</h2><p class="muted">請依最近三個月準備 TOEIC 的真實狀況作答。1 = 幾乎不是問題，5 = 非常明顯。分數越高，代表該弱點越需要優先處理。</p><div class="progress"><div class="bar" id="bar"></div></div><p class="foot" id="pt">0 / 20</p></section>
-
-<div id="draftStatus" class="path" style="margin-bottom:12px"><b>進度保護已開啟：</b>姓名、Email、分數與每題作答會自動保存；重新整理或重新開啟本頁可恢復。</div><form id="quiz"></form>
-
-<section class="panel"><button class="btn primary" type="button" onclick="calculate()">產生弱點雷達｜Generate Radar</button> <button class="btn secondary" type="button" onclick="downloadCSV()">下載 CSV</button></section>
+<section class="panel"><button class="btn primary" type="button" onclick="calculate()">看我的弱點結果</button> <button class="btn secondary" type="button" onclick="downloadCSV()">下載 CSV</button></section>
 
 <section id="resultPanel" class="panel hidden"><h2>你的 TOEIC 弱點輪廓</h2><div id="headline"></div><div class="result" id="boxes"></div><div id="recommendation"></div>
 <p><button class="btn secondary" type="button" onclick="window.print()">列印／儲存 PDF</button></p>
-<p><button class="btn secondary" type="button" onclick="copyWeaknessReport()">複製完整結果</button></p><div class="path" id="appsScriptPilot"><b>Google Apps Script 統一交付｜試點模式</b><p>先下載本次完整 JSON 備份，再前往統一寄送頁。舊版 FormSubmit 暫時保留，不會自動重複送出。Gmail 實收與 Sheets 紀錄驗收前，本入口不列為正式交付。</p><p><button class="btn secondary" type="button" onclick="downloadWeaknessJSONPilot()">① 下載完整 JSON</button> <button class="btn primary" type="button" onclick="startWeaknessAppsScriptPilot()">② 前往 Google Apps Script 寄送頁</button></p><p id="weaknessPilotStatus" role="status">Google Sheets＋Gmail 試點已核實；下載檔讀回待驗收。</p><label for="weaknessJsonVerify"><b>③ 驗證實際下載的 JSON 檔</b></label><input id="weaknessJsonVerify" type="file" accept=".json,application/json"><p id="weaknessJsonVerifyStatus" role="status">尚未選取下載檔。本機讀取，不會上傳。</p></div><p class="muted">舊版 FormSubmit 若顯示 Thanks 但沒有收到信，請先用「複製完整結果」保存 20 題完整紀錄。</p><form id="weaknessDeliveryForm" action="https://formsubmit.co/godlovesyou127888@gmail.com" method="POST" onsubmit="return prepareDelivery()">
+<p><button class="btn secondary" type="button" onclick="copyWeaknessReport()">複製完整結果</button></p><div class="path" id="appsScriptPilot"><b>把結果寄給自己與 Gary 教練</b><p>先下載結果備份檔，再到寄送頁送出。寄送需要上方的姓名與 Email。</p><p><button class="btn secondary" type="button" onclick="downloadWeaknessJSONPilot()">① 下載結果備份檔</button> <button class="btn primary" type="button" onclick="startWeaknessAppsScriptPilot()">② 前往寄送頁</button></p><p id="weaknessPilotStatus" role="status"></p><label for="weaknessJsonVerify"><b>③ 驗證實際下載的 JSON 檔</b></label><input id="weaknessJsonVerify" type="file" accept=".json,application/json"><p id="weaknessJsonVerifyStatus" role="status">尚未選取下載檔。本機讀取，不會上傳。</p></div><p class="muted">舊版 FormSubmit 若顯示 Thanks 但沒有收到信，請先用「複製完整結果」保存 20 題完整紀錄。</p><form id="weaknessDeliveryForm" action="https://formsubmit.co/godlovesyou127888@gmail.com" method="POST" onsubmit="return prepareDelivery()">
 <input type="hidden" name="_subject" value="TOEIC Weakness Radar｜Student Result">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_autoresponse" value="已收到你的 TOEIC Weakness Radar 結果。這封信是你的結果副本，請保留作為後續學習與複測參考。">
@@ -52,6 +59,8 @@ main{padding:30px 20px 64px}.panel{background:var(--card);border:2px solid var(-
 <input type="hidden" name="current_score" id="sendCurrent"><input type="hidden" name="target_score" id="sendTarget"><input type="hidden" name="primary_weakness" id="sendPrimary"><input type="hidden" name="secondary_weakness" id="sendSecondary"><input type="hidden" name="all_scores" id="sendScores"><input type="hidden" name="question_responses" id="sendResponses"><input type="hidden" name="question_responses_json" id="sendResponsesJson"><input type="hidden" name="submitted_at" id="sendTime">
 <button class="btn secondary" type="submit">FormSubmit 備援寄送</button>
 </form></section>
+<section class="panel" id="faq"><h2>常見問題</h2><h3 style="margin:16px 0 4px;font-size:18px">要註冊或留 Email 才能做嗎？</h3><p style="margin:0">不用。打開頁面就能直接作答，結果立即顯示在畫面上。只有想把結果寄給自己或 Gary 教練時，才需要填姓名與 Email。</p><h3 style="margin:16px 0 4px;font-size:18px">總共幾題？要做多久？</h3><p style="margin:0">20 題，每題選 1 到 5，通常 5 分鐘內可以完成。</p><h3 style="margin:16px 0 4px;font-size:18px">這是多益模擬考嗎？會算出分數嗎？</h3><p style="margin:0">不是模擬考，也不會預測分數。這是依你最近三個月準備狀況作答的弱點自我診斷，幫你找出五個面向中最拖分的地方。</p><h3 style="margin:16px 0 4px;font-size:18px">結果準嗎？</h3><p style="margin:0">結果反映你自己的作答，越貼近真實狀況越準。建議搭配一次模考或錯題整理一起看，判斷會更穩。</p><h3 style="margin:16px 0 4px;font-size:18px">跟正式多益考試差在哪？</h3><p style="margin:0">正式多益測的是英文能力；這份測驗找的是你準備時卡住的原因，例如單字反應慢、長句看不懂、時間不夠或考場緊張。</p><h3 style="margin:16px 0 4px;font-size:18px">做完之後要練什麼？</h3><p style="margin:0">結果會列出第一優先與第二優先的弱點和練習方向，也可以接著用免費的錯題醫生與 Part 5、Part 7 練習站。</p>
+<h2 style="margin-top:24px">做完測驗之後</h2><ul><li><a href="/toeic-mistake-doctor/">多益錯題醫生：整理最近的錯題原因</a></li><li><a href="/toeic-part5-grammar-lab/">多益 Part 5 文法免費練習</a></li><li><a href="/toeic-part7-reading-lab/">多益 Part 7 閱讀免費練習</a></li><li><a href="/toeic-free-resources/">更多多益免費線上資源</a></li></ul></section>
 </main>
 
 <script>
@@ -154,7 +163,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 restoreWeaknessDraft();
 
 function collect(){let totals={Listening:0,Reading:0,VocabGrammar:0,Strategy:0,Performance:0},counts={Listening:0,Reading:0,VocabGrammar:0,Strategy:0,Performance:0},raw=[],responses=[];for(let i=0;i<Q.length;i++){const a=document.querySelector(`input[name="q${i}"]:checked`);if(!a)return {incomplete:i};const v=Number(a.value),k=Q[i][1];totals[k]+=v;counts[k]++;raw.push(v);responses.push({question_id:Q[i][0],dimension:k,question_zh:Q[i][2],question_en:Q[i][3],student_answer:v,answer_label:(scale.find(s=>s[0]===v)||[])[1]||""})}const scores=Object.keys(totals).map(k=>({k,mean:Math.round(totals[k]/counts[k]*100)/100,index:Math.round(totals[k]/counts[k]*20)})).sort((a,b)=>b.mean-a.mean);return{raw,responses,scores}}
-function calculate(){if(!studentName.value.trim()){alert("請先填姓名。");studentName.focus();return}if(!studentEmail.value||!studentEmail.checkValidity()){alert("請填有效 Email。");studentEmail.focus();return}const r=collect();if(r&&r.incomplete!=null){focusWeaknessQuestion(r.incomplete,"Q"+(r.incomplete+1)+" 尚未作答。");return}const p=r.scores[0],s=r.scores[1];headline.innerHTML=`<p><b>主要弱點：</b>${labels[p.k]} <span class="score">${p.mean}/5</span></p><p><b>次要弱點：</b>${labels[s.k]} ${s.mean}/5</p>`;boxes.innerHTML=r.scores.map(x=>`<div class="box"><b>${labels[x.k]}</b><div class="score">${x.mean}/5</div><div>${x.index}/100</div></div>`).join("");recommendation.innerHTML=`<div class="path"><b>第一優先：</b>${advice[p.k]}</div><div class="path"><b>第二優先：</b>${advice[s.k]}</div><div class="path"><b>完成線：</b>先連續執行 14 天，再做一次相同雷達，不要同時改太多方法。</div>`;resultPanel.classList.remove("hidden");resultPanel.scrollIntoView({behavior:"smooth"});localStorage.setItem("toeic_weakness_radar_v1",JSON.stringify({name:studentName.value,email:studentEmail.value,current:currentScore.value,target:targetScore.value,scores:r.scores,responses:r.responses,date:new Date().toISOString()}));localStorage.removeItem(WEAKNESS_DRAFT_KEY)}
+function calculate(){const r=collect();if(r&&r.incomplete!=null){focusWeaknessQuestion(r.incomplete,"Q"+(r.incomplete+1)+" 尚未作答。");return}const p=r.scores[0],s=r.scores[1];headline.innerHTML=`<p><b>主要弱點：</b>${labels[p.k]} <span class="score">${p.mean}/5</span></p><p><b>次要弱點：</b>${labels[s.k]} ${s.mean}/5</p>`;boxes.innerHTML=r.scores.map(x=>`<div class="box"><b>${labels[x.k]}</b><div class="score">${x.mean}/5</div><div>${x.index}/100</div></div>`).join("");recommendation.innerHTML=`<div class="path"><b>第一優先：</b>${advice[p.k]}</div><div class="path"><b>第二優先：</b>${advice[s.k]}</div><div class="path"><b>完成線：</b>先連續執行 14 天，再做一次相同雷達，不要同時改太多方法。</div>`;resultPanel.classList.remove("hidden");resultPanel.scrollIntoView({behavior:"smooth"});localStorage.setItem("toeic_weakness_radar_v1",JSON.stringify({name:studentName.value,email:studentEmail.value,current:currentScore.value,target:targetScore.value,scores:r.scores,responses:r.responses,date:new Date().toISOString()}));localStorage.removeItem(WEAKNESS_DRAFT_KEY)}
 function buildWeaknessReport(){
  const r=collect();
  if(r&&r.incomplete!=null)return "";
