@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunter English Academy｜從 E-Rank 到 S-Rank 的英語冒險</title>
+<meta name="description" content="國小、國中英語遊戲化練習：20個冒險單字配對、原創閱讀測驗、三大時態、句子重組與口說情境，完成任務拿 XP，從 E-Rank 升到 S-Rank，可列印結業證書。免註冊、有發音。">
+<link rel="canonical" href="https://gary-learning-hub.onrender.com/solo-leveling-english/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hunter English Academy｜從 E-Rank 到 S-Rank 的英語冒險">
+<meta property="og:description" content="國小、國中英語遊戲化練習：20個冒險單字配對、原創閱讀測驗、三大時態、句子重組與口說情境，完成任務拿 XP，從 E-Rank 升到 S-Rank，可列印結業證書。免註冊、有發音。">
+<meta property="og:url" content="https://gary-learning-hub.onrender.com/solo-leveling-english/">
+<meta property="og:image" content="https://gary-learning-hub.onrender.com/assets/og-image.png">
+<meta property="og:locale" content="zh_TW">
+<style>
+:root{
+  --bg:#070b18; --panel:#0e1630; --panel2:#131e3f; --line:#2a6cff55;
+  --glow:#4fc3ff; --glow2:#8b5cff; --text:#e8f0ff; --muted:#9fb0d0;
+  --ok:#2ee59d; --bad:#ff5c7a; --gold:#ffcf4a;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  background:radial-gradient(1200px 600px at 80% -10%,#1b2a6b55,transparent),
+             radial-gradient(900px 500px at -10% 110%,#3b1c7a44,transparent),var(--bg);
+  color:var(--text); line-height:1.6; min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+header{
+  position:sticky;top:0;z-index:20;
+  background:#070b18ee;backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.hwrap{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.5px;font-size:1.05rem}
+.logo span{color:var(--glow)}
+.hunter{display:flex;align-items:center;gap:10px;flex:1;min-width:260px;justify-content:flex-end}
+.rank{
+  font-weight:900;font-size:1.1rem;width:44px;height:44px;border-radius:10px;
+  display:grid;place-items:center;border:2px solid var(--glow);
+  box-shadow:0 0 14px var(--glow) inset,0 0 10px #4fc3ff66;
+}
+.xpbox{flex:1;max-width:280px}
+.xpbar{height:10px;background:#1a2548;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.xpfill{height:100%;width:0;background:linear-gradient(90deg,var(--glow),var(--glow2));transition:width .5s}
+.xptext{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between}
+nav{max-width:1000px;margin:0 auto;padding:0 12px 10px;display:flex;gap:6px;overflow-x:auto}
+nav button{
+  flex:0 0 auto;background:var(--panel);color:var(--muted);border:1px solid var(--line);
+  padding:6px 12px;border-radius:99px;font-size:.88rem;white-space:nowrap
+}
+nav button.on{color:#fff;border-color:var(--glow);box-shadow:0 0 10px #4fc3ff55}
+nav button .chk{color:var(--ok)}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+.window{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--glow);border-radius:14px;padding:20px;margin-bottom:18px;
+  box-shadow:0 0 0 1px #4fc3ff22 inset,0 0 24px #4fc3ff22;
+}
+.sys{font-size:.78rem;letter-spacing:2px;color:var(--glow);font-weight:700}
+h1{font-size:1.6rem;margin:.2em 0}
+h2{font-size:1.35rem;margin:.2em 0 .4em}
+h3{font-size:1.05rem;margin:1.2em 0 .5em;color:#cfe0ff}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;border:1px solid var(--line);font-size:.8rem;color:var(--muted);margin-right:6px}
+.btn{
+  background:linear-gradient(90deg,#2a6cff,#7b4dff);color:#fff;border:0;
+  padding:9px 16px;border-radius:10px;font-weight:700
+}
+.btn.ghost{background:transparent;border:1px solid var(--glow);color:var(--glow)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.say{background:none;border:1px solid var(--line);color:var(--glow);border-radius:8px;padding:2px 8px;font-size:.85rem}
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;color:var(--text)}
+.mcard:hover{border-color:var(--glow)}
+.mcard b{display:block}
+.mcard .prog{height:6px;background:#1a2548;border-radius:99px;margin-top:8px;overflow:hidden}
+.mcard .prog i{display:block;height:100%;background:var(--ok)}
+input[type=text]{
+  width:100%;background:#0a1128;border:1px solid var(--line);color:var(--text);
+  padding:9px 12px;border-radius:8px;font:inherit
+}
+input[type=text]:focus{outline:none;border-color:var(--glow)}
+/* matching */
+.rounds{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.rounds button{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 12px}
+.rounds button.on{border-color:var(--glow);color:#fff}
+.rounds button.done{color:var(--ok)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{display:flex;flex-direction:column;gap:8px}
+.card{
+  background:#0b1430;border:1px solid var(--line);color:var(--text);
+  padding:12px;border-radius:10px;font-size:1.05rem;font-weight:700;text-align:center;
+  transition:.15s
+}
+.card.sel{border-color:var(--gold);box-shadow:0 0 12px #ffcf4a66}
+.card.ok{border-color:var(--ok);background:#0f2b25;color:var(--ok);cursor:default}
+.card.bad{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.timer{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700}
+/* MC */
+.q{background:#0a1128;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.q .prompt{font-weight:700;font-size:1.05rem}
+.q .zh{color:var(--muted);font-size:.88rem}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px}
+.opt:hover:not(:disabled){border-color:var(--glow)}
+.opt.ok{border-color:var(--ok);background:#0f2b25}
+.opt.bad{border-color:var(--bad);background:#2b0f18;opacity:.75}
+.fb{margin-top:8px;font-size:.9rem}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+/* reading */
+.passage p{font-size:1.08rem;margin:.6em 0}
+.passage .zhp{color:var(--muted);font-size:.95rem;display:none}
+.passage.showzh .zhp{display:block}
+/* scramble */
+.slot{min-height:52px;border:1px dashed var(--glow);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{background:#16224a;border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:8px}
+.chip:hover{border-color:var(--glow)}
+.vertical .slot,.vertical .pool{flex-direction:column;align-items:stretch}
+.vertical .chip{text-align:left}
+.who{color:var(--gold);font-weight:700;margin-right:6px}
+/* vocab list */
+details{background:#0a1128;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+td,th{padding:7px 6px;border-bottom:1px solid #2a6cff33;text-align:left}
+th{color:var(--glow);font-weight:700}
+/* status */
+.status{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status label{font-size:.85rem;color:var(--muted)}
+.attr{display:grid;grid-template-columns:100px 1fr 60px;gap:10px;align-items:center;margin:6px 0}
+input[type=range]{width:100%;accent-color:#4fc3ff}
+.sentence{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.sentence input{flex:1;min-width:160px}
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);
+  background:#0e1630;border:1px solid var(--glow);color:#fff;padding:10px 18px;border-radius:12px;
+  box-shadow:0 0 20px #4fc3ff66;transition:.35s;z-index:50;font-weight:700;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+/* certificate */
+.cert{background:linear-gradient(135deg,#0d1735,#1b1140);border:3px double var(--gold);border-radius:16px;padding:30px;text-align:center}
+.cert .big{font-size:3.5rem;font-weight:900;color:var(--gold);text-shadow:0 0 18px #ffcf4a88;line-height:1.1}
+.ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.ranks div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.85rem}
+.ranks div.me{border-color:var(--gold);box-shadow:0 0 10px #ffcf4a55}
+footer{max-width:1000px;margin:0 auto;padding:20px 16px 40px;color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--glow)}
+.hide{display:none!important}
+@media(max-width:600px){
+  .status{grid-template-columns:1fr}
+  h1{font-size:1.3rem}
+  .card{font-size:.95rem;padding:10px 6px}
+}
+@media print{
+  header,nav,footer,.noprint,#toast{display:none!important}
+  body{background:#fff}
+  section{display:none!important}
+  #cert-print{display:block!important}
+  .cert{background:#fff;color:#000;border-color:#b8860b}
+  .cert .big{color:#b8860b;text-shadow:none}
+  .window{box-shadow:none;border:0;background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="logo">⚔️ Hunter <span>English</span> Academy <a href="/" style="font-size:.75rem;color:var(--muted);margin-left:6px">← Gary Learning Hub</a></div>
+    <div class="hunter">
+      <div class="small" id="hname">Hunter</div>
+      <div class="xpbox">
+        <div class="xptext"><span id="xpnum">0 / 600 XP</span><span id="nextrank"></span></div>
+        <div class="xpbar"><div class="xpfill" id="xpfill"></div></div>
+      </div>
+      <div class="rank" id="rankbadge">E</div>
+    </div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home">
+  <div class="window">
+    <div class="sys">[ SYSTEM ] 你已被選為獵人</div>
+    <h1>Level Up Your English, Level Up Your Life!</h1>
+    <p>歡迎來到 Hunter English Academy。完成 6 個英語任務，每答對一題就能得到 <b>XP 經驗值</b>，從 <b>E-Rank</b> 一路升到 <b>S-Rank</b>！</p>
+    <p class="small muted">靈感來自動漫《我獨自升級 Solo Leveling》。本站的文章、題目與等級制度都是課程原創教材。</p>
+    <h3>輸入你的獵人名稱 Hunter Name</h3>
+    <div style="display:flex;gap:8px;max-width:420px">
+      <input type="text" id="nameInput" placeholder="例如：Alex" maxlength="20">
+      <button class="btn" id="nameBtn">登錄</button>
+    </div>
+    <div class="missions" id="missionCards"></div>
+    <p class="small muted" style="margin-top:16px">進度會存在這台裝置的瀏覽器裡。要從頭開始，可按
+      <button class="say" id="resetBtn">重置全部進度</button></p>
+  </div>
+</section>
+
+<!-- M1 -->
+<section id="m1" class="hide">
+  <div class="window">
+    <div class="sys">MISSION 1 ｜ 50 XP</div>
+    <h2>Hunter Awakening 獵人覺醒</h2>
+    <p class="muted">暖身問題：選出最適合的英文回答。按 🔊 可以聽發音。</p>
+    <div id="m1q"></div>
+    <div class="q" style="border-color:var(--gold)">
+      <div class="prompt">Everyone starts somewhere. You don't have to be strong at the beginning. You just need to keep growing.
+        <button class="say" data-say="Everyone starts somewhere. You don't have to be strong at the beginning. You just need to keep growing.">🔊</button></div>
+      <div class="zh">每個人都有自己的起點。你不必一開始就很強，只需要持續成長。</div>
+    </div>
+  </div>
+</section>
+
+<!-- M2 -->
+<section id="m2" class="hide">
+  <div class="window">
+    <div class="sys">MISSION 2 ｜ 100 XP</div>
+    <h2>Vocabulary Dungeon 單字地下城</h2>
+    <details>
+      <summary>📖 單字圖鑑（20 個核心單字，先看再挑戰）</summary>
+      <table id="vocabTable"><tr><th>English</th><th>中文</th><th>Example</th></tr></table>
+    </details>
+    <p class="muted">Vocabulary Monster Hunt：先點英文，再點正確的中文。每配對成功一組 +5 XP。共 4 關，每關 5 隻怪物。</p>
+    <div class="rounds" id="rounds"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span>剩下怪物：<b id="left">5</b></span>
+      <span>⏱ <span class="timer" id="timer">0.0</span> 秒</span>
+    </div>
+    <div class="match">
+      <div class="col" id="colEn"></div>
+      <div class="col" id="colZh"></div>
+    </div>
+    <div style="margin-top:14px;text-align:center">
+      <button class="btn hide" id="nextRound">下一關 ▶</button>
+      <button class="btn ghost" id="replayRound">重新洗牌這一關</button>
+    </div>
+  </div>
+</section>
+
+<!-- M3 -->
+<section id="m3" class="hide">
+  <div class="window">
+    <div class="sys">MISSION 3 ｜ 100 XP</div>
+    <h2>Reading the System 閱讀系統</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn ghost" id="readAll">🔊 朗讀全文</button>
+      <button class="btn ghost" id="toggleZh">顯示中文翻譯</button>
+    </div>
+    <div class="q passage" id="passage">
+      <h3 style="margin-top:0">The Journey of a Hunter</h3>
+      <p>Sung Jinwoo was once known as one of the weakest Hunters. He faced dangerous monsters and difficult challenges.</p>
+      <p class="zhp">成振宇曾經被認為是最弱小的獵人之一。他面對危險的怪物與艱難的挑戰。</p>
+      <p>One day, his life changed. He received a mysterious system that allowed him to grow stronger through completing quests.</p>
+      <p class="zhp">有一天，他的人生改變了。他獲得了一個神秘系統，能夠透過完成任務讓自己變得更強。</p>
+      <p>He trained hard, learned new skills, and became more powerful. However, true strength is not just about physical power. It also requires courage, intelligence, responsibility, and determination.</p>
+      <p class="zhp">他努力訓練、學習新技能，並變得越來越強大。然而，真正的力量不只是身體上的能力，也需要勇氣、智慧、責任感與決心。</p>
+      <p>His journey reminds us that growth takes time. Every challenge can become an opportunity to improve ourselves.</p>
+      <p class="zhp">他的旅程提醒我們，成長需要時間。每一個挑戰都可以成為讓自己進步的機會。</p>
+    </div>
+    <h3>Reading Comprehension 閱讀理解（每題 20 XP）</h3>
+    <div id="m3q"></div>
+  </div>
+</section>
+
+<!-- M4 -->
+<section id="m4" class="hide">
+  <div class="window">
+    <div class="sys">MISSION 4 ｜ 100 XP</div>
+    <h2>Grammar Level Up 時態升級</h2>
+    <div class="q">
+      <span class="pill">Level 1</span><b>現在簡單式</b>：He train<b style="color:var(--gold)">s</b> every day. 他每天訓練。<br>
+      <span class="pill">Level 2</span><b>過去簡單式</b>：He complet<b style="color:var(--gold)">ed</b> the quest. 他完成了任務。<br>
+      <span class="pill">Level 3</span><b>未來簡單式</b>：He <b style="color:var(--gold)">will</b> become stronger. 他將會變得更強。
+      <p class="small muted" style="margin:8px 0 0">小提示：看到 every day 想現在式；yesterday、last week 想過去式；tomorrow、in the future 想未來式。</p>
+    </div>
+    <h3>Grammar Challenge 選出正確的動詞（每題 10 XP）</h3>
+    <div id="m4q"></div>
+  </div>
+</section>
+
+<!-- M5 -->
+<section id="m5" class="hide">
+  <div class="window">
+    <div class="sys">MISSION 5 ｜ 150 XP</div>
+    <h2>Hunter Speaking Challenge 獵人口說挑戰</h2>
+
+    <h3>情境一：Hunter Registration 獵人註冊（50 XP）</h3>
+    <p class="muted small">把對話依照正確順序點進框框裡。完成後可以和同學一人一角唸出來！</p>
+    <div id="dialog" class="vertical"></div>
+
+    <h3>情境二：Dungeon Mission 句子重組（每句 10 XP）</h3>
+    <p class="muted small">依序點單字，組出正確的句子。點框裡的字可以退回。</p>
+    <div id="scrambles"></div>
+
+    <h3>情境三：Level Up Interview 升級訪談（每題 10 XP）</h3>
+    <p class="muted small">選出最適合回答這個問題的句子，再用自己的版本回答同學！</p>
+    <div id="m5q"></div>
+  </div>
+</section>
+
+<!-- M6 -->
+<section id="m6" class="hide">
+  <div class="window">
+    <div class="sys">MISSION 6 ｜ 100 XP</div>
+    <h2>My Own Level Up 我的升級計畫</h2>
+    <p class="muted">如果人生也有升級系統，你現在在哪個等級？你想成為什麼樣的人？</p>
+
+    <h3>活動一：Create Your Own Status Window（40 XP）</h3>
+    <div class="q">
+      <div class="sys" style="text-align:center">PLAYER STATUS · ACTIVE</div>
+      <div class="status" style="margin-top:10px">
+        <div><label>Name</label><input type="text" data-st="name"></div>
+        <div><label>Current Level</label><input type="text" data-st="level" placeholder="e.g. Level 3"></div>
+        <div><label>My Strength</label><input type="text" data-st="strength" placeholder="e.g. I am brave."></div>
+        <div><label>My Weakness</label><input type="text" data-st="weakness" placeholder="e.g. I am shy."></div>
+        <div><label>My Special Skill</label><input type="text" data-st="skill" placeholder="e.g. drawing"></div>
+        <div><label>My Next Mission</label><input type="text" data-st="mission" placeholder="e.g. read one English book"></div>
+      </div>
+      <h3>MY ATTRIBUTES</h3>
+      <div id="attrs"></div>
+      <div style="text-align:center;margin-top:10px"><button class="btn" id="saveStatus">儲存狀態卡</button></div>
+    </div>
+
+    <h3>活動二：My Next Mission 完成句子（每句 12 XP）</h3>
+    <div class="q" id="sentences"></div>
+
+    <h3>活動三：品格反思 Character</h3>
+    <table>
+      <tr><th>Character</th><th>中文</th><th>人生應用</th></tr>
+      <tr><td>Courage <button class="say" data-say="Courage">🔊</button></td><td>勇氣</td><td>勇敢面對困難</td></tr>
+      <tr><td>Persistence <button class="say" data-say="Persistence">🔊</button></td><td>毅力</td><td>不輕易放棄</td></tr>
+      <tr><td>Discipline <button class="say" data-say="Discipline">🔊</button></td><td>自律</td><td>建立良好習慣</td></tr>
+      <tr><td>Responsibility <button class="say" data-say="Responsibility">🔊</button></td><td>責任</td><td>為自己的選擇負責</td></tr>
+      <tr><td>Teamwork <button class="say" data-say="Teamwork">🔊</button></td><td>合作</td><td>學會與別人共同成長</td></tr>
+    </table>
+    <div class="q" style="margin-top:14px;border-color:var(--gold)">
+      <div class="prompt">Is becoming stronger the same as becoming a better person?</div>
+      <div class="zh">變得更強，是否就代表成為更好的人？和同學討論看看。</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERT -->
+<section id="cert">
+  <div class="window" id="cert-print">
+    <div class="sys noprint">GRADUATION ｜ 結業升級</div>
+    <div class="cert">
+      <div class="small" style="letter-spacing:3px">HUNTER ENGLISH ACADEMY · CERTIFICATE</div>
+      <div style="font-size:1.4rem;margin:12px 0" id="certName">Hunter</div>
+      <div>has reached</div>
+      <div class="big" id="certRank">E-Rank</div>
+      <div id="certDesc" class="muted"></div>
+      <div style="margin-top:10px" id="certXp">0 XP</div>
+      <div style="margin-top:18px;font-weight:700">DON'T JUST LEVEL UP YOUR POWER. LEVEL UP YOUR CHARACTER.</div>
+      <div class="small muted">不要只提升你的能力，更要提升你的品格。</div>
+      <div class="small muted" style="margin-top:10px" id="certDate"></div>
+    </div>
+    <div class="ranks noprint" id="rankList"></div>
+    <div style="text-align:center;margin-top:14px" class="noprint">
+      <button class="btn" onclick="window.print()">🖨 列印結業證書</button>
+    </div>
+    <p class="small muted noprint" style="margin-top:10px">此為課程自訂遊戲化制度，並非原作官方獵人分級標準。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  有任何問題，隨時寫信給 Gary 教練 👉 <a href="mailto:godlovesyou127888@gmail.com">godlovesyou127888@gmail.com</a><br>
+  Language is your weapon. Character is your strength.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ===== DATA ===== */
+const VOCAB=[
+ ["Hunter","獵人","He is a Hunter."],["Dungeon","地下城／副本","We entered a dungeon."],
+ ["Monster","怪物","The monster is dangerous."],["Gate","門／傳送門","A gate has appeared."],
+ ["Level","等級","My level is increasing."],["Skill","技能","He learned a new skill."],
+ ["Strength","力量","Strength is important."],["Agility","敏捷","Agility helps him move fast."],
+ ["Intelligence","智力","Intelligence helps us think."],["Quest","任務（冒險）","I have a new quest."],
+ ["Mission","使命","Complete the mission."],["Experience","經驗","Experience makes us better."],
+ ["Upgrade","升級","I want to upgrade my skills."],["Ability","能力","Everyone has abilities."],
+ ["Power","力量／權力","Power comes with responsibility."],["Challenge","挑戰","I accept the challenge."],
+ ["Courage","勇氣","Courage helps us face fear."],["Persistence","毅力","Persistence leads to progress."],
+ ["Strategy","策略","We need a strategy."],["Teamwork","團隊合作","Teamwork makes us stronger."]
+];
+const MISSIONS=[
+ {id:"m1",t:"Hunter Awakening",zh:"獵人覺醒",xp:50},
+ {id:"m2",t:"Vocabulary Dungeon",zh:"單字地下城",xp:100},
+ {id:"m3",t:"Reading the System",zh:"閱讀系統",xp:100},
+ {id:"m4",t:"Grammar Level Up",zh:"時態升級",xp:100},
+ {id:"m5",t:"Speaking Challenge",zh:"口說挑戰",xp:150},
+ {id:"m6",t:"My Own Level Up",zh:"我的升級計畫",xp:100}
+];
+const RANKS=[
+ ["E",0,"初級英語冒險者"],["D",200,"能理解基礎英語"],["C",300,"能使用英語造句"],
+ ["B",400,"能進行基本對話"],["A",500,"能獨立完成英語任務"],["S",600,"完成全部課程挑戰"]
+];
+const M1=[
+ {p:"Who is the main character?",zh:"主角是誰？",o:["Sung Jinwoo.","A gate.","A dungeon."]},
+ {p:"What is a Hunter?",zh:"什麼是獵人？",o:["A person who fights monsters.","A kind of food.","A school bus."]},
+ {p:"At the beginning, is he strong or weak?",zh:"一開始，他強還是弱？",o:["He is weak.","He is a monster.","He is a teacher."]},
+ {p:"Can people change?",zh:"人能夠改變嗎？",o:["Yes, people can grow and change.","No, it is Monday.","Yes, it is a cat."]},
+ {p:"How do you level up?",zh:"你如何升級？",o:["By practicing and completing quests.","By sleeping all day.","By giving up."]}
+];
+const M3=[
+ {p:"1. Was Sung Jinwoo originally a strong Hunter?",zh:"成振宇一開始是強大的獵人嗎？",o:["No, he wasn't.","Yes, he was.","He was a monster."]},
+ {p:"2. What helped him become stronger?",zh:"什麼幫助他變強？",o:["A mysterious system.","A new phone.","A big lunch."]},
+ {p:"3. What did he do to improve himself?",zh:"他做了什麼來提升自己？",o:["He trained hard and learned new skills.","He watched TV every day.","He stopped trying."]},
+ {p:"4. Is true strength only about physical power?",zh:"真正的力量只關於身體的力量嗎？",o:["No, it isn't. It also needs courage and responsibility.","Yes, it is. Only muscles matter.","Yes, it is about money."]},
+ {p:"5. What can we learn from his journey?",zh:"我們可以從他的旅程學到什麼？",o:["Growth takes time, so we should keep improving.","We should never try new things.","Strong people never have challenges."]}
+];
+const M4=[
+ {p:"He ______ (train) every day.",zh:"every day → 現在簡單式",o:["trains","trained","will train"]},
+ {p:"He ______ (complete) the mission yesterday.",zh:"yesterday → 過去簡單式",o:["completed","completes","will complete"]},
+ {p:"I ______ (become) a better English speaker in the future.",zh:"in the future → 未來簡單式",o:["will become","became","becomes"]},
+ {p:"She ______ (learn) a new skill last week.",zh:"last week → 過去簡單式",o:["learned","learns","will learn"]},
+ {p:"We ______ (work) together tomorrow.",zh:"tomorrow → 未來簡單式",o:["will work","worked","works"]},
+ {p:"Jinwoo ______ (fight) a monster last night.",zh:"last night → 過去式（不規則動詞）",o:["fought","fights","fighted"]},
+ {p:"The Hunters ______ (go) to the gate every Monday.",zh:"every Monday、主詞是複數",o:["go","goes","went"]},
+ {p:"I ______ (practice) English tomorrow morning.",zh:"tomorrow morning → 未來簡單式",o:["will practice","practiced","practices"]},
+ {p:"He ______ (be) an E-Rank Hunter last year.",zh:"last year → be 動詞過去式",o:["was","is","were"]},
+ {p:"My sister ______ (read) English books every night.",zh:"every night、主詞是第三人稱單數",o:["reads","read","will reads"]}
+];
+const M5Q=[
+ {p:"What is your greatest strength?",zh:"你最大的優點是什麼？",o:["My greatest strength is courage.","I am at school.","Yesterday."]},
+ {p:"What is your biggest weakness?",zh:"你最大的弱點是什麼？",o:["My biggest weakness is speaking English.","It is a blue pen.","Yes, I do."]},
+ {p:"What skill do you want to improve?",zh:"你想提升什麼技能？",o:["I want to improve my listening skill.","I want a pizza.","He is my friend."]},
+ {p:"What will you do to become stronger?",zh:"你會做什麼讓自己變得更強？",o:["I will practice English every day.","I was tired last week.","It is sunny."]},
+ {p:"How can we help each other?",zh:"我們可以怎麼互相幫忙？",o:["We can work as a team.","I like monsters.","No, thank you."]}
+];
+const DIALOG=[
+ "Hunter: Hello! I'm a new Hunter.","Officer: Welcome! What's your name?",
+ "Hunter: My name is Alex.","Officer: What's your Hunter rank?",
+ "Hunter: I'm an E-Rank Hunter.","Officer: What are your skills?",
+ "Hunter: I am good at teamwork.","Officer: Great! Good luck!"
+];
+const SCR=[
+ ["What is our mission?","我們的任務是什麼？"],
+ ["How dangerous is the dungeon?","這個地下城有多危險？"],
+ ["What strategy should we use?","我們應該用什麼策略？"],
+ ["How can we help each other?","我們可以怎麼互相幫忙？"],
+ ["Teamwork makes us stronger.","團隊合作讓我們更強大。"]
+];
+const SENT=[
+ ["My current level is","目前的等級，例如 Level 3 / a beginner"],
+ ["I want to improve my","想提升的能力，例如 speaking"],
+ ["My biggest challenge is","最大的挑戰，例如 remembering new words"],
+ ["I will practice","每天要練習的事，例如 reading"," every day."],
+ ["In the future, I will become","未來想成為的人，例如 a kind and brave person"]
+];
+
+/* ===== STATE ===== */
+let S={name:"",xp:0,done:{},status:{},attrs:{English:65,Courage:80,Discipline:55,Teamwork:75},sent:{}};
+try{const s=localStorage.getItem("hunterEnglish");if(s)S=Object.assign(S,JSON.parse(s));}catch(e){}
+function save(){try{localStorage.setItem("hunterEnglish",JSON.stringify(S));}catch(e){}}
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function rankOf(xp){let r=RANKS[0];RANKS.forEach(x=>{if(xp>=x[1])r=x});return r}
+function missionXP(id){let t=0;for(const k in S.done){if(k.startsWith(id+"-"))t+=S.done[k]}return t}
+
+let toastT;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),1800)}
+
+function award(key,amt){
+  if(S.done[key]!==undefined)return false;
+  const before=rankOf(S.xp)[0];
+  S.done[key]=amt;S.xp+=amt;save();refresh();
+  const after=rankOf(S.xp)[0];
+  if(after!==before)toast(`[SYSTEM] LEVEL UP！你升級為 ${after}-Rank 🎉`);
+  else toast(`[SYSTEM] 任務完成 +${amt} XP`);
+  return true;
+}
+
+function speak(text){
+  try{
+    if(!window.speechSynthesis)return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text.replace(/^(Hunter|Officer):\s*/,""));
+    u.lang="en-US";u.rate=0.9;speechSynthesis.speak(u);
+  }catch(e){}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say)});
+
+/* ===== NAV ===== */
+const PAGES=[["home","🏠 首頁"],...MISSIONS.map((m,i)=>[m.id,`M${i+1} ${m.zh}`]),["cert","🏆 結業證書"]];
+function go(id){
+  PAGES.forEach(([p])=>$(p).classList.toggle("hide",p!==id));
+  [...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.p===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="cert")renderCert();
+}
+function buildNav(){
+  $("nav").innerHTML=PAGES.map(([p,l])=>{
+    const m=MISSIONS.find(x=>x.id===p);
+    const full=m&&missionXP(p)>=m.xp;
+    return `<button data-p="${p}">${l}${full?' <span class="chk">✓</span>':''}</button>`}).join("");
+  [...$("nav").children].forEach(b=>b.onclick=()=>go(b.dataset.p));
+}
+
+function refresh(){
+  const r=rankOf(S.xp);const i=RANKS.indexOf(r);const nx=RANKS[i+1];
+  $("xpnum").textContent=`${S.xp} / 600 XP`;
+  $("xpfill").style.width=Math.min(100,S.xp/6)+"%";
+  $("rankbadge").textContent=r[0];
+  $("nextrank").textContent=nx?`距離 ${nx[0]}-Rank 還差 ${nx[1]-S.xp} XP`:"MAX";
+  $("hname").textContent=S.name||"Hunter";
+  $("missionCards").innerHTML=MISSIONS.map((m,i)=>{
+    const got=missionXP(m.id);
+    return `<button class="mcard" data-go="${m.id}"><span class="pill">Mission ${i+1}</span>
+      <b>${m.t}</b><span class="muted small">${m.zh}｜${got} / ${m.xp} XP</span>
+      <div class="prog"><i style="width:${Math.min(100,got/m.xp*100)}%"></i></div></button>`}).join("");
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  const cur=document.querySelector("nav button.on");buildNav();
+  if(cur){const nb=document.querySelector(`nav button[data-p="${cur.dataset.p}"]`);nb&&nb.classList.add("on")}
+}
+
+/* ===== MULTIPLE CHOICE ===== */
+function renderMC(el,qs,prefix,xp){
+  el.innerHTML="";
+  qs.forEach((q,qi)=>{
+    const key=`${prefix}-${qi}`;const answered=S.done[key]!==undefined;
+    const d=document.createElement("div");d.className="q";
+    const opts=shuffle(q.o.map((t,i)=>({t,ok:i===0})));
+    d.innerHTML=`<div class="prompt">${esc(q.p)} <button class="say" data-say="${esc(q.p.replace(/^\d+\.\s*/,"").replace(/_+/g,"blank"))}">🔊</button></div>
+      <div class="zh">${esc(q.zh)}</div><div class="opts"></div><div class="fb"></div>`;
+    const box=d.querySelector(".opts"),fb=d.querySelector(".fb");let wrong=0;
+    opts.forEach(o=>{
+      const b=document.createElement("button");b.className="opt";b.textContent=o.t;
+      if(answered&&o.ok)b.classList.add("ok");
+      b.disabled=answered;
+      b.onclick=()=>{
+        if(o.ok){
+          b.classList.add("ok");speak(o.t);
+          box.querySelectorAll("button").forEach(x=>x.disabled=true);
+          const amt=wrong?Math.round(xp/2):xp;
+          award(key,amt);
+          fb.className="fb ok";fb.textContent=wrong?`答對了！（重試後 +${amt} XP）`:`完美！+${amt} XP`;
+        }else{wrong++;b.classList.add("bad");b.disabled=true;fb.className="fb bad";fb.textContent="再想想看，你可以的！"}
+      };
+      box.appendChild(b);
+    });
+    if(answered){fb.className="fb ok";fb.textContent=`已完成 ✓（+${S.done[key]} XP）`}
+    el.appendChild(d);
+  });
+}
+
+/* ===== M2 MATCHING ===== */
+let round=0,selEn=null,left=0,t0=0,tick=null;
+function buildRounds(){
+  $("rounds").innerHTML=[0,1,2,3].map(i=>{
+    const done=VOCAB.slice(i*5,i*5+5).every(v=>S.done["m2-"+v[0]]!==undefined);
+    return `<button data-r="${i}" class="${i===round?'on':''} ${done?'done':''}">第 ${i+1} 關${done?' ✓':''}</button>`}).join("");
+  $("rounds").querySelectorAll("button").forEach(b=>b.onclick=()=>{round=+b.dataset.r;startRound()});
+}
+function startRound(){
+  buildRounds();selEn=null;
+  const words=VOCAB.slice(round*5,round*5+5);left=words.length;$("left").textContent=left;
+  $("nextRound").classList.add("hide");
+  const en=shuffle(words),zh=shuffle(words);
+  $("colEn").innerHTML="";$("colZh").innerHTML="";
+  en.forEach(w=>{const b=document.createElement("button");b.className="card";b.textContent=w[0];b.dataset.k=w[0];
+    b.onclick=()=>{if(b.classList.contains("ok"))return;speak(w[0]);
+      $("colEn").querySelectorAll(".card").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");selEn=b};
+    $("colEn").appendChild(b)});
+  zh.forEach(w=>{const b=document.createElement("button");b.className="card";b.textContent=w[1];b.dataset.k=w[0];
+    b.onclick=()=>{
+      if(b.classList.contains("ok"))return;
+      if(!selEn){toast("先點左邊的英文單字！");return}
+      if(selEn.dataset.k===b.dataset.k){
+        selEn.classList.remove("sel");selEn.classList.add("ok");b.classList.add("ok");
+        award("m2-"+w[0],5);selEn=null;left--;$("left").textContent=left;
+        if(!left){clearInterval(tick);buildRounds();
+          toast(`[SYSTEM] 第 ${round+1} 關清除！用時 ${((Date.now()-t0)/1000).toFixed(1)} 秒`);
+          if(round<3)$("nextRound").classList.remove("hide");}
+      }else{[b,selEn].forEach(x=>{x.classList.remove("bad");void x.offsetWidth;x.classList.add("bad")})}
+    };
+    $("colZh").appendChild(b)});
+  clearInterval(tick);t0=Date.now();tick=setInterval(()=>$("timer").textContent=((Date.now()-t0)/1000).toFixed(1),100);
+}
+$("nextRound").onclick=()=>{round++;startRound()};
+$("replayRound").onclick=startRound;
+$("vocabTable").innerHTML+=VOCAB.map(v=>`<tr><td><b>${v[0]}</b> <button class="say" data-say="${v[0]}">🔊</button></td><td>${v[1]}</td><td>${v[2]} <button class="say" data-say="${v[2]}">🔊</button></td></tr>`).join("");
+
+/* ===== M3 ===== */
+$("toggleZh").onclick=()=>{const p=$("passage");p.classList.toggle("showzh");$("toggleZh").textContent=p.classList.contains("showzh")?"隱藏中文翻譯":"顯示中文翻譯"};
+$("readAll").onclick=()=>speak([...$("passage").querySelectorAll("p:not(.zhp)")].map(p=>p.textContent).join(" "));
+
+/* ===== SCRAMBLE (sentences & dialogue) ===== */
+function scramble(el,tokens,key,xp,opt={}){
+  const answered=S.done[key]!==undefined;
+  const wrap=document.createElement("div");wrap.className="q";
+  wrap.innerHTML=`${opt.hint?`<div class="zh" style="margin-bottom:6px">${esc(opt.hint)}</div>`:""}<div class="slot"></div><div class="pool"></div>
+    <div style="display:flex;gap:8px;align-items:center"><button class="btn">檢查</button><span class="fb"></span></div>`;
+  const slot=wrap.querySelector(".slot"),pool=wrap.querySelector(".pool"),btn=wrap.querySelector(".btn"),fb=wrap.querySelector(".fb");
+  const label=t=>{const m=t.match(/^(Hunter|Officer):\s*(.*)$/);return m?`<span class="who">${m[1]==="Hunter"?"🗡 Hunter":"🛡 Guild Officer"}</span>${esc(m[2])}`:esc(t)};
+  let tries=0;
+  function chip(t,inSlot){const c=document.createElement("button");c.className="chip";c.innerHTML=label(t);c.dataset.t=t;
+    c.onclick=()=>{if(btn.disabled)return;(inSlot?pool:slot).appendChild(chip(t,!inSlot));c.remove();fb.textContent=""};return c}
+  if(answered){tokens.forEach(t=>slot.appendChild(chip(t,true)));btn.disabled=true;fb.className="fb ok";fb.textContent=`已完成 ✓（+${S.done[key]} XP）`}
+  else{let sh=shuffle(tokens);if(sh.join("|")===tokens.join("|"))sh=sh.reverse();sh.forEach(t=>pool.appendChild(chip(t,false)))}
+  btn.onclick=()=>{
+    const got=[...slot.children].map(c=>c.dataset.t);
+    if(got.length<tokens.length){fb.className="fb bad";fb.textContent="還有沒放進去的喔！";return}
+    if(got.join("|")===tokens.join("|")){
+      btn.disabled=true;const amt=tries?Math.round(xp/2):xp;award(key,amt);
+      fb.className="fb ok";fb.textContent=`正確！+${amt} XP`;
+      if(opt.read)speak(tokens.map(t=>t.replace(/^(Hunter|Officer):\s*/,"")).join(" "));
+    }else{tries++;fb.className="fb bad";fb.textContent="順序不太對，點框裡的字退回再試試！"}
+  };
+  el.appendChild(wrap);
+}
+
+/* ===== M6 ===== */
+function buildM6(){
+  document.querySelectorAll("[data-st]").forEach(i=>{i.value=S.status[i.dataset.st]||(i.dataset.st==="name"?S.name:"");
+    i.oninput=()=>{S.status[i.dataset.st]=i.value;save()}});
+  $("attrs").innerHTML=Object.keys(S.attrs).map(k=>`<div class="attr"><b>${k}</b><input type="range" min="0" max="100" value="${S.attrs[k]}" data-a="${k}"><span id="av-${k}">${S.attrs[k]}/100</span></div>`).join("")
+    +`<p class="small muted">示範數值，拖動拉桿改成你自己的分數。</p>`;
+  document.querySelectorAll("[data-a]").forEach(r=>r.oninput=()=>{S.attrs[r.dataset.a]=+r.value;$("av-"+r.dataset.a).textContent=r.value+"/100";save()});
+  $("saveStatus").onclick=()=>{
+    const all=[...document.querySelectorAll("[data-st]")].every(i=>i.value.trim().length>0);
+    if(!all){toast("每一格都要填喔！可以參考灰色的範例。");return}
+    if(!award("m6-status",40))toast("[SYSTEM] 狀態卡已更新 ✓");
+  };
+  $("sentences").innerHTML=SENT.map((s,i)=>`<div class="sentence"><b>${i+1}. ${s[0]}</b><input type="text" data-s="${i}" placeholder="${esc(s[1])}" value="${esc(S.sent[i]||"")}"><b>${s[2]||"."}</b>
+    <button class="say" data-sid="${i}">🔊</button><button class="say" data-ok="${i}">${S.done["m6-s"+i]!==undefined?"✓":"完成"}</button></div>`).join("");
+  document.querySelectorAll("[data-s]").forEach(i=>i.oninput=()=>{S.sent[i.dataset.s]=i.value;save()});
+  document.querySelectorAll("[data-sid]").forEach(b=>b.onclick=()=>{const i=+b.dataset.sid;speak(`${SENT[i][0]} ${S.sent[i]||""}${SENT[i][2]||"."}`)});
+  document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.ok;const v=(S.sent[i]||"").trim();
+    if(!/[a-zA-Z]{2,}/.test(v)){toast("請用英文寫完這個句子！");return}
+    award("m6-s"+i,12);b.textContent="✓";speak(`${SENT[i][0]} ${v}${SENT[i][2]||"."}`);
+  });
+}
+
+/* ===== CERT ===== */
+function renderCert(){
+  const r=rankOf(S.xp);
+  $("certName").textContent=S.name||"Hunter";
+  $("certRank").textContent=r[0]+"-Rank";
+  $("certDesc").textContent=r[2];
+  $("certXp").textContent=`${S.xp} / 600 XP`;
+  $("certDate").textContent=new Date().toLocaleDateString("zh-TW");
+  $("rankList").innerHTML=RANKS.map((x,i)=>{const nx=RANKS[i+1];
+    return `<div class="${x===r?'me':''}"><b>${x[0]}-Rank</b><br>${x[1]}${nx?"–"+(nx[1]-1):""} XP<br><span class="muted">${x[2]}</span></div>`}).join("");
+}
+
+/* ===== INIT ===== */
+$("nameInput").value=S.name;
+$("nameBtn").onclick=()=>{const v=$("nameInput").value.trim();if(!v){toast("請輸入名字");return}
+  S.name=v;save();refresh();toast(`[SYSTEM] 歡迎你，獵人 ${v}！`)};
+$("resetBtn").onclick=()=>{if(!confirmReset())return;S={name:"",xp:0,done:{},status:{},attrs:{English:65,Courage:80,Discipline:55,Teamwork:75},sent:{}};save();location.reload()};
+let resetArmed=false;
+function confirmReset(){if(resetArmed)return true;resetArmed=true;$("resetBtn").textContent="再按一次確認重置";setTimeout(()=>{resetArmed=false;$("resetBtn").textContent="重置全部進度"},3000);return false}
+
+renderMC($("m1q"),M1,"m1",10);
+renderMC($("m3q"),M3,"m3",20);
+renderMC($("m4q"),M4,"m4",10);
+renderMC($("m5q"),M5Q,"m5i",10);
+scramble($("dialog"),DIALOG,"m5-dialog",50,{read:false});
+SCR.forEach((s,i)=>scramble($("scrambles"),s[0].split(" "),"m5-s"+i,10,{hint:s[1],read:true}));
+// m5 keys: m5-dialog, m5-s*, and interview uses prefix m5i -> count in mission 5
+const _mx=missionXP;missionXP=id=>id==="m5"?_mx("m5")+_mx("m5i"):_mx(id);
+buildM6();startRound();buildNav();refresh();go("home");
+</script>
+</body>
+</html>
