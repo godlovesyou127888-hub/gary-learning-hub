@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A++文法通5 期末複習考練習</title>
+<meta name="claude:search" content="國中九年級英文文法練習網站，涵蓋現在完成式、附加問句、現在分詞與過去分詞、名詞子句。可選 10、20、30 題，亂數或依文法小節出題，每題附詳解、文法公式與單字片語提醒，並記錄分數與錯題。像是一本會自動批改的線上文法練習簿。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#16120d);--card:light-dark(#ffffff,#221c15);--ink:light-dark(#1c1712,#f4ede4);--mute:light-dark(#6b6157,#b3a798);--or:#f39200;--orD:light-dark(#b86a00,#ffb547);--bl:light-dark(#1240e0,#7d9bff);--line:light-dark(#eadfce,#3a3026);--ok:light-dark(#0f7a43,#5fd69a);--okb:light-dark(#e6f6ec,#123222);--no:light-dark(#c0262d,#ff7b80);--nob:light-dark(#fdeaea,#3a1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--bl);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/hub-nav.js" defer></script>
+</head>
+<body>
+
+<style>
+header{background:var(--or);color:#1c1712}
+header .wrap{padding-top:22px;padding-bottom:0}
+header h1{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.08;font-weight:900}
+header p{margin:6px 0 16px;font-size:16px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;border-radius:12px 12px 0 0;font-weight:700;color:#1c1712}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+  <div class="wrap">
+    <h1>文法通 5 期末複習考練習</h1>
+    <p>現在完成式・附加問句・分詞・名詞子句，共 19 個小節，題目隨機出、即時批改附詳解。</p>
+    <nav role="tablist">
+      <button role="tab" id="t-quiz" aria-selected="true">練習測驗</button>
+      <button role="tab" id="t-notes" aria-selected="false">文法重點</button>
+      <button role="tab" id="t-hist" aria-selected="false">成績紀錄</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:22px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:18px 0 8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{background:var(--bg);border:2px solid var(--line);font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--or);background:light-dark(#fff1dc,#3a2a12)}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:10px}
+.unit{border:1px solid var(--line);border-radius:14px;padding:12px}
+.unit b{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.unit b button{min-height:36px;padding:0 10px;font-size:14px;background:var(--bg);border:1px solid var(--line)}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 4px;border-radius:8px;font-size:15px;cursor:pointer}
+.chip input{width:20px;height:20px;accent-color:var(--or)}
+.chip small{color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.go{background:var(--or);color:#1c1712;font-weight:900;font-size:18px;padding:0 28px}
+.ghost{background:transparent;border:2px solid var(--line);font-weight:700}
+.note{color:var(--mute);font-size:14px;margin:8px 0 0}
+#name{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px;width:min(100%,220px)}
+</style>
+<main class="wrap">
+<section id="v-quiz">
+  <div id="setup" class="card">
+    <h2>選擇出題方式</h2>
+    <h3>題數</h3>
+    <div class="seg" id="counts">
+      <button aria-pressed="false" data-n="10">10 題</button>
+      <button aria-pressed="true" data-n="20">20 題</button>
+      <button aria-pressed="false" data-n="30">30 題</button>
+    </div>
+    <h3>出題範圍</h3>
+    <div class="seg" id="modes">
+      <button aria-pressed="true" data-m="all">全部範圍亂數</button>
+      <button aria-pressed="false" data-m="pick">按文法小節選</button>
+    </div>
+    <div id="picker" class="hide">
+      <div class="units" id="units"></div>
+    </div>
+    <p class="note">第三單元老師原本寫「2-4」，應該是「3-4」（等陳老師確認）。3-4 和 2-4 都已收錄。</p>
+    <div class="row">
+      <input id="name" placeholder="姓名（記錄用，可不填）" aria-label="姓名">
+      <button class="go" id="start">開始測驗</button>
+    </div>
+    <p class="note" id="warn"></p>
+  </div>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.tag{display:inline-block;background:light-dark(#fff1dc,#3a2a12);color:var(--orD);font-weight:700;font-size:14px;border-radius:8px;padding:2px 10px;margin-bottom:10px}
+.q{font-size:clamp(19px,3.6vw,23px);line-height:1.45;margin:0 0 16px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--bg);border:2px solid var(--line);text-align:left;padding:12px 16px;font-size:17px;line-height:1.4}
+.opts button:hover:not(:disabled){border-color:var(--or)}
+.opts button:disabled{cursor:default}
+.opts .right{border-color:var(--ok);background:var(--okb)}
+.opts .wrong{border-color:var(--no);background:var(--nob)}
+.ex{margin-top:16px;border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--bg)}
+.ex .v{font-weight:900;font-size:18px;margin-bottom:6px}
+.ex .v.ok{color:var(--ok)}.ex .v.no{color:var(--no)}
+.ex h4{margin:12px 0 4px;font-size:15px;color:var(--orD)}
+.ex p{margin:0}
+.fm{font-family:ui-monospace,Consolas,monospace;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;overflow-x:auto}
+.ex ul{margin:4px 0 0;padding-left:20px}
+</style>
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="qn"></span><span id="sc"></span></div>
+    <div class="bar"><i id="pb"></i></div>
+    <span class="tag" id="qtag"></span>
+    <p class="q" id="qq"></p>
+    <div class="opts" id="qo"></div>
+    <div class="ex hide" id="qe"></div>
+    <div class="row"><button class="go hide" id="next">下一題</button><button class="ghost" id="quit">結束測驗</button></div>
+  </div>
+
+<style>
+.big{font-size:clamp(48px,12vw,76px);font-weight:900;line-height:1;color:var(--orD)}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.brow .t{height:12px;background:var(--line);border-radius:9px;overflow:hidden}
+.brow .t i{display:block;height:100%;background:var(--ok)}
+.brow .t i.low{background:var(--no)}
+.wl{border-top:1px solid var(--line);padding:12px 0}
+.wl p{margin:2px 0}
+.wl .a{color:var(--ok);font-weight:700}.wl .y{color:var(--no)}
+</style>
+  <div id="result" class="card hide">
+    <h2 id="rh"></h2>
+    <div class="big" id="rs"></div>
+    <p id="rm" style="margin:8px 0 0"></p>
+    <h3>各小節答對率</h3>
+    <div id="rb"></div>
+    <div class="row">
+      <button class="go" id="redo">重做錯題</button>
+      <button class="ghost" id="again">再測一次</button>
+      <button class="ghost" id="toNotes">看文法重點</button>
+    </div>
+    <h3 id="wh">錯題詳解</h3>
+    <div id="rw"></div>
+  </div>
+</section>
+
+<style>
+.jump{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.jump a{flex:none;color:var(--bl);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.sec{margin-bottom:14px}
+.sec h3{margin-top:0}
+.sec ul{margin:8px 0 0;padding-left:20px}
+.uh{font-size:20px;margin:26px 0 10px;border-bottom:3px solid var(--or);padding-bottom:4px}
+</style>
+<section id="v-notes" class="hide">
+  <h2>文法重點清單</h2>
+  <p class="note" style="margin-top:0">依期末複習考範圍整理，每一節都有公式、重點和常用單字片語。</p>
+  <div class="jump" id="jump"></div>
+  <div id="notes"></div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:700}
+.dlg{background:var(--nob);border:1px solid var(--no);border-radius:12px;padding:12px;margin-top:12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section id="v-hist" class="hide">
+  <div class="card">
+    <h2>成績紀錄</h2>
+    <p class="note" style="margin-top:0">紀錄只存在這台裝置的這個瀏覽器裡，換手機或電腦就看不到。</p>
+    <div id="hist"></div>
+    <div class="row"><button class="ghost" id="clr">清除全部紀錄</button></div>
+    <div class="dlg hide" id="dlg">確定要清除所有成績紀錄嗎？清除後無法復原。
+      <div class="row"><button class="go" id="clrY" style="background:var(--no);color:#fff">確定清除</button><button class="ghost" id="clrN">取消</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--or);color:#1c1712;padding:22px 0;font-size:15px}
+footer a{color:#1c1712;font-weight:900}
+</style>
+<footer>
+  <div class="wrap">
+    有任何文法問題，歡迎隨時寫信問 Gary 教練：<a href="mailto:godlovesyou127888@gmail.com">godlovesyou127888@gmail.com</a><br>
+    題目為依《A++文法通 第五冊》期末複習考範圍自編的練習題。
+  </div>
+</footer>
+
+<script>
+{
+const S={
+"1-2":{u:1,t:"現在完成式肯定句",f:"主詞 + have / has + 過去分詞 (p.p.)",p:["I / You / We / They / 複數主詞 → have","He / She / It / 單數主詞 → has","One of + 複數名詞 → 主詞是 one，用 has","過去分詞要背：drink-drank-drunk、buy-bought-bought、go-went-gone、sell-sold-sold"],w:["finish 完成","sell (sold, sold) 賣","drink (drank, drunk) 喝","select 挑選","online 在網路上"]},
+"1-4":{u:1,t:"already / just / yet",f:"have/has + already/just + p.p.\n否定/疑問句：... + yet（放句尾）",p:["already 已經：多用在肯定句，放 have/has 和 p.p. 中間","just 剛剛：放 have/has 和 p.p. 中間","yet 還沒／已經…了嗎：用在否定句和疑問句，放句尾"],w:["notice 注意到","arrive at 抵達（小地方）","miss the train 錯過火車"]},
+"1-5":{u:1,t:"表示經驗：ever / never / once / twice / before",f:"Have/Has + 主詞 + ever + p.p. ...?\n主詞 + have/has + never + p.p.\n主詞 + have/has + p.p. + once / twice / three times (+ before)",p:["ever 曾經：用在疑問句","never 從未：本身是否定，不再加 not","once 一次、twice 兩次、three times 三次（3 次以上用 times）","before 以前：放句尾","How many times have you...? 問經驗次數"],w:["keep a dog 養狗","donate blood 捐血","talk to foreigners 和外國人說話","smoke 抽菸"]},
+"1-6":{u:1,t:"have been to / have gone to / have been in",f:"have/has been to + 地點　去過（人已回來）\nhas/have gone to + 地點　已經去了（人還沒回來）\nhave/has been in + 地點 + for/since　一直待在某地",p:["been to 表經驗，可以搭配 once、twice、several times","gone to 表示人現在不在這裡","been in 表示在某地待了多久","gone to 不能和 ago 這類過去時間一起用"],w:["several times 好幾次","post office 郵局","supermarket 超市"]},
+"1-8":{u:1,t:"for / since / recently",f:"for + 一段時間（for two hours / for ten years）\nsince + 時間點（since 2020 / since Monday）\nsince + 過去式子句（since I was a kid）",p:["for 後面接「多久」","since 後面接「從什麼時候開始」","recently 最近：常和現在完成式一起用","a long time 是一段時間，用 for"],w:["recently 最近","since then 從那時起","for a long time 很久"]},
+"1-9":{u:1,t:"How long 問句與 for / since 改寫",f:"How long + have/has + 主詞 + p.p. ...?\n回答：For + 一段時間 / Since + 時間點",p:["How long 問「持續多久」","改寫：「…前開始做，現在還在做」→ have/has + p.p. + for/since","two years ago（兩年前）→ for two years（兩年了）","How long 後面不能接過去式動詞的瞬間動作（如 start、get）"],w:["How long 多久","run a company 經營公司","stay 停留"]},
+"1-11":{u:1,t:"現在完成式 vs. 過去簡單式",f:"過去簡單式：動詞過去式 + 明確過去時間（yesterday, last week, ago, in 2019）\n現在完成式：have/has + p.p.（強調到現在的經驗、結果、持續）",p:["看到 yesterday、last、ago、in + 過去年份 → 用過去式","看到 since、for（到現在）、ever、never、already、yet → 用現在完成式","Did you...? 問過去某時；Have you ever...? 問經驗"],w:["last weekend 上週末","decide 決定","serve 服務"]},
+"2-1":{u:2,t:"附加問句的基本規則",f:"前句肯定 → 附加問句否定（縮寫）\n前句否定 → 附加問句肯定\n附加問句 = 助動詞/be 動詞 + 代名詞主詞 + ?",p:["前句是 be 動詞 → 用 be 動詞","前句是一般動詞 → 用 do / does / did","前句是 can / will 等助動詞 → 用同一個助動詞","前句是現在完成式 → 用 have / has","附加問句的主詞一定要換成代名詞（Mary → she）"],w:["be late 遲到","finish the work 完成工作"]},
+"2-4":{u:2,t:"附加問句的回答",f:"依「事實」回答：\n事實是肯定 → Yes, 主詞 + 助動詞.\n事實是否定 → No, 主詞 + 助動詞 + not.",p:["不管問句怎麼問，只看事實","Yes 後面一定接肯定、No 後面一定接否定","You didn't go, did you? 有去 → Yes, I did.；沒去 → No, I didn't."],w:["umbrella 雨傘","nurse 護理師"]},
+"2-5":{u:2,t:"There is / There are 的附加問句",f:"There is ..., isn't there?\nThere are ..., aren't there?\nThere will be ..., won't there?\nThere wasn't ..., was there?",p:["附加問句的主詞用 there，不能用 it 或 they","be 動詞的單複數、時態要和前句一樣","There will be → won't there"],w:["fridge 冰箱","be left 剩下"]},
+"2-7":{u:2,t:"否定意味字與 this/that、nothing 的附加問句",f:"never / seldom / hardly / no / nothing / no one 算否定 → 附加問句用肯定\nthis / that / nothing → 代名詞用 it\neveryone / no one / someone → 代名詞用 they",p:["She seldom eats breakfast, does she?","This is your book, isn't it?","Nothing is impossible, is it?","No one called, did they?"],w:["seldom 很少","hardly 幾乎不","tell a lie 說謊","impossible 不可能的"]},
+"3-2":{u:3,t:"V-ing 當主詞＋情緒字（令人…）",f:"V-ing（動名詞）當主詞 → 視為單數\nV-ing 主詞 + is/was + 情緒 V-ing 形容詞 + to + 人\nV-ing 主詞 + 情緒動詞(s) + 人",p:["事物「令人…」用 -ing：exciting、surprising、tiring、frightening","excite / surprise / tire 本身是動詞：Seeing the sunrise excites her.","動名詞主詞用單數動詞 is / was"],w:["win the game 贏得比賽","fireworks 煙火","frighten 使害怕","sunrise 日出"]},
+"3-3":{u:3,t:"人 + be + 情緒 p.p. + 介系詞",f:"be interested in 對…有興趣\nbe tired of 對…厭倦\nbe excited about 對…感到興奮\nbe surprised at 對…感到驚訝\nbe bored with 對…感到無聊\nbe worried about 擔心…",p:["人「感到…」用 -ed 過去分詞","介系詞後面接名詞或 V-ing","be tired of（厭倦）和 be tired from（因…而累）意思不同"],w:["be interested in","be tired of","be excited about","be surprised at","be bored with","be worried about"]},
+"3-4":{u:3,t:"-ing 與 -ed 形容詞綜合判斷",f:"事物 + be + V-ing（令人…的）\n人 + be/feel + p.p.（感到…的）",p:["boring 令人無聊的／bored 感到無聊的","tiring 令人疲倦的／tired 感到疲倦的","embarrassing 令人尷尬的／embarrassed 感到尷尬的","形容事物的名詞用 -ing：an interesting idea"],w:["fall asleep 睡著","embarrass 使尷尬","cancel 取消"]},
+"3-6":{u:3,t:"be + 情緒形容詞 + to V",f:"主詞 + be + glad / happy / sad / afraid / surprised + to + 原形動詞",p:["to 後面接原形動詞","glad to see 很高興看到；afraid to jump 不敢跳","surprised to hear 聽到…很驚訝"],w:["be afraid to 害怕去做","win first prize 得到第一名","front door 前門"]},
+"5-1":{u:5,t:"名詞子句當受詞（think / believe / know + that）",f:"主詞 + think / believe / know / hope + (that) + 主詞 + 動詞",p:["that 可以省略","that 後面是完整句子：主詞 + 動詞（直述句語序）","否定時常說 I don't think + 肯定子句"],w:["believe 相信","be good at 擅長","take care of 照顧"]},
+"5-2":{u:5,t:"It is + 形容詞 + that 子句／That 子句當主詞",f:"That + 主詞 + 動詞 + is/was + 形容詞\n= It is/was + 形容詞 + that + 主詞 + 動詞",p:["It 是虛主詞，真正的主詞是後面的 that 子句","that 子句當主詞時視為單數，動詞用 is / was 或加 s","that 子句當主詞時 that 不能省略"],w:["natural 自然的","harmful 有害的","well-known 眾所皆知的","proper 恰當的"]},
+"5-3":{u:5,t:"be + 情緒形容詞 + (that) 子句",f:"主詞 + be + glad / sad / sorry / afraid / sure / worried + (that) + 主詞 + 動詞",p:["that 可以省略","主要句是過去式時，that 子句的動詞通常也用過去式","I'm sorry (that) I'm late."],w:["certain / sure 確定的","storm 暴風雨","typhoon 颱風"]},
+"5-5":{u:5,t:"名詞子句的時態",f:"主要動詞是過去式 → 子句動詞通常也用過去式\n例外：真理、不變的事實 → 永遠用現在式\n未來的事 → will + 原形；習慣 → 現在式",p:["I knew (that) I was late.","The teacher said (that) the sun rises in the east.（真理用現在式）","My mom says (that) she drinks milk every day.（主要動詞現在式，習慣用現在式）","I believe he will be a doctor.（未來）"],w:["rise 升起","scientist 科學家","in the future 將來"]}
+};
+const UN={1:"第一單元　現在完成式",2:"第二單元　附加問句",3:"第三單元　現在分詞 & 過去分詞",5:"第五單元　名詞子句"};
+const Q=[
+["1-2","My sister ___ her homework.",["has finished","have finished","has finish","finished has"],"主詞 My sister 是第三人稱單數，用 has + 過去分詞 finished。"],
+["1-2","They ___ a new house in Taichung.",["have bought","has bought","have buyed","are bought"],"They 是複數，用 have。buy 的過去分詞是 bought，沒有 buyed。"],
+["1-2","I have ___ three glasses of water today.",["drunk","drank","drink","drinking"],"have 後面接過去分詞。drink-drank-drunk，過去分詞是 drunk。"],
+["1-2","One of my friends ___ to Spain on business.",["has gone","have gone","has went","have went"],"主詞是 One（一個），單數用 has；go 的過去分詞是 gone。"],
+["1-2","Mr. and Mrs. Lee ___ their old car online.",["have sold","has sold","have sell","have selled"],"Mr. and Mrs. Lee 是兩個人，用 have；sell-sold-sold。"],
+["1-2","Ben has ___ a birthday cake for his mom.",["made","make","making","maked"],"has 後面接過去分詞 made（make-made-made）。"],
+["1-4","I have ___ eaten lunch. I'm full now.",["already","yet","ever","since"],"肯定句「已經」吃過了，用 already，放 have 和 p.p. 中間。"],
+["1-4","Have you finished your report ___?",["yet","already","just","never"],"疑問句問「已經…了嗎」，句尾用 yet。"],
+["1-4","The train has ___ left. You missed it by one minute.",["just","yet","ever","for"],"火車「剛剛」離開，用 just，放 has 和 left 中間。"],
+["1-4","She hasn't called me ___.",["yet","already","just","once"],"否定句「還沒」，句尾用 yet。"],
+["1-4","A: Has Tom cleaned his room? B: Yes, he has ___ cleaned it.",["already","yet","ever","since"],"肯定回答「已經打掃了」，用 already。yet 用在否定句和疑問句。"],
+["1-5","Have you ___ seen a whale?",["ever","never","yet","since"],"疑問句問「曾經」有沒有看過，用 ever。"],
+["1-5","I have ___ been to Japan, but I want to go there someday.",["never","ever","yet","since"],"「從沒去過，但想去」，用 never。never 本身就是否定。"],
+["1-5","She has visited Hualien twice ___.",["before","ago","yet","since"],"表示經驗「以前」，句尾用 before。ago 要接時間，且搭配過去式。"],
+["1-5","A: How many times have you ridden a horse? B: ___",["Only once.","Since last year.","For two hours.","Yes, I have."],"How many times 問次數，回答 once、twice、three times。"],
+["1-5","Kevin has read this book three ___.",["times","time","ago","before"],"三次以上用「數字 + times」，所以是 three times。"],
+["1-5","I have never ___ sushi.",["eaten","ate","eat","eating"],"have never 後面接過去分詞 eaten（eat-ate-eaten）。"],
+["1-6","Amy isn't here. She ___ the post office.",["has gone to","has been to","have gone to","has been in"],"Amy 現在不在，表示「去了還沒回來」，用 has gone to。"],
+["1-6","I ___ Korea three times.",["have been to","have gone to","has been to","have been in"],"表示去過的經驗（人已回來），用 have been to。"],
+["1-6","My uncle ___ Canada for ten years. He lives in Vancouver now.",["has been in","has gone to","has been to","have been in"],"在加拿大「一直待了十年」，用 has been in + for。主詞單數用 has。"],
+["1-6","Where's Dad? He ___ the supermarket. He'll be back soon.",["has gone to","has been to","has been in","have gone to"],"爸爸不在，「去了超市還沒回來」，用 has gone to。"],
+["1-6","Have you ever ___ Kenting?",["been to","gone to","been in","go to"],"問「曾經去過嗎」，用 Have you ever been to...?"],
+["1-8","We have lived here ___ 2015.",["since","for","ago","in"],"2015 是時間點，用 since。"],
+["1-8","She has studied English ___ six years.",["for","since","ago","in"],"six years 是一段時間，用 for。"],
+["1-8","Have you seen any good movies ___?",["recently","ago","last year","yesterday"],"現在完成式可以搭配 recently（最近）。ago、last year、yesterday 要用過去式。"],
+["1-8","I have known Jenny ___ we were kids.",["since","for","when","ago"],"since + 過去式子句，表示「從我們小時候到現在」。"],
+["1-8","They have waited ___ a long time.",["for","since","ago","during"],"a long time 是一段時間，用 for。"],
+["1-9","___ have you lived in Taipei? — For five years.",["How long","How often","How many","When"],"回答 For five years（持續多久），問句用 How long。"],
+["1-9","A: How long has he worked here? B: ___",["Since 2020.","In 2020.","Two years ago.","Next year."],"How long 用 for 或 since 回答，所以是 Since 2020。"],
+["1-9","He started to play the piano at 3 p.m. He is still playing. = He ___ the piano since 3 p.m.",["has played","played","plays","was playing"],"從過去開始、到現在還在進行，用現在完成式 has played + since。"],
+["1-9","I came to this school two years ago. = I have been at this school ___.",["for two years","since two years","two years ago","before two years"],"two years ago 改成現在完成式，要說 for two years。"],
+["1-9","How long ___ Ms. Wang taught at this school?",["has","have","did","does"],"How long + has/have + 主詞 + p.p.。Ms. Wang 單數用 has。"],
+["1-11","I ___ Lisa last weekend.",["saw","have seen","has seen","see"],"last weekend 是明確的過去時間，用過去式 saw。"],
+["1-11","My dad ___ in this company since 2010.",["has worked","worked","works","is working"],"since 2010（從 2010 到現在），用現在完成式。"],
+["1-11","___ you ___ a movie yesterday?",["Did; watch","Have; watched","Did; watched","Have; watch"],"yesterday 是過去時間，用 Did + 原形動詞 watch。"],
+["1-11","She ___ to Japan in 2019.",["went","has gone","has been","goes"],"in 2019 是明確的過去時間，用過去式 went。"],
+["1-11","We ___ each other for ten years.",["have known","knew","know","are knowing"],"for ten years（到現在已經十年），用現在完成式 have known。know 不用進行式。"],
+["1-11","I ___ my homework two hours ago.",["finished","have finished","has finished","finish"],"two hours ago 是過去時間，用過去式。ago 不能和現在完成式一起用。"],
+["2-1","Your brother likes basketball, ___?",["doesn't he","isn't he","does he","don't he"],"前句肯定、一般動詞 likes（第三人稱單數現在式）→ doesn't he。"],
+["2-1","She was late this morning, ___?",["wasn't she","didn't she","isn't she","was she"],"前句用 be 動詞 was、肯定 → wasn't she。"],
+["2-1","They have finished the work, ___?",["haven't they","didn't they","don't they","have they"],"前句是現在完成式 have finished → 附加問句用 haven't they。"],
+["2-1","The kids aren't hungry, ___?",["are they","aren't they","do they","is it"],"前句否定 → 附加問句肯定 are they。The kids 換成 they。"],
+["2-1","Mary went to the party, ___?",["didn't she","wasn't she","doesn't she","did she"],"went 是一般動詞過去式、前句肯定 → didn't she。"],
+["2-1","Tom can swim, ___?",["can't he","doesn't he","can he","isn't he"],"前句有助動詞 can → 附加問句用 can't he。"],
+["2-4","A: You didn't go to school yesterday, did you? B: ___ I stayed home because I was sick.",["No, I didn't.","Yes, I didn't.","No, I did.","Yes, I did."],"事實是「沒去」→ No, I didn't。Yes 只能接肯定、No 只能接否定。"],
+["2-4","A: Ann isn't a teacher, is she? B: ___ She's a nurse.",["No, she isn't.","Yes, she is.","Yes, she isn't.","No, she is."],"事實是「不是老師」→ No, she isn't。"],
+["2-4","A: Peter can't drive, can he? B: ___ He drives to work every day.",["Yes, he can.","No, he can't.","Yes, he can't.","No, he can."],"事實是「會開車」→ Yes, he can。"],
+["2-4","A: It won't rain tomorrow, will it? B: ___ Take an umbrella with you.",["Yes, it will.","No, it won't.","Yes, it won't.","No, it will."],"叫你帶傘，表示「會下雨」→ Yes, it will。"],
+["2-4","A: Your parents like coffee, don't they? B: ___ They only drink tea.",["No, they don't.","Yes, they do.","Yes, they don't.","No, they do."],"事實是「不喜歡咖啡」→ No, they don't。"],
+["2-5","There is a cat under the table, ___?",["isn't there","isn't it","is there","doesn't there"],"There is 的附加問句用 isn't there，主詞用 there。"],
+["2-5","There are some eggs in the fridge, ___?",["aren't there","aren't they","are there","isn't there"],"There are（複數、肯定）→ aren't there。"],
+["2-5","There weren't many people at the party, ___?",["were there","weren't there","were they","did there"],"前句否定 weren't → 附加問句肯定 were there。"],
+["2-5","There will be a test tomorrow, ___?",["won't there","will there","isn't there","won't it"],"There will be → won't there。"],
+["2-5","There isn't any milk left, ___?",["is there","isn't there","is it","does there"],"前句否定 isn't → 附加問句肯定 is there。"],
+["2-7","She seldom eats breakfast, ___?",["does she","doesn't she","is she","did she"],"seldom（很少）本身算否定 → 附加問句用肯定 does she。"],
+["2-7","Jack never tells lies, ___?",["does he","doesn't he","is he","did he"],"never 是否定字 → 附加問句用肯定。tells 是現在式 → does he。"],
+["2-7","There is hardly any water in the bottle, ___?",["is there","isn't there","is it","isn't it"],"hardly（幾乎沒有）算否定 → 肯定附加問句 is there。"],
+["2-7","This is your bike, ___?",["isn't it","isn't this","is it","doesn't it"],"this / that 在附加問句裡換成 it。前句肯定 → isn't it。"],
+["2-7","Nothing is impossible, ___?",["is it","isn't it","is there","isn't there"],"nothing 本身是否定，代名詞用 it → is it。"],
+["2-7","No one called me last night, ___?",["did they","didn't they","did he","didn't he"],"no one 是否定，代名詞用 they；called 是過去式 → did they。"],
+["3-2","Winning the game ___ to the players.",["was exciting","was excited","excited","were exciting"],"動名詞 Winning the game 是事物、單數 → was + exciting（令人興奮的）。"],
+["3-2","The news ___ me.",["surprised","surprising","was surprised","were surprised"],"surprise 當動詞「使驚訝」：The news surprised me.（新聞讓我驚訝）"],
+["3-2","Doing homework all night ___ me.",["tires","is tired","are tiring","tiring"],"動名詞當主詞視為單數；tire 當動詞「使疲倦」→ tires。"],
+["3-2","Fireworks are ___ to dogs.",["frightening","frightened","frighten","fright"],"煙火是「令狗害怕的」事物 → frightening。"],
+["3-2","Reading comic books ___ interesting to me.",["is","are","am","be"],"動名詞 Reading comic books 當主詞，視為單數 → is。"],
+["3-3","I am interested ___ science.",["in","at","of","about"],"be interested in 對…有興趣。"],
+["3-3","She is tired ___ doing the same work every day.",["of","in","at","with"],"be tired of 對…厭倦。"],
+["3-3","The kids are excited ___ the school trip.",["about","of","in","at"],"be excited about 對…感到興奮。"],
+["3-3","We were surprised ___ the news.",["at","of","in","with"],"be surprised at 對…感到驚訝。"],
+["3-3","He was bored ___ the long speech.",["with","of","at","about"],"be bored with 對…感到無聊。"],
+["3-3","Mom is worried ___ Grandma's health.",["about","of","in","with"],"be worried about 擔心…。"],
+["3-4","The movie was so ___ that I fell asleep.",["boring","bored","bore","bores"],"電影是「令人無聊的」事物 → boring。"],
+["3-4","I felt ___ after the long walk.",["tired","tiring","tire","tires"],"人「感到」疲倦 → tired。"],
+["3-4","That's an ___ idea!",["interesting","interested","interest","interests"],"修飾事物 idea，表示「有趣的」→ interesting。"],
+["3-4","The students were ___ when they heard the test was canceled.",["excited","exciting","excite","excites"],"學生「感到」興奮 → excited。"],
+["3-4","Falling down on the stage was very ___ for her.",["embarrassing","embarrassed","embarrass","embarrasses"],"跌倒這件事是「令人尷尬的」→ embarrassing。"],
+["3-6","I am glad ___ you again.",["to see","seeing","see","saw"],"be glad + to + 原形動詞 → to see。"],
+["3-6","The little girl was afraid ___ into the pool.",["to jump","jumping","jumped","jumps"],"be afraid to V 不敢去做… → to jump。"],
+["3-6","We were surprised ___ him at the party.",["to see","seeing","saw","see"],"be surprised to V 對做…感到驚訝 → to see。"],
+["3-6","She is happy ___ first prize.",["to win","winning","won","wins"],"be happy + to + 原形動詞 → to win。"],
+["3-6","He was sad ___ the bad news.",["to hear","hearing","heard","hears"],"be sad + to + 原形動詞 → to hear。"],
+["5-1","I think ___ he is right.",["that","what","if","it"],"think + that + 主詞 + 動詞，that 引導名詞子句，可以省略。"],
+["5-1","Many people believe ___ bubble tea is the best drink in Taiwan.",["that","what","which","it"],"believe + that 子句，表示「相信…」。"],
+["5-1","Which sentence is correct?",["My mom thinks I am a good cook.","My mom thinks I a good cook.","My mom think that I am a good cook.","My mom thinks that am I a good cook."],"子句要有主詞和動詞（I am），用直述句語序；My mom 單數，用 thinks。"],
+["5-1","She knows ___ today is not her lucky day.",["that","what","which","who"],"know + that 子句（知道…）。"],
+["5-1","I don't think ___.",["it is a good idea","is it a good idea","it a good idea","a good idea is it"],"子句用直述句語序：主詞 it + 動詞 is。"],
+["5-2","___ is true that smoking is bad for your health.",["It","That","This","There"],"It 是虛主詞，真正的主詞是後面的 that 子句。"],
+["5-2","It is natural ___ parents love their children.",["that","what","which","for"],"It is + 形容詞 + that + 子句。"],
+["5-2","That she passed the test ___ everyone.",["surprised","surprising","were surprised","surprise"],"That 子句當主詞視為單數；surprise 當動詞 → surprised everyone。"],
+["5-2","___ he can speak five languages is amazing.",["That","It","What","Which"],"that 子句放句首當主詞，that 不能省略。"],
+["5-2","It is important ___ we exercise every day.",["that","what","if","when"],"It is important that... 做…是重要的。"],
+["5-3","I'm sorry ___ I'm late.",["that","what","which","to"],"be sorry + (that) + 子句，that 可以省略。"],
+["5-3","We are afraid ___ the typhoon will hit Taiwan.",["that","what","to","of"],"be afraid + that 子句，表示「恐怕…」。"],
+["5-3","John was glad that we all ___ come.",["could","to","coming","comes"],"that 後面要有完整句子；主要句用過去式 was，子句用 could。"],
+["5-3","She is sure that she ___ him at the party last night.",["saw","sees","seeing","to see"],"last night 是過去時間，子句用過去式 saw。"],
+["5-3","His parents were worried that he ___ enough money.",["didn't have","don't have","not have","haven't"],"主要句是過去式 were，子句也用過去式 didn't have；主詞 he。"],
+["5-5","I knew that I ___ late.",["was","am","will be","be"],"主要動詞 knew 是過去式，子句也用過去式 was。"],
+["5-5","She said that it ___ her three hours to finish the homework.",["took","takes","take","taking"],"主要動詞 said 是過去式，子句用過去式 took。It takes + 人 + 時間 + to V。"],
+["5-5","My mom says that she ___ a glass of milk every morning.",["drinks","drank","drink","drinking"],"主要動詞 says 是現在式，加上 every morning（習慣）→ drinks。"],
+["5-5","Our teacher told us that the sun ___ in the east.",["rises","rose","rise","rising"],"太陽從東邊升起是真理，永遠用現在式 rises。"],
+["5-5","I believe that he ___ a great doctor in the future.",["will be","was","is being","be"],"in the future 是未來的事 → will be。"],
+["5-5","When I was little, I said that I ___ to be a scientist.",["wanted","want","wants","will want"],"主要動詞 said 是過去式，子句也用過去式 wanted。"]
+];
+const ALL=Object.keys(S),$=id=>document.getElementById(id);
+{const c={};Q.forEach(q=>{c[q[0]]=(c[q[0]]||0)+1;q.id=q[0]+"-q"+c[q[0]]})}
+const st=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let N=20,M="all",cur=[],i=0,ans=[];
+
+function tab(n){for(const t of["quiz","notes","hist"]){$("t-"+t).setAttribute("aria-selected",t==n);$("v-"+t).classList.toggle("hide",t!=n)}if(n=="hist")drawHist();window.scrollTo(0,0)}
+$("t-quiz").onclick=()=>tab("quiz");$("t-notes").onclick=()=>tab("notes");$("t-hist").onclick=()=>tab("hist");
+
+const segs=(id,cb)=>$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));cb(b)});
+segs("counts",b=>N=+b.dataset.n);
+segs("modes",b=>{M=b.dataset.m;$("picker").classList.toggle("hide",M!="pick")});
+
+const cnt=s=>Q.filter(q=>q[0]==s).length;
+$("units").innerHTML=Object.keys(UN).map(u=>`<div class="unit"><b>${UN[u]}<button data-u="${u}">全選</button></b>${ALL.filter(s=>S[s].u==u).map(s=>`<label class="chip"><input type="checkbox" value="${s}" checked> ${s} ${S[s].t} <small>(${cnt(s)})</small></label>`).join("")}</div>`).join("");
+$("units").querySelectorAll("button").forEach(b=>b.onclick=()=>{const bx=[...$("units").querySelectorAll(`input`)].filter(x=>S[x.value].u==b.dataset.u);const on=!bx.every(x=>x.checked);bx.forEach(x=>x.checked=on)});
+const nm=st("a5name");if(nm)$("name").value=nm;
+
+function start(list){
+  $("warn").textContent="";
+  if(!list){
+    const secs=M=="all"?ALL:[...$("units").querySelectorAll("input:checked")].map(x=>x.value);
+    if(!secs.length){$("warn").textContent="請至少勾選一個小節。";return}
+    // spread evenly across chosen sections
+    const pools=secs.map(s=>shuf(Q.filter(q=>q[0]==s)));let out=[];
+    while(out.length<N&&pools.some(p=>p.length)){for(const p of shuf(pools)){if(p.length&&out.length<N)out.push(p.pop())}}
+    if(out.length<N)$("warn").textContent=`所選小節只有 ${out.length} 題，就全部出給你。`;
+    list=shuf(out);
+  }
+  sv("a5name",$("name").value.trim());
+  cur=list.map(q=>{const o=shuf(q[2].map((t,k)=>({t,k})));return{q,o}});i=0;ans=[];
+  $("setup").classList.add("hide");$("result").classList.add("hide");$("quiz").classList.remove("hide");show();
+}
+$("start").onclick=()=>start();
+
+function show(){
+  const {q,o}=cur[i],s=S[q[0]];
+  $("qn").textContent=`第 ${i+1} / ${cur.length} 題`;
+  $("sc").textContent=`答對 ${ans.filter(a=>a.ok).length}`;
+  $("pb").style.width=(i/cur.length*100)+"%";
+  $("qtag").textContent=`${q[0]} ${s.t}`;
+  $("qq").textContent=q[1];
+  $("qo").innerHTML=o.map((x,k)=>`<button data-k="${k}">${esc(x.t)}</button>`).join("");
+  $("qo").querySelectorAll("button").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  $("qe").classList.add("hide");$("next").classList.add("hide");
+  window.scrollTo({top:$("quiz").offsetTop-10});
+}
+function exHtml(q,ok){
+  const s=S[q[0]];
+  return `${ok===undefined?"":`<div class="v ${ok?"ok":"no"}">${ok?"答對了！":"答錯了，正確答案是："+esc(q[2][0])}</div>`}
+  <h4>詳解</h4><p>${esc(q[3])}</p>
+  <h4>文法公式（${q[0]} ${s.t}）</h4><div class="fm">${s.f.split("\n").map(esc).join("<br>")}</div>
+  <h4>單字・片語</h4><ul>${s.w.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`;
+}
+function pick(k){
+  const {q,o}=cur[i],ok=o[k].k===0;
+  ans.push({q,ok,y:o[k].t});
+  $("qo").querySelectorAll("button").forEach((b,j)=>{b.disabled=true;if(o[j].k===0)b.classList.add("right");else if(j==k)b.classList.add("wrong")});
+  $("qe").innerHTML=exHtml(q,ok);$("qe").classList.remove("hide");
+  $("sc").textContent=`答對 ${ans.filter(a=>a.ok).length}`;
+  $("next").textContent=i+1<cur.length?"下一題":"看成績";$("next").classList.remove("hide");$("next").focus({preventScroll:true});
+}
+$("next").onclick=()=>{i++;i<cur.length?show():finish()};
+$("quit").onclick=()=>{ans.length?finish():back()};
+function back(){$("quiz").classList.add("hide");$("result").classList.add("hide");$("setup").classList.remove("hide")}
+
+function finish(){
+  $("quiz").classList.add("hide");$("result").classList.remove("hide");
+  const n=ans.length,c=ans.filter(a=>a.ok).length,pct=Math.round(c/n*100);
+  $("rh").textContent=($("name").value.trim()?$("name").value.trim()+"，":"")+"這次的成績";
+  $("rs").textContent=pct+" 分";
+  $("rm").textContent=`${n} 題答對 ${c} 題。`+(pct>=90?"非常好，繼續保持！":pct>=70?"不錯！把錯題再看一次就更穩了。":"先看看錯題詳解和文法重點，再重做錯題。");
+  const by={};ans.forEach(a=>{const s=a.q[0];by[s]=by[s]||[0,0];by[s][1]++;if(a.ok)by[s][0]++});
+  $("rb").innerHTML=ALL.filter(s=>by[s]).map(s=>{const[a,b]=by[s],p=Math.round(a/b*100);return`<div class="brow"><span>${s} ${S[s].t.slice(0,6)}</span><span class="t"><i class="${p<60?"low":""}" style="width:${p}%"></i></span><span>${a}/${b}</span></div>`}).join("");
+  const wr=ans.filter(a=>!a.ok);
+  $("wh").classList.toggle("hide",!wr.length);$("redo").classList.toggle("hide",!wr.length);
+  $("rw").innerHTML=wr.map(a=>`<div class="wl"><p><b>${esc(a.q[0])}</b>　${esc(a.q[1])}</p><p class="y">你的答案：${esc(a.y)}</p><p class="a">正確答案：${esc(a.q[2][0])}</p><div class="ex">${exHtml(a.q)}</div></div>`).join("");
+  const weak=ALL.filter(s=>by[s]&&by[s][0]/by[s][1]<0.6);
+  const h=st("a5hist")||[];
+  const d=new Date(),pad=x=>String(x).padStart(2,"0");
+  h.unshift({d:`${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,nm:$("name").value.trim(),n,c,pct,m:redoing?"重做錯題":M=="all"?"全部範圍亂數":"按文法小節",weak,items:ans.map(a=>({question_id:a.q.id,prompt:a.q[1],skill:a.q[0]+" "+S[a.q[0]].t,student_answer:a.y,correct_answer:a.q[2][0],is_correct:a.ok}))});
+  sv("a5hist",h.slice(0,60));redoing=false;
+  window.scrollTo(0,0);
+}
+let redoing=false;
+$("redo").onclick=()=>{redoing=true;start(shuf(ans.filter(a=>!a.ok).map(a=>a.q)))};
+$("again").onclick=back;
+$("toNotes").onclick=()=>tab("notes");
+
+function drawHist(){
+  const h=st("a5hist")||[];
+  $("hist").innerHTML=h.length?`<table class="stack"><thead><tr><th>時間</th><th>姓名</th><th>方式</th><th>成績</th><th>要加強</th></tr></thead><tbody>${h.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.nm||"")}</td><td>${esc(r.m)}</td><td><b>${esc(r.pct)} 分</b>（${esc(r.c)}/${esc(r.n)}）</td><td>${esc((r.weak||[]).join("、"))}</td></tr>`).join("")}</tbody></table>`:`<p>還沒有紀錄，做完一次測驗就會出現在這裡。</p>`;
+}
+$("clr").onclick=()=>$("dlg").classList.remove("hide");
+$("clrN").onclick=()=>$("dlg").classList.add("hide");
+$("clrY").onclick=()=>{try{localStorage.removeItem("a5hist")}catch(e){}$("dlg").classList.add("hide");drawHist()};
+
+$("jump").innerHTML=ALL.map(s=>`<a href="#n${s}">${s}</a>`).join("");
+$("notes").innerHTML=Object.keys(UN).map(u=>`<h3 class="uh">${UN[u]}</h3>`+ALL.filter(s=>S[s].u==u).map(s=>{const x=S[s];return`<div class="card sec" id="n${s}"><h3>${s}　${x.t}</h3><div class="fm">${x.f.split("\n").map(esc).join("<br>")}</div><ul>${x.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><p style="margin:10px 0 0"><b>單字・片語：</b>${x.w.map(esc).join("、")}</p></div>`}).join("")).join("");
+$("jump").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"})});
+}
+</script>
+</body>
+</html>
