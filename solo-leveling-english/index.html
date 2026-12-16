@@ -165,6 +165,10 @@ footer a{color:var(--glow)}
   .window{box-shadow:none;border:0;background:#fff}
 }
 </style>
+<script>
+try{if(/\bLine\//i.test(navigator.userAgent)&&!/openExternalBrowser=1/.test(location.search)){
+  var q=location.search?location.search+"&":"?";location.replace(location.pathname+q+"openExternalBrowser=1"+location.hash)}}catch(e){}
+</script>
 </head>
 <body>
 
@@ -209,6 +213,7 @@ footer a{color:var(--glow)}
     <div class="sys">MISSION 1 ｜ 50 XP</div>
     <h2>Hunter Awakening 獵人覺醒</h2>
     <p class="muted">暖身問題：選出最適合的英文回答。按 🔊 可以聽發音。</p>
+    <p class="small muted">🔇 按喇叭沒聲音？請關掉手機靜音模式、調高音量，並用 Safari 或 Chrome 開啟本頁。</p>
     <div id="m1q"></div>
     <div class="q" style="border-color:var(--gold)">
       <div class="prompt">Everyone starts somewhere. You don't have to be strong at the beginning. You just need to keep growing.
@@ -483,13 +488,27 @@ function award(key,amt){
   return true;
 }
 
+/* ---- 發音：相容 iPhone / Android / LINE ---- */
+let enVoice=null,ttsWarned=false;
+function loadVoices(){try{const v=speechSynthesis.getVoices()||[];
+  enVoice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google|Microsoft|Alex|Aaron/i.test(x.name))
+        ||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}catch(e){}}
+if("speechSynthesis" in window){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
+function ttsHelp(){if(ttsWarned)return;ttsWarned=true;
+  toast("🔇 沒聽到聲音？請關掉手機靜音、把音量調大；若在 LINE 裡，請點右下角改用 Safari 或 Chrome 開啟。")}
 function speak(text){
-  try{
-    if(!window.speechSynthesis)return;
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text.replace(/^(Hunter|Officer):\s*/,""));
-    u.lang="en-US";u.rate=0.9;speechSynthesis.speak(u);
-  }catch(e){}
+  text=String(text).replace(/^(Hunter|Officer):\s*/,"");
+  if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance){ttsHelp();return}
+  const s=speechSynthesis;
+  const go=()=>{try{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US";if(enVoice)u.voice=enVoice;u.rate=0.9;u.volume=1;
+    let started=false;u.onstart=()=>{started=true};
+    u.onerror=e=>{if(e&&e.error!=="interrupted"&&e.error!=="canceled")ttsHelp()};
+    s.resume();s.speak(u);
+    setTimeout(()=>{if(!started&&!s.speaking)ttsHelp()},2500);
+  }catch(e){ttsHelp()}};
+  if(s.speaking||s.pending){s.cancel();setTimeout(go,120)}else go();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say)});
 
