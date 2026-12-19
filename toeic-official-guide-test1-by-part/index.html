@@ -45,7 +45,7 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--yel);outline-of
 <header class="band top" style="padding-block:28px"><div class="wrap">
  <div><h1>多益免費線上模擬考 Test 1<br>每 Part 訂正版</h1><p>作答時不顯示對錯，做完整個 Part 交卷後，一次看分數、錯題和中文詳解，再進下一個 Part。原創 200 題・聽力附音檔・免註冊。</p>
  <p style="margin-top:14px"><a href="#home" class="gostart" style="display:inline-block;background:#fff;color:var(--red);padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none">立刻開始模考（免註冊）</a></p>
- <p style="font-size:14px;opacity:.85;margin-top:10px">Gary's Official Guide 系列・<a href="/toeic-official-guide-test1/">改用每題立即訂正版</a></p></div>
+ <p style="font-size:14px;opacity:.85;margin-top:10px">Gary's Official Guide 系列・<a href="/toeic-official-guide-test1/">改用每題立即訂正版</a>・<a href="/toeic-official-guide-test2-by-part/">Test 2 每 Part 訂正版</a></p></div>
  <small><a href="/">← Gary Learning Hub</a>　·　有任何問題，隨時寫信給 Gary 教練：<a href="mailto:godlovesyou127888@gmail.com">godlovesyou127888@gmail.com</a><br>原創模擬題，與 ETS 無關；TOEIC® 為 ETS 註冊商標。© 2026 Gary Wang｜Skywalker Co., Ltd.</small>
 </div></header>
 
@@ -245,7 +245,7 @@ function unit(){const pt=cur(),u=pt.units[run.i],hideOpt=u.part<=2,one=u.part<=2
   <div class="tools">${lv<2?`<button class="sos">${lv?'再求救一次（刪去法）':'Gary 教練求救'}</button>`:''}</div><div class="cbox" role="status"></div></div>`}).join('');
  $('#stage').innerHTML=`<p style="margin:0 0 12px"><span class="tag">Part ${u.part}</span>　${PN[u.part]}${u.kind?` · ${esc(u.kind)}`:''}</p>
   <div class="unit${one?' one':''}">${one?`<div class="pane">${left}${right}</div>`:`<div class="pane left">${left}</div><div class="pane">${right}</div>`}</div>`;
- $('#warn').textContent='';delete $('#next').dataset.k;bar()}
+ $('#warn').textContent='';delete $('#next').dataset.k;bar();const jb=$('#jump'),nw=jb.querySelector('.now');if(nw)jb.scrollLeft+=nw.getBoundingClientRect().left-jb.getBoundingClientRect().left-56}
 function bar(){const pt=cur(),qs=curQs(),done=qs.filter(q=>run.ans[q.n]!==undefined).length,last=run.i===pt.units.length-1;
  $('#pbar').style.width=done/qs.length*100+'%';$('#ptxt').textContent=`Part ${pt.part}｜已答 ${done} / ${qs.length}`;
  $('#jump').innerHTML=pt.units.flatMap((u,i)=>u.qs.map(q=>`<button data-i="${i}" class="${run.ans[q.n]!==undefined?'c':''}${i===run.i?' now':''}" aria-label="第 ${q.n} 題${run.ans[q.n]!==undefined?'，已作答':'，未作答'}">${q.n}</button>`)).join('');
