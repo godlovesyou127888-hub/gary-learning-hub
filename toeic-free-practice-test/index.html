@@ -29,7 +29,7 @@
 .passage td,.passage th,.gbox td,.gbox th{border:1px solid var(--line);padding:4px 8px;text-align:left}
 .gbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
 .gt{font-weight:800;margin-bottom:6px}
-.scene{background:#fff7ea;border:1px dashed var(--warm);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:16px}
+.photo{margin:10px 0}.photo img{display:block;width:100%;max-width:640px;height:auto;border-radius:12px;border:1px solid #ddd;background:#fff}.photo details{margin-top:8px;font-size:15px}.photo summary{cursor:pointer;color:#666}.scene{background:#fff7ea;border:1px dashed var(--warm);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:16px}
 .qq{margin:16px 0 4px;font-weight:700}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;background:#fff}
 .opt input{margin:6px 0 0;width:auto;flex:0 0 auto;min-height:0;padding:0}
@@ -136,7 +136,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function mdText(s){
   var lines=String(s).split("\n"),out=[],tbl=[];
   function flush(){if(!tbl.length)return;var h="<table>";tbl.forEach(function(r,i){if(/^\|\s*-/.test(r))return;var cells=r.replace(/^\||\|$/g,"").split("|");h+="<tr>"+cells.map(function(c){return(i?"<td>":"<th>")+esc(c.trim())+(i?"</td>":"</th>")}).join("")+"</tr>"});out.push(h+"</table>");tbl=[]}
-  lines.forEach(function(l){if(/^\s*\|/.test(l)){tbl.push(l.trim())}else{flush();out.push(esc(l).replace(/---(\d+)---/g,"<b style="white-space:nowrap">-------($1)</b>"))}});
+  lines.forEach(function(l){if(/^\s*\|/.test(l)){tbl.push(l.trim())}else{flush();out.push(esc(l).replace(/---(\d+)---/g,"<b style='white-space:nowrap'>-------($1)</b>"))}});
   flush();return out.join("\n");
 }
 function load(t){
@@ -168,7 +168,7 @@ function render(){
   h+='<div class="meta"><span>Test '+testNo+' · Part '+x.part+': '+PN[x.part]+'</span><span>Question '+(done()+1)+' of '+nq()+' · <span id="clock">'+fmt(Date.now()-t0)+'</span></span></div>';
   h+='<div class="progress"><div class="bar" style="width:'+(100*done()/nq())+'%"></div></div>';
   if(x.audio)h+='<audio controls preload="none" src="/toeic-official-guide-test'+testNo+'/'+esc(x.audio)+'"></audio>';
-  if(x.part===1){var sc=(SCENES[testNo]||{})[x.id];if(sc)h+='<div class="scene"><b>Photo:</b> '+esc(sc)+'</div>'}
+  if(x.part===1){var sc=(SCENES[testNo]||{})[x.id];if(x.img)h+='<figure class="photo"><img src="/toeic-official-guide-test'+testNo+'/'+esc(x.img)+'" alt="'+esc(sc||'Part 1 photo')+'" width="800" height="600" loading="lazy">'+(sc?'<details><summary>Photo description (read after answering)</summary>'+esc(sc)+'</details>':'')+'</figure>';else if(sc)h+='<div class="scene"><b>Photo:</b> '+esc(sc)+'</div>'}
   if(x.part===2)h+='<p class="note">Listen to the question, then choose the best response.</p>';
   if(x.graphic)h+='<div class="gbox">'+x.graphic+'</div>';
   if(x.text)h+='<div class="passage">'+mdText(x.text)+'</div>';
