@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://gary-learning-hub.onrender.com/toeic-free-practice-test/">
 <meta property="og:image" content="https://gary-learning-hub.onrender.com/assets/og-image.png">
 <meta property="og:locale" content="en_US">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Free TOEIC Practice Test Online","url":"https://gary-learning-hub.onrender.com/toeic-free-practice-test/","description":"Free TOEIC Listening and Reading practice test with 400 original questions, audio, answers and explanations. No sign-up.","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Skywalker Co., Ltd."}},{"@context":"https://schema.org","@type":"Quiz","name":"Free TOEIC Listening and Reading Practice Test","about":{"@type":"Thing","name":"TOEIC Listening and Reading"},"educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"url":"https://gary-learning-hub.onrender.com/toeic-free-practice-test/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this TOEIC practice test really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every question, audio file and explanation is free. You do not need an account or an email address."}},{"@type":"Question","name":"How many questions are there?","acceptedAnswer":{"@type":"Answer","text":"Two full tests of 200 questions each: 100 listening questions (Parts 1–4, with audio) and 100 reading questions (Parts 5–7) per test, 400 in total."}},{"@type":"Question","name":"Are these official TOEIC questions?","acceptedAnswer":{"@type":"Answer","text":"No. All questions are original practice questions written by teacher Gary in the TOEIC format. This site is not affiliated with ETS. TOEIC is a registered trademark of ETS."}},{"@type":"Question","name":"Can I practice just one part?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose any part from 1 to 7, a quick 20-question set, the full listening or reading section, or the whole 200-question test."}},{"@type":"Question","name":"Is my score saved?","acceptedAnswer":{"@type":"Answer","text":"Your answers stay in your own browser only. Nothing is sent to us."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Free TOEIC Practice Test Online","url":"https://gary-learning-hub.onrender.com/toeic-free-practice-test/","description":"Free TOEIC Listening and Reading practice test with 400 original questions, audio, answers and explanations. No sign-up.","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"Skywalker Co., Ltd."}},{"@context":"https://schema.org","@type":"Quiz","name":"Free TOEIC Listening and Reading Practice Test","about":{"@type":"Thing","name":"TOEIC Listening and Reading"},"educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"url":"https://gary-learning-hub.onrender.com/toeic-free-practice-test/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this TOEIC practice test really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every question, audio file and explanation is free. You do not need an account or an email address."}},{"@type":"Question","name":"How many questions are there?","acceptedAnswer":{"@type":"Answer","text":"Two full tests of 200 questions each: 100 listening questions (Parts 1–4, with audio) and 100 reading questions (Parts 5–7) per test, 400 in total."}},{"@type":"Question","name":"Are these official TOEIC questions?","acceptedAnswer":{"@type":"Answer","text":"No. All questions are original practice questions written by teacher Gary in the TOEIC format. This site is not affiliated with ETS. TOEIC is a registered trademark of ETS."}},{"@type":"Question","name":"Can I practice just one part?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose any part from 1 to 7, a quick 20-question set, the full listening or reading section, or the whole 200-question test."}},{"@type":"Question","name":"Is there a timed exam mode?","acceptedAnswer":{"@type":"Answer","text":"Yes. Exam mode gives you 45 minutes for the listening section, 75 minutes for the reading section and 2 hours for the full test. Shorter sets use the same pace."}},{"@type":"Question","name":"Why are the Part 1 and Part 2 choices not printed?","acceptedAnswer":{"@type":"Answer","text":"In the real exam you only hear them, so you answer A, B, C or D by listening. The text appears after you check your answer."}},{"@type":"Question","name":"Is my score saved?","acceptedAnswer":{"@type":"Answer","text":"Yes, in your own browser only. You can leave a test and continue later on the same device, and see your last 10 results. Nothing is sent to us."}}]}]</script>
 <link rel="stylesheet" href="/t-pass-ai-assessment/style.css">
 <style>
 .app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:-28px 0 22px;box-shadow:0 8px 24px rgba(49,66,71,.08)}
@@ -44,6 +44,23 @@ audio{width:100%;margin:8px 0}
 .score{font-size:44px;font-weight:800;color:var(--deep);margin:4px 0}
 .parts{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
 .parts td,.parts th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.passage,.gbox{overflow-x:auto;overflow-wrap:anywhere}.passage td,.passage th{overflow-wrap:normal}
+.pbar{margin:0 0 12px}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:4px 10px}
+.opt.cut{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.help{background:#f0b35b;color:#2b2110}
+.tip{border-left-color:var(--warm);background:#fff7ea;margin-top:14px}
+.late{color:#a33a22;font-weight:800}
+.saved{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.sb{display:flex;gap:8px}
+#hist details,.map{margin-top:16px}summary{cursor:pointer}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:10px}
+.cells button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font:inherit;font-size:15px;cursor:pointer;padding:0}
+.cells .done{background:var(--deep);color:#fff}.cells .here{outline:3px solid var(--warm)}
+.ritem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff}
+.wrongonly .allok{display:none}.only{display:flex;gap:8px;align-items:center;font-size:16px;margin:6px 0 10px}.only input{width:auto;min-height:0;margin:0}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+#quiz,#result{scroll-margin-top:12px}
 .faq h3{margin:14px 0 4px;font-size:18px}.faq p{margin:0}
 </style>
 </head>
@@ -58,10 +75,11 @@ audio{width:100%;margin:8px 0}
 
 <section class="app" id="app" aria-live="polite">
   <div id="setup">
+    <div id="saved"></div>
     <div class="row">
       <label>Test<select id="test"><option value="1">Practice Test 1</option><option value="2">Practice Test 2</option></select></label>
       <label>What to practice<select id="mode">
-        <option value="quick">Quick test (about 20 questions, mixed)</option>
+        <option value="quick">Quick test (20 questions)</option>
         <option value="L">Listening section (Parts 1–4, 100 questions)</option>
         <option value="R">Reading section (Parts 5–7, 100 questions)</option>
         <option value="p1">Part 1: Photographs</option>
@@ -73,8 +91,13 @@ audio{width:100%;margin:8px 0}
         <option value="p7">Part 7: Reading Comprehension</option>
         <option value="all">Full test (200 questions)</option>
       </select></label>
+      <label>How to practice<select id="how">
+        <option value="study">Study: answers as you go</option>
+        <option value="exam">Exam: timed, answers at end</option>
+      </select></label>
     </div>
     <div class="start"><button class="btn primary" id="go">Start free test</button><span class="note" id="loadnote">Listening questions play audio, so turn your sound on.</span></div>
+    <div id="hist"></div>
   </div>
   <div id="quiz" class="hidden"></div>
   <div id="result" class="hidden"></div>
@@ -87,7 +110,11 @@ audio{width:100%;margin:8px 0}
 <li><b>Listening (100 questions):</b> Part 1 Photographs, Part 2 Question–Response, Part 3 Conversations and Part 4 Talks, each with its own audio.</li>
 <li><b>Reading (100 questions):</b> Part 5 Incomplete Sentences, Part 6 Text Completion and Part 7 single and multiple passages.</li>
 </ul>
-<p>After every question you see the correct answer, a short English explanation of why it is right and why the other choices are wrong, and the audio transcript for listening items.</p>
+<p>There are two ways to take it:</p>
+<ul>
+<li><b>Study mode</b> shows the correct answer, a short explanation and the audio transcript after each question. If you are stuck, press "Ask Coach Gary" for a tip.</li>
+<li><b>Exam mode</b> runs a countdown at the real exam pace. You can go back and change answers, and you see your score and every explanation after you submit.</li>
+</ul>
 </section>
 
 <section class="card">
@@ -98,7 +125,7 @@ audio{width:100%;margin:8px 0}
 <li><b>Retry your mistakes.</b> At the end, press "Retry wrong answers" until you can explain each answer yourself.</li>
 <li><b>Check your progress with Test 2.</b> After a week or two of practice, take the other test and compare your accuracy.</li>
 </ol>
-<p>Real exam timing: about 45 minutes for listening and 75 minutes for reading. To practice under pressure, take a full section in one sitting and keep an eye on the timer.</p>
+<p>Real exam timing: about 45 minutes for listening and 75 minutes for reading. To practice under pressure, choose exam mode and take a full section in one sitting.</p>
 </section>
 
 <section class="card faq" id="faq">
@@ -107,7 +134,9 @@ audio{width:100%;margin:8px 0}
 <h3>How many questions are there?</h3><p>Two full tests of 200 questions each: 100 listening questions (Parts 1–4, with audio) and 100 reading questions (Parts 5–7) per test, 400 in total.</p>
 <h3>Are these official TOEIC questions?</h3><p>No. All questions are original practice questions written by teacher Gary in the TOEIC format. This site is not affiliated with ETS. TOEIC® is a registered trademark of ETS.</p>
 <h3>Can I practice just one part?</h3><p>Yes. Choose any part from 1 to 7, a quick 20-question set, the full listening or reading section, or the whole 200-question test.</p>
-<h3>Is my score saved?</h3><p>Your answers stay in your own browser only. Nothing is sent to us.</p>
+<h3>Is there a timed exam mode?</h3><p>Yes. Exam mode gives you 45 minutes for the listening section, 75 minutes for the reading section and 2 hours for the full test. Shorter sets use the same pace.</p>
+<h3>Why are the Part 1 and Part 2 choices not printed?</h3><p>In the real exam you only hear them, so you answer A, B, C or D by listening. The text appears after you check your answer.</p>
+<h3>Is my score saved?</h3><p>Yes, in your own browser only. You can leave a test and continue later on the same device, and see your last 10 results. Nothing is sent to us.</p>
 </section>
 
 <section class="card"><p style="margin:0">Questions about the TOEIC or this test? Email coach Gary anytime: <a href="mailto:godlovesyou127888@gmail.com?subject=TOEIC%20practice%20test%20question">godlovesyou127888@gmail.com</a>. 中文使用者請看 <a href="/toeic-free-resources/">多益免費線上模擬考與題庫整理</a>。</p></section>
@@ -130,8 +159,22 @@ var SCENES={
       q5:"An empty dock at a port. Many shipping containers are stacked neatly, and a crane stands in the distance.",
       q6:"A woman is trying on a jacket in front of a mirror in a clothing store."}
 };
+var PN={1:"Photographs",2:"Question–Response",3:"Conversations",4:"Talks",5:"Incomplete Sentences",6:"Text Completion",7:"Reading Comprehension"};
+var TIPS={
+ 1:"Look at the photo first and name what you see: who, where, and what they are doing. Cross out any choice with an object or action that is not in the photo. \"Is being done\" needs a person doing it right now.",
+ 2:"Catch the first word: who, when, where, why, how, or a yes/no question. A \"wh-\" question is never answered with yes or no. Be careful with choices that repeat a word from the question or sound like one.",
+ 3:"Read the questions before you press play. The answers usually come in the same order as the questions, and the right choice often says the same idea in different words.",
+ 4:"Read the questions before you press play. The first two sentences usually tell you who is speaking and why. For \"What will happen next?\" listen to the end.",
+ 5:"Look at the words just before and after the blank. Decide first if the blank needs a noun, verb, adjective or adverb, or a word with the right meaning.",
+ 6:"Read the whole sentence, plus the one before and after it. For verb tense, look for dates and time words. For a full-sentence choice, check what \"this\", \"it\" or \"they\" would point to.",
+ 7:"Read the question first, then scan the text for its key words: names, dates, places, numbers. Choose the option the text proves, not the one that only sounds likely."
+};
+var MN={quick:"Quick test",L:"Listening section",R:"Reading section",all:"Full test"};
+var KEY="toeicEnRun",HIST="toeicEnHistory";
 var $=function(id){return document.getElementById(id)};
-var cache={},items=[],idx=0,log=[],t0=0,timer=null,testNo="1";
+var cache={},items=[],run=null,timer=null,last=0;
+function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function put(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function mdText(s){
   var lines=String(s).split("\n"),out=[],tbl=[];
@@ -153,76 +196,157 @@ function pick(d,mode){
   Object.keys(plan).forEach(function(p){out=out.concat(shuffle(d.filter(function(x){return x.part===+p})).slice(0,plan[p]))});
   return out;
 }
-function start(list){
-  items=list;idx=0;log=[];t0=Date.now();
-  $("setup").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");
-  clearInterval(timer);timer=setInterval(tick,1000);render();
-}
+function modeName(m){return MN[m]||("Part "+m.slice(1)+": "+PN[m.slice(1)])}
 function nq(){return items.reduce(function(s,x){return s+x.qs.length},0)}
-function done(){return log.length}
-function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
-function tick(){var e=$("clock");if(e)e.textContent=fmt(Date.now()-t0)}
-var PN={1:"Photographs",2:"Question–Response",3:"Conversations",4:"Talks",5:"Incomplete Sentences",6:"Text Completion",7:"Reading Comprehension"};
-function render(){
-  var x=items[idx],h="";
-  h+='<div class="meta"><span>Test '+testNo+' · Part '+x.part+': '+PN[x.part]+'</span><span>Question '+(done()+1)+' of '+nq()+' · <span id="clock">'+fmt(Date.now()-t0)+'</span></span></div>';
-  h+='<div class="progress"><div class="bar" style="width:'+(100*done()/nq())+'%"></div></div>';
-  if(x.audio)h+='<audio controls preload="none" src="/toeic-official-guide-test'+testNo+'/'+esc(x.audio)+'"></audio>';
-  if(x.part===1){var sc=(SCENES[testNo]||{})[x.id];if(x.img)h+='<figure class="photo"><img src="/toeic-official-guide-test'+testNo+'/'+esc(x.img)+'" alt="'+esc(sc||'Part 1 photo')+'" width="800" height="600" loading="lazy">'+(sc?'<details><summary>Photo description (read after answering)</summary>'+esc(sc)+'</details>':'')+'</figure>';else if(sc)h+='<div class="scene"><b>Photo:</b> '+esc(sc)+'</div>'}
-  if(x.part===2)h+='<p class="note">Listen to the question, then choose the best response.</p>';
-  if(x.graphic)h+='<div class="gbox">'+x.graphic+'</div>';
-  if(x.text)h+='<div class="passage">'+mdText(x.text)+'</div>';
-  x.qs.forEach(function(q,qi){
-    var label=x.part===6?"Question "+q.n:(q.q?q.n+". "+esc(q.q):"Question "+q.n);
-    h+='<div class="qq">'+label+'</div>';
-    q.o.forEach(function(o,oi){h+='<label class="opt" id="o'+qi+'_'+oi+'"><input type="radio" name="q'+qi+'" value="'+oi+'"><span>('+"ABCD"[oi]+') '+esc(o)+'</span></label>'});
-    h+='<div id="e'+qi+'"></div>';
-  });
-  h+='<div class="nav"><button class="btn primary" id="check">Check answer'+(x.qs.length>1?'s':'')+'</button><button class="btn secondary" id="quit">Finish now</button></div>';
-  $("quiz").innerHTML=h;
-  $("check").onclick=check;$("quit").onclick=finish;
-  $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+function fmt(s){s=Math.max(0,Math.round(s));var h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+":"+("0"+m).slice(-2):m)+":"+("0"+s%60).slice(-2)}
+// Same pace as the real exam: 45 minutes for 100 listening questions, 75 minutes for 100 reading questions
+function limit(list){return Math.round(list.reduce(function(s,x){return s+x.qs.length*(x.sec==="L"?27:45)},0))}
+function save(){if(run&&!run.done)put(KEY,run)}
+function start(list,mode,exam){
+  items=list;
+  run={test:testNo,mode:mode,exam:exam,ids:list.map(function(x){return x.id}),idx:0,ans:{},checked:{},hint:{},sec:0,limit:exam?limit(list):0,at:Date.now()};
+  open();
 }
-function check(){
-  var x=items[idx];
-  x.qs.forEach(function(q,qi){
-    var sel=document.querySelector('input[name="q'+qi+'"]:checked'),v=sel?+sel.value:-1,ok=v===q.a;
-    log.push({part:x.part,ok:ok,item:x});
-    $("o"+qi+"_"+q.a).classList.add("ok");if(v>=0&&!ok)$("o"+qi+"_"+v).classList.add("bad");
-    document.querySelectorAll('input[name="q'+qi+'"]').forEach(function(i){i.disabled=true});
-    $("e"+qi).innerHTML='<div class="exp"><b>'+(ok?"Correct.":(v<0?"Not answered.":"Not quite."))+'</b> Answer: ('+"ABCD"[q.a]+'). '+esc(q.en||"")+'</div>';
-  });
-  var s="";
-  if(x.script)s='<div class="script"><b>Audio:</b> '+esc(x.script)+'</div>';
-  if(x.lines)s='<div class="script"><b>Transcript:</b><br>'+x.lines.map(function(l){return(l[0]?"<b>"+esc(l[0])+":</b> ":"")+esc(l[1])}).join("<br>")+'</div>';
-  var last=idx===items.length-1;
-  $("check").outerHTML='<button class="btn primary" id="next">'+(last?"See my score":"Next question")+'</button>';
-  if(s)$("quiz").querySelector(".nav").insertAdjacentHTML("beforebegin",s);
-  $("next").onclick=function(){if(last)finish();else{idx++;render()}};
+function open(){
+  ["setup","result"].forEach(function(i){$(i).classList.add("hidden")});$("quiz").classList.remove("hidden");
+  last=Date.now();clearInterval(timer);timer=setInterval(tick,1000);save();render();
 }
-function finish(){
+function tick(){
+  if(!run)return;
+  // Time does not run while the page is asleep or closed
+  var n=Date.now(),d=(n-last)/1000;last=n;run.sec+=Math.min(d,5);
+  var e=$("clock");if(e){e.textContent=run.exam?fmt(run.limit-run.sec)+" left":fmt(run.sec);e.classList.toggle("late",run.exam&&run.limit-run.sec<60)}
+  if(Math.round(run.sec)%5===0)save();
+  if(run.exam&&run.sec>=run.limit)finish(true);
+}
+function answered(){return items.reduce(function(s,x){return s+x.qs.filter(function(q){return run.ans[q.n]!==undefined}).length},0)}
+function audio(x){return x.audio?'<audio controls preload="none" src="/toeic-official-guide-test'+run.test+'/'+esc(x.audio)+'"></audio>':''}
+function photo(x){
+  if(x.part!==1)return"";
+  var sc=(SCENES[run.test]||{})[x.id]||"";
+  return x.img?'<figure class="photo"><img src="/toeic-official-guide-test'+run.test+'/'+esc(x.img)+'" alt="'+esc(sc||"Part 1 photo")+'" width="800" height="600">'+(sc?'<details><summary>Photo description (read after answering)</summary>'+esc(sc)+'</details>':'')+'</figure>':'<div class="scene"><b>Photo:</b> '+esc(sc)+'</div>';
+}
+function context(x){return(x.graphic?'<div class="gbox">'+x.graphic+'</div>':'')+(x.text?'<div class="passage">'+mdText(x.text)+'</div>':'')}
+function script(x){
+  if(x.script)return'<div class="script"><b>Audio:</b> '+esc(x.script)+'</div>';
+  if(x.lines)return'<div class="script"><b>Transcript:</b><br>'+x.lines.map(function(l){return(l[0]?"<b>"+esc(l[0])+":</b> ":"")+esc(l[1])}).join("<br>")+'</div>';
+  return"";
+}
+function label(x,q){return x.part===6||!q.q?"Question "+q.n:q.n+". "+esc(q.q)}
+function explain(q){
+  var v=run.ans[q.n],ok=v===q.a;
+  return'<div class="exp"><b>'+(ok?"Correct.":(v===undefined?"Not answered.":"Not quite."))+'</b> Answer: ('+"ABCD"[q.a]+'). '+esc(q.en||"")+'</div>';
+}
+function options(x,q,shown){
+  // As in the real exam, Part 1 and Part 2 choices are heard, not printed, until the question is checked
+  var hide=x.part<=2&&!shown,v=run.ans[q.n],cut=(run.hint[x.id]||0)>1&&!shown?(q.a+1)%q.o.length:-1;
+  return'<div class="'+(hide?"letters":"")+'" role="radiogroup" aria-label="Question '+q.n+'">'+q.o.map(function(o,i){
+    var c=shown?(i===q.a?" ok":(i===v?" bad":"")):(i===cut?" cut":"");
+    return'<label class="opt'+c+'"><input type="radio" name="q'+q.n+'" value="'+i+'"'+(v===i?" checked":"")+(shown||i===cut?" disabled":"")+'><span>('+"ABCD"[i]+')'+(hide?"":" "+esc(o))+'</span></label>'}).join("")+'</div>';
+}
+function render(keep){
+  var x=items[run.idx],shown=!run.exam&&!!run.checked[x.id],end=run.idx===items.length-1,hint=run.hint[x.id]||0,f=x.qs[0].n,t=x.qs[x.qs.length-1].n,h="";
+  var pos=items.slice(0,run.idx).reduce(function(s,y){return s+y.qs.length},0)+1;
+  h+='<div class="meta"><span>Test '+run.test+' · Part '+x.part+': '+PN[x.part]+'</span><span>Question '+pos+(x.qs.length>1?"–"+(pos+x.qs.length-1):"")+' of '+nq()+' · <span id="clock">'+(run.exam?fmt(run.limit-run.sec)+" left":fmt(run.sec))+'</span></span></div>';
+  h+='<div class="bar pbar"><i style="width:'+(100*answered()/nq())+'%"></i></div>';
+  if(!keep||!$("aud"))h+='<div id="aud">'+audio(x)+'</div>';else h+='<div id="aud"></div>';
+  h+=photo(x);
+  if(x.part<=2&&!shown)h+='<p class="note" style="margin:8px 0">'+(x.part===1?"Listen to four sentences and choose the one that describes the photo.":"Listen to the question and choose the best response.")+' As in the real exam, the choices are not printed.</p>';
+  h+=context(x);
+  x.qs.forEach(function(q){h+='<div class="qq">'+label(x,q)+'</div>'+options(x,q,shown)+(shown?explain(q):"")});
+  if(shown)h+=script(x);
+  if(hint&&!shown)h+='<div class="exp tip"><b>Coach Gary:</b> '+esc(TIPS[x.part])+(hint>1?' I also crossed out one wrong choice'+(x.qs.length>1?" in each question":"")+'.':'')+' Still stuck? <a href="mailto:godlovesyou127888@gmail.com?subject='+encodeURIComponent("TOEIC practice Test "+run.test+", question "+f+(t>f?"–"+t:""))+'">Email me about this question</a>.</div>';
+  h+='<div class="nav">';
+  if(run.exam){
+    h+='<button class="btn secondary" id="back"'+(run.idx?"":" disabled")+'>Back</button>';
+    h+=end?'<button class="btn primary" id="submit">Submit test</button>':'<button class="btn primary" id="next">Next</button><button class="btn secondary" id="submit">Submit now</button>';
+  }else{
+    h+=shown?'<button class="btn primary" id="next">'+(end?"See my result":"Next question")+'</button>':'<button class="btn primary" id="check">Check answer'+(x.qs.length>1?"s":"")+'</button>'+(hint<2?'<button class="btn help" id="help">'+(hint?"More help":"Ask Coach Gary")+'</button>':'');
+    h+='<button class="btn secondary" id="submit">Finish now</button>';
+  }
+  h+='<button class="btn secondary" id="leave">Save and exit</button></div><p class="note" id="say" role="status" style="margin:10px 0 0"></p>';
+  if(run.exam){h+='<details class="map"><summary>All questions ('+answered()+' of '+nq()+' answered)</summary><div class="cells">';items.forEach(function(y,i){y.qs.forEach(function(q){h+='<button type="button" data-i="'+i+'" class="'+(run.ans[q.n]!==undefined?"done":"")+(i===run.idx?" here":"")+'">'+q.n+'</button>'})});h+='</div></details>'}
+  var old=keep&&$("aud")?$("aud").firstChild:null;
+  $("quiz").innerHTML=h;if(old)$("aud").appendChild(old);
+  wire(x);
+  if(!keep)$("quiz").scrollIntoView({block:"start"});
+}
+function wire(x){
+  $("quiz").querySelectorAll(".opt input").forEach(function(i){i.onchange=function(){
+    run.ans[+i.name.slice(1)]=+i.value;save();$("quiz").querySelector(".pbar i").style.width=(100*answered()/nq())+"%";
+    var s=$("quiz").querySelector(".map summary");if(s)s.textContent="All questions ("+answered()+" of "+nq()+" answered)";
+    $("quiz").querySelectorAll(".cells button").forEach(function(b){if(b.textContent===i.name.slice(1))b.classList.add("done")});$("say").textContent=""}});
+  function on(id,f){if($(id))$(id).onclick=f}
+  function go(i){run.idx=i;save();render()}
+  on("check",function(){
+    var miss=x.qs.filter(function(q){return run.ans[q.n]===undefined});
+    if(miss.length&&!run.warn){run.warn=1;$("say").textContent="You have not answered "+(x.qs.length>1?"question "+miss.map(function(q){return q.n}).join(", "):"yet")+". Press again to see the answer anyway.";return}
+    run.warn=0;run.checked[x.id]=1;save();render(true)});
+  on("help",function(){run.hint[x.id]=(run.hint[x.id]||0)+1;
+    if(run.hint[x.id]>1)x.qs.forEach(function(q){if(run.ans[q.n]===(q.a+1)%q.o.length)delete run.ans[q.n]});save();render(true)});
+  on("back",function(){go(run.idx-1)});
+  on("next",function(){run.warn=0;if(run.idx===items.length-1)finish();else go(run.idx+1)});
+  on("submit",function(){
+    var left=nq()-answered();
+    if(run.exam&&left&&!run.sure){run.sure=1;$("say").textContent=left+" question"+(left>1?"s are":" is")+" not answered and will count as wrong. Press again to submit.";return}
+    finish()});
+  on("leave",function(){save();clearInterval(timer);run=null;home()});
+  $("quiz").querySelectorAll(".cells button").forEach(function(b){b.onclick=function(){go(+b.dataset.i)}});
+}
+function finish(late){
   clearInterval(timer);
-  var tot=log.length,ok=log.filter(function(r){return r.ok}).length,pct=tot?Math.round(100*ok/tot):0,by={};
-  log.forEach(function(r){by[r.part]=by[r.part]||[0,0];by[r.part][1]++;if(r.ok)by[r.part][0]++});
-  var weak=null;Object.keys(by).forEach(function(p){var a=by[p][0]/by[p][1];if(weak===null||a<by[weak][0]/by[weak][1])weak=p});
-  var h='<h2 style="margin-top:0">Your result</h2><div class="score">'+ok+' / '+tot+' ('+pct+'%)</div><p class="note">Time: '+fmt(Date.now()-t0)+'</p>';
-  if(tot){h+='<table class="parts"><tr><th>Part</th><th>Correct</th><th>Accuracy</th></tr>';Object.keys(by).sort().forEach(function(p){h+='<tr><td>Part '+p+': '+PN[p]+'</td><td>'+by[p][0]+' / '+by[p][1]+'</td><td>'+Math.round(100*by[p][0]/by[p][1])+'%</td></tr>'});h+='</table>';
-    if(weak&&by[weak][0]<by[weak][1])h+='<p>Your weakest part this time: <b>Part '+weak+' ('+PN[weak]+')</b>. Practice that part next.</p>';}
+  // Study mode scores only the questions that were checked; exam mode scores everything
+  var list=run.exam?items:items.filter(function(x){return run.checked[x.id]});
+  if(!list.length){put(KEY,null);run=null;home();return}
+  var by={},tot=0,ok=0,wrong=[];
+  list.forEach(function(x){var bad=false;by[x.part]=by[x.part]||[0,0];x.qs.forEach(function(q){tot++;by[x.part][1]++;if(run.ans[q.n]===q.a){ok++;by[x.part][0]++}else bad=true});if(bad)wrong.push(x)});
+  var pct=Math.round(100*ok/tot),weak=null;
+  Object.keys(by).forEach(function(p){if(weak===null||by[p][0]/by[p][1]<by[weak][0]/by[weak][1])weak=p});
+  if(by[weak][0]===by[weak][1])weak=null;
+  var h='<h2 style="margin-top:0">Your result</h2>'+(late?'<p><b>Time is up.</b> Your answers were submitted.</p>':'')+'<div class="score">'+ok+' / '+tot+' ('+pct+'%)</div><p class="note">Test '+run.test+' · '+esc(modeName(run.mode))+(run.exam?' · Exam mode':'')+' · Time '+fmt(run.sec)+(run.exam?' of '+fmt(run.limit):'')+'</p>';
+  h+='<table class="parts"><tr><th>Part</th><th>Correct</th><th>Accuracy</th></tr>'+Object.keys(by).sort().map(function(p){return'<tr><td>Part '+p+': '+PN[p]+'</td><td>'+by[p][0]+' / '+by[p][1]+'</td><td>'+Math.round(100*by[p][0]/by[p][1])+'%</td></tr>'}).join("")+'</table>';
+  h+=weak?'<p>Your weakest part this time: <b>Part '+weak+' ('+PN[weak]+')</b>. '+esc(TIPS[weak])+'</p>':'<p><b>All correct.</b> Try a harder part or the other test next.</p>';
   h+='<p class="note">This is your accuracy on these practice questions, not an official TOEIC score.</p>';
-  var wrong=[];log.forEach(function(r){if(!r.ok&&wrong.indexOf(r.item)<0)wrong.push(r.item)});
-  h+='<div class="nav">'+(wrong.length?'<button class="btn primary" id="retry">Retry wrong answers ('+wrong.length+')</button>':'')+'<button class="btn secondary" id="again">Choose another test</button>'+(weak?'<button class="btn secondary" id="weakbtn">Practice Part '+weak+'</button>':'')+'</div>';
-  $("quiz").classList.add("hidden");$("result").innerHTML=h;$("result").classList.remove("hidden");
-  try{localStorage.setItem("toeicEnLast",JSON.stringify({test:testNo,ok:ok,tot:tot,at:Date.now()}))}catch(e){}
-  if($("retry"))$("retry").onclick=function(){start(wrong)};
-  $("again").onclick=function(){$("result").classList.add("hidden");$("setup").classList.remove("hidden")};
-  if($("weakbtn"))$("weakbtn").onclick=function(){start(cache[testNo].filter(function(x){return x.part===+weak}))};
-  $("result").scrollIntoView({behavior:"smooth",block:"start"});
+  h+='<div class="nav">'+(wrong.length?'<button class="btn primary" id="retry">Retry wrong answers</button>':'')+(weak?'<button class="btn secondary" id="weakbtn">Practice Part '+weak+'</button>':'')+'<button class="btn secondary" id="again">Choose another test</button></div>';
+  h+='<h3 style="margin:24px 0 6px">Review your answers</h3>'+(wrong.length?'<label class="only"><input type="checkbox" id="only" checked> Show only questions I got wrong</label>':'')+'<div id="rev" class="'+(wrong.length?"wrongonly":"")+'">';
+  list.forEach(function(x,i){
+    var a=x.qs[0].n,b=x.qs[x.qs.length-1].n,good=x.qs.filter(function(q){return run.ans[q.n]===q.a}).length;
+    h+='<details class="ritem'+(good===x.qs.length?" allok":"")+'" data-i="'+i+'"><summary><b>Question'+(b>a?"s "+a+"–"+b:" "+a)+'</b> · Part '+x.part+' · '+(x.qs.length>1?good+" of "+x.qs.length+" correct":good?"Correct":run.ans[a]===undefined?"Not answered":"Wrong")+'</summary><div class="rbody"></div></details>'});
+  h+='</div>';
+  var hist=get(HIST)||[];hist.unshift({test:run.test,mode:run.mode,exam:run.exam,ok:ok,tot:tot,sec:Math.round(run.sec),at:Date.now()});put(HIST,hist.slice(0,10));run.done=1;put(KEY,null);
+  $("quiz").classList.add("hidden");$("quiz").innerHTML="";$("result").innerHTML=h;$("result").classList.remove("hidden");
+  $("rev").querySelectorAll("details.ritem").forEach(function(d){d.ontoggle=function(){var box=d.querySelector(".rbody");if(d.open&&!box.innerHTML){var x=list[+d.dataset.i];box.innerHTML=audio(x)+photo(x)+context(x)+x.qs.map(function(q){return'<div class="qq">'+label(x,q)+'</div>'+options(x,q,true).replace(/name="q/g,'name="r')+explain(q)}).join("")+script(x)}}});
+  if($("only"))$("only").onchange=function(){$("rev").classList.toggle("wrongonly",this.checked)};
+  var mode=run.mode;
+  if($("retry"))$("retry").onclick=function(){start(wrong,mode,false)};
+  $("again").onclick=function(){run=null;home()};
+  if($("weakbtn"))$("weakbtn").onclick=function(){start(cache[testNo].filter(function(x){return x.part===+weak}),"p"+weak,false)};
+  $("result").scrollIntoView({block:"start"});
 }
-$("go").onclick=function(){
-  testNo=$("test").value;var mode=$("mode").value;$("go").disabled=true;$("loadnote").textContent="Loading questions…";
-  load(testNo).then(function(d){$("go").disabled=false;$("loadnote").textContent="Listening questions play audio, so turn your sound on.";start(pick(d,mode))})
-  .catch(function(){$("go").disabled=false;$("loadnote").textContent="Could not load the questions. Please refresh and try again."});
-};
+function home(){
+  ["quiz","result"].forEach(function(i){$(i).classList.add("hidden");$(i).innerHTML=""});$("setup").classList.remove("hidden");
+  var r=get(KEY),h="";
+  if(r&&r.ids&&r.ids.length){
+    h='<div class="saved"><span><b>Unfinished:</b> Test '+esc(r.test)+' · '+esc(modeName(r.mode))+(r.exam?" · "+fmt(r.limit-r.sec)+" left":"")+' · '+Object.keys(r.ans).length+' answered</span><span class="sb"><button class="btn primary" id="resume">Continue</button><button class="btn secondary" id="drop">Delete</button></span></div>';
+  }
+  $("saved").innerHTML=h;
+  if($("resume"))$("resume").onclick=function(){testNo=String(r.test);fetchTest(function(d){
+    var m={};d.forEach(function(x){m[x.id]=x});items=r.ids.map(function(i){return m[i]}).filter(Boolean);
+    if(!items.length){put(KEY,null);home();return}
+    r.idx=Math.min(r.idx,items.length-1);r.warn=r.sure=0;run=r;open()})};
+  if($("drop"))$("drop").onclick=function(){put(KEY,null);home()};
+  var hist=get(HIST)||[];
+  $("hist").innerHTML=hist.length?'<details><summary>Your recent results ('+hist.length+')</summary><table class="parts"><tr><th>Date</th><th>Test</th><th>Score</th><th>Time</th></tr>'+hist.map(function(x){return'<tr><td>'+esc(new Date(x.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}))+'</td><td>Test '+esc(x.test)+' · '+esc(modeName(x.mode))+(x.exam?" · Exam":"")+'</td><td>'+(+x.ok)+' / '+(+x.tot)+' ('+Math.round(100*x.ok/x.tot)+'%)</td><td>'+fmt(+x.sec)+'</td></tr>'}).join("")+'</table><button class="btn secondary" id="clear">Clear results</button></details>':"";
+  if($("clear"))$("clear").onclick=function(){put(HIST,null);home()};
+}
+function fetchTest(f){
+  $("go").disabled=true;$("loadnote").textContent="Loading questions…";
+  load(testNo).then(function(d){$("go").disabled=false;$("loadnote").textContent=NOTE;f(d)},function(){$("go").disabled=false;$("loadnote").textContent="Could not load the questions. Please refresh and try again."});
+}
+var testNo="1",NOTE=$("loadnote").textContent;
+$("go").onclick=function(){testNo=$("test").value;var mode=$("mode").value,exam=$("how").value==="exam";fetchTest(function(d){start(pick(d,mode),mode,exam)})};
+window.addEventListener("pagehide",save);
+home();
 })();
 </script>
 </body>
