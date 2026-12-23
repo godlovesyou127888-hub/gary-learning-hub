@@ -163,3 +163,9 @@ Item-level data must be included in local result persistence and in coach/result
 - `/cambridge-c2-proficiency-mock-test-1/`：原創 Test 1，依現行 C2 Proficiency 題型：Reading and Use of English 90 分鐘 7 部分 53 題、Writing 90 分鐘（Part 1 兩篇短文的 Essay 240–280 字＋Part 2 文章／信件／報告三選一 280–320 字）、Listening 約 40 分鐘 4 部分 30 題、Speaking 3 部分。
 - 版型沿用劍橋 C1 模擬考：題庫在 `data-ruoe-a.js`、`data-ruoe-b.js`、`data-listening.js`、`data-ws.js`，作答程式在 `app.js`，聽力音檔在 `audio/`（kokoro 英式語音合成）。
 - 量尺換算用劍橋官方 C2 練習測驗對照點（例如 Reading 28/44 ≈ 200、Use of English 17/28 ≈ 200）；成績逐題存在 localStorage（`gary_cpe_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
+
+## 劍橋兒童英檢 Pre A1 Starters 模擬考（2026-12）
+
+- `/cambridge-pre-a1-starters-mock-test-1/`：原創 Test 1，依現行 Pre A1 Starters 題型：Listening 約 20 分鐘 4 部分 20 題（連連看、寫名字或數字、選圖、塗顏色）、Reading & Writing 20 分鐘 5 部分 25 題、Speaking 3–5 分鐘 4 部分。
+- 插圖全部用程式畫的 SVG（`art.js`），題目與詳解在 `data.js`，作答程式在 `app.js`。聽力音檔在 `audio/`（Kokoro TTS 英式語音，每段正式模式播兩次）。
+- 成績以盾牌（每科 1–5 面）估算，劍橋沒有公布換算表；逐題存在 localStorage（`gary_starters_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
