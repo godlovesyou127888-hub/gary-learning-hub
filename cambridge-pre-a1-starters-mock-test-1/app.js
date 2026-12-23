@@ -176,7 +176,7 @@ function renderListening() {
     if (p.type === "lines") {
       h += `<p class="howto">👉 先點一個<b>名字</b>，再點圖裡的<b>人</b>，就會畫出一條線。連錯了，再點一次名字重新連。</p><div class="scenebox" id="parkBox">${parkSvg(p)}</div>`;
       h += `<details class="alt"><summary>畫面太小點不到？改用選單作答</summary>${p.items.map(it => `<label class="altrow">${it.name} 是：<select class="linesel" data-name="${it.name}"><option value="">選擇</option>${Object.entries(p.people).filter(([k]) => k !== p.example.person).map(([k, v]) => `<option value="${k}" ${st.lines[it.name] === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`).join("")}</details>`;
-      p.items.forEach(it => { h += `<div class="q" id="q-${pid(p, it)}"><span class="qn">${it.n}</span><b>${it.name}</b>${expBox(pid(p, it), it, correctText(p, it))}</div>`; });
+      p.items.forEach(it => { h += `<div class="q exponly" id="q-${pid(p, it)}"><span class="qn">${it.n}</span><b>${it.name}</b>${expBox(pid(p, it), it, correctText(p, it))}</div>`; });
     }
     if (p.type === "write") {
       h += `<div class="ex-row"><span class="qn ex">例</span>${esc(p.example.q)}　<span class="exans">${esc(p.example.a)}</span></div>`;
@@ -188,7 +188,7 @@ function renderListening() {
     });
     if (p.type === "colour") {
       h += `<p class="howto">👉 先點下面的<b>顏色</b>，再點圖裡的<b>球</b>。塗錯了可以再塗一次，或選「橡皮擦」。</p><div class="palette" role="radiogroup" aria-label="colours">${p.palette.map(c => `<button class="sw ${selColour === c[0] ? "on" : ""}" data-colour="${c[0]}" style="--c:${c[1]}" aria-label="${c[0]}"><span></span>${c[0]}<small>${c[2]}</small></button>`).join("")}<button class="sw eraser ${selColour === "" ? "on" : ""}" data-colour="" aria-label="eraser"><span></span>橡皮擦</button></div><div class="scenebox" id="ballBox">${ballsSvg(p)}</div>`;
-      p.items.forEach(it => { h += `<div class="q" id="q-${pid(p, it)}"><span class="qn">${it.n}</span><b>${esc(BALL_ZH[it.ball])}</b>${expBox(pid(p, it), it, correctText(p, it))}</div>`; });
+      p.items.forEach(it => { h += `<div class="q exponly" id="q-${pid(p, it)}"><span class="qn">${it.n}</span><b>${esc(BALL_ZH[it.ball])}</b>${expBox(pid(p, it), it, correctText(p, it))}</div>`; });
     }
     h += `</div>`;
   });
@@ -265,7 +265,7 @@ function renderRW() {
       h += `<div class="wordbox">${p.box.map(b => `<button class="wchip ${b[0] === "tree" ? "ex" : ""}" data-word="${b[0]}" ${done ? "disabled" : ""}>${pic(b[1], b[0])}<b>${b[0]}</b><small>${b[2]}</small></button>`).join("")}</div><p class="howto">👉 點一下空格，再點上面的字，就會把字填進去；也可以直接打字。</p>`;
       let t = p.text; p.items.forEach(it => { const id = pid(p, it); t = t.replace("{" + it.n + "}", `<span class="qn sm">${it.n}</span>${gapInput(id, "", "inline")}`); });
       h += `<div class="passage"><h4>${esc(p.title2)}</h4><p>${t}</p></div>`;
-      p.items.forEach(it => { h += `<div class="q" id="q-${pid(p, it)}"><span class="qn">${it.n}</span>${expBox(pid(p, it), it, correctText(p, it))}</div>`; });
+      p.items.forEach(it => { h += `<div class="q exponly" id="q-${pid(p, it)}"><span class="qn">${it.n}</span>${expBox(pid(p, it), it, correctText(p, it))}</div>`; });
     }
     if (p.type === "story") {
       h += `<h4 class="storytitle">${esc(p.title2)}</h4><div class="story">${A.story.map((f, i) => `<div class="panel"><span class="pno">${i + 1}</span><svg viewBox="0 0 320 240" role="img" aria-label="Picture ${i + 1}">${f()}</svg></div>`).join("")}</div>`;
