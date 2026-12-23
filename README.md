@@ -157,3 +157,9 @@ Item-level data must be included in local result persistence and in coach/result
 - `/cambridge-c1-advanced-mock-test-1/`：原創 Test 1，依現行 C1 Advanced 題型：Reading and Use of English 90 分鐘 8 部分 56 題、Writing 90 分鐘（Part 1 Essay＋Part 2 提案／評論／報告三選一，各 220–260 字）、Listening 約 40 分鐘 4 部分 30 題、Speaking 4 部分。
 - 和劍橋 PET 模擬考同一套版型：題庫在 `data-ruoe-a.js`（Part 1–4）、`data-ruoe-b.js`（Part 5–8）、`data-listening.js`、`data-ws.js`，作答程式在 `app.js`。聽力音檔在 `audio/`（kokoro 英式語音合成 mp3），附逐字稿。
 - 量尺換算用劍橋官方 C1 練習測驗對照點（Reading 32/50、Use of English 16/28、Listening 18/30 ≈ 180）；成績逐題存在 localStorage（`gary_cae_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
+
+## 劍橋 C2 Proficiency（CPE）模擬考（2026-12）
+
+- `/cambridge-c2-proficiency-mock-test-1/`：原創 Test 1，依現行 C2 Proficiency 題型：Reading and Use of English 90 分鐘 7 部分 53 題、Writing 90 分鐘（Part 1 兩篇短文的 Essay 240–280 字＋Part 2 文章／信件／報告三選一 280–320 字）、Listening 約 40 分鐘 4 部分 30 題、Speaking 3 部分。
+- 版型沿用劍橋 C1 模擬考：題庫在 `data-ruoe-a.js`、`data-ruoe-b.js`、`data-listening.js`、`data-ws.js`，作答程式在 `app.js`，聽力音檔在 `audio/`（kokoro 英式語音合成）。
+- 量尺換算用劍橋官方 C2 練習測驗對照點（例如 Reading 28/44 ≈ 200、Use of English 17/28 ≈ 200）；成績逐題存在 localStorage（`gary_cpe_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
