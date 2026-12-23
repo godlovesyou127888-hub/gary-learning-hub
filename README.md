@@ -73,6 +73,7 @@ Gary 提出新增或修改需求 → ChatGPT 修改 repository → 自動部署�
 - Gary's Official Guide Test 1 每 Part 訂正版（`/toeic-official-guide-test1-by-part/`，題庫與音檔共用 Test 1 資料夾）→ Step 5 模考驗證（做完到 #31 記錄分數）
 - Gary's Official Guide Test 2（`/toeic-official-guide-test2/`）→ Step 5 模考驗證（做完到 #31 記錄分數）
 - Gary's Official Guide Test 2 每 Part 訂正版（`/toeic-official-guide-test2-by-part/`，題庫與音檔共用 Test 2 資料夾）→ Step 5 模考驗證（做完到 #31 記錄分數）
+- Free TOEIC Practice Test Online 英文版（`/toeic-free-practice-test/`，題庫與音檔共用 Test 1、Test 2 資料夾）→ Step 5 模考驗證（做完到 #31 記錄分數）
 
 Step 2「教練解讀」與 Step 6「教練校準」回到 Command Center 的付費教練申請入口。
 
