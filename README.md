@@ -133,3 +133,9 @@ Item-level data must be included in local result persistence and in coach/result
 - `/gept-intermediate-mock-test/`：原創 Test 1，依現行中級題型：聽力 35（看圖辨義 5、問答 10、簡短對話 10、簡短談話 10）、閱讀 35（詞彙 10、段落填空 10、閱讀理解 15）、寫作 2（中譯英、英文作文）、口說 13（朗讀 2、回答問題 10、看圖敘述 1）。
 - 題庫與圖片（內嵌 SVG）全部在 `data.json`；作答程式在 `index.html`。聽力與口說題目音檔在 `a/`（電腦語音合成 mp3）。
 - 每題詳解固定為中文／English 對照＋高分策略提醒。成績與逐題紀錄存在 localStorage（`gept-int-v1:*`），可下載 CSV、寄信給 Gary 教練。
+
+## 劍橋 KET（A2 Key）模擬考（2026-12）
+
+- `/cambridge-a2-key-mock-test-1/`：原創 Test 1，依 2020 年起的 A2 Key 題型：Reading & Writing 60 分鐘（閱讀 Parts 1–5 共 30 題、寫作 Part 6 Email 25 字以上、Part 7 看圖故事 35 字以上）、Listening 5 部分 25 題、Speaking 2 部分。
+- 和劍橋 PET 模擬考同一套版型：題庫在 `data-reading.js`、`data-listening.js`、`data-ws.js`，作答程式在 `app.js`。聽力用瀏覽器內建英式語音朗讀，附逐字稿。
+- 量尺換算用劍橋官方練習測驗對照點（例如 Reading 20/30 ≈ 120、28/30 ≈ 140）；成績逐題存在 localStorage（`gary_ket_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
