@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA 數學期末考複習｜Percent & Pie Charts</title>
+<link rel="canonical" href="https://gary-learning-hub.onrender.com/ma-math-final-review/">
+<meta name="claude:search" content="A Grade 6 math final-exam review quiz on percent, fractions and decimals, percent word problems, pie charts and collecting data. Students pick 10, 20 or 30 randomly drawn questions in English, answer multiple choice, and see step-by-step explanations in Traditional Chinese. Scores are saved in a history list on the device. Works like an online practice test or flashcard drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121722);--ink:light-dark(#1b2333,#e8ecf4);--mute:light-dark(#5a6477,#a6afc0);--blue:light-dark(#1f4fa3,#7fa8f0);--band:light-dark(#1f4fa3,#16233f);--band-ink:#fff;--sun:#ffc83d;--card:light-dark(#f3f6fb,#1b2230);--line:light-dark(#d6dce8,#2d3748);--good:light-dark(#127a43,#5fd49a);--goodbg:light-dark(#e6f6ec,#163326);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdecea,#3a1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","Nunito",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Nunito","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--band);color:var(--band-ink);padding:28px 0 32px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+header h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+header p{margin:10px 0 0;opacity:.92}
+.hero svg{width:100%;max-width:320px;display:block;margin:0 auto}
+.hero text{font:700 13px Nunito,sans-serif;fill:#1b2333}
+@media(max-width:700px){header .wrap{grid-template-columns:1fr}.hero svg{max-width:220px}}
+main{padding:24px 0 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+form.card{display:grid;gap:18px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer}
+.chips label:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.chips.big label{font:800 22px Nunito,sans-serif;padding:8px 22px}
+input[type=text]{width:100%;max-width:360px;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{min-height:44px;padding:10px 20px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+:root:not([data-theme=light]) .btn:not(.ghost){color:light-dark(#fff,#0d1320)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.err{color:var(--bad);margin:0}
+.muted{color:var(--mute);font-size:15px;margin:0}
+.qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.track{height:8px;background:var(--line);border-radius:8px;margin:8px 0 18px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--sun);transition:width .3s}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+.stem{font-size:18px;margin-bottom:12px}
+.fig{margin:8px 0 16px;overflow-x:auto}
+.fig svg.pie{width:100%;max-width:360px;display:block}
+.fig svg.grid{width:100%;max-width:240px;display:block}
+.fig svg.tally{height:44px;width:auto;display:block}
+.qt td svg.tally{height:26px}
+svg .pl{font:700 12px Nunito,sans-serif;fill:#1b2333}svg .pv{font:600 12px Nunito,sans-serif;fill:#1b2333}svg .pt{font:700 13px Nunito,sans-serif;fill:var(--ink)}
+table.qt{border-collapse:collapse;margin:4px 0;font-size:16px}
+.qt th,.qt td{border:1px solid var(--line);padding:6px 12px;text-align:left;vertical-align:middle}
+.qt th{background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.fig .qt td svg{background:#fff;border-radius:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+#opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:17px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-family:Nunito}
+.opt.picked{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--bg))}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;border:2px solid}
+.fb.good{border-color:var(--good);background:var(--goodbg)}.fb.bad{border-color:var(--bad);background:var(--badbg)}
+.verdict{font-weight:700;margin:0 0 6px;font-size:18px}
+.fb.good .verdict{color:var(--good)}.fb.bad .verdict{color:var(--bad)}
+.exp h3{font-size:16px;margin:6px 0}
+.exp ol{margin:0;padding-left:1.4em}
+.exp li{margin:4px 0}
+.src{font-size:13px;color:var(--mute);margin:8px 0 0}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.big{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.big b{font:800 clamp(44px,9vw,64px)/1 Nunito,sans-serif;color:var(--blue)}
+.big span{font:800 28px Nunito;color:var(--mute)}
+.trow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.tbar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--blue)}
+.rv{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+.rv summary{cursor:pointer;padding:12px 14px;min-height:44px;font-weight:700}
+.rv.good .mark{color:var(--good)}.rv.bad .mark{color:var(--bad)}
+.rvb{padding:0 14px 14px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.stats b{display:block;font:800 30px Nunito;color:var(--blue)}.stats span{font-size:14px;color:var(--mute)}
+select{min-height:44px;font-size:16px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.scroll{overflow-x:auto}
+table.h{border-collapse:collapse;width:100%;font-size:15px}
+.h th,.h td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}
+body.slim header{padding:12px 0}body.slim .hero,body.slim header p{display:none}body.slim header h1{font-size:22px}body.slim header h1 br{display:none}
+footer{color:var(--mute);font-size:13px;padding:0 0 32px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <h1>期末考複習<br> Percent &amp; Pie Charts</h1>
+    <p>每次亂數出題，題目是英文，作答後看中文解題步驟。範圍：百分率、分數與小數、百分率應用題、圓餅圖、資料收集與呈現。</p>
+  </div>
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 300 300"><g stroke="#1b2333" stroke-width="2">
+      <path d="M150,150 L150,15 A135,135 0 0 1 285,150 Z" fill="#ffc83d"/>
+      <path d="M150,150 L285,150 A135,135 0 0 1 70.6,259.2 Z" fill="#9fd3c7"/>
+      <path d="M150,150 L70.6,259.2 A135,135 0 0 1 22.2,108.3 Z" fill="#f4a582"/>
+      <path d="M150,150 L22.2,108.3 A135,135 0 0 1 150,15 Z" fill="#a6bddb"/></g>
+      <path d="M150,132 L168,132 L168,150" fill="none" stroke="#1b2333" stroke-width="2"/>
+      <text x="205" y="85">25%</text><text x="190" y="215">35%</text><text x="62" y="190">20%</text><text x="85" y="88">20%</text>
+    </svg>
+  </div>
+</div></header>
+<main class="wrap">
+
+<section id="home">
+  <form id="setup" class="card">
+    <div>
+      <label for="name"><b>名字</b>（記成績用）</label><br>
+      <input type="text" id="name" autocomplete="off" placeholder="例如：Amy">
+    </div>
+    <fieldset><legend>題數</legend>
+      <div class="chips big">
+        <label><input type="radio" name="n" value="10">10</label>
+        <label><input type="radio" name="n" value="20" checked>20</label>
+        <label><input type="radio" name="n" value="30">30</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>範圍</legend>
+      <div class="chips">
+        <label><input type="checkbox" name="topic" value="pct" checked>百分率、分數與小數</label>
+        <label><input type="checkbox" name="topic" value="real" checked>百分率應用題</label>
+        <label><input type="checkbox" name="topic" value="pie" checked>圓餅圖</label>
+        <label><input type="checkbox" name="topic" value="data" checked>資料收集與呈現</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>模式</legend>
+      <div class="chips">
+        <label><input type="radio" name="mode" value="learn" checked>練習：每題馬上看詳解</label>
+        <label><input type="radio" name="mode" value="exam">考試：全部做完再看</label>
+      </div>
+    </fieldset>
+    <p id="err" class="err" role="alert"></p>
+    <div class="row"><button class="btn" type="submit">開始</button><button class="btn ghost" type="button" id="tohist">成績紀錄</button></div>
+    <p id="lastline" class="muted"></p>
+  </form>
+</section>
+
+<section id="quiz" hidden>
+  <div class="card">
+    <div class="qhead"><span id="qnum"></span><span id="qtopic"></span></div>
+    <div class="track"><i id="bar"></i></div>
+    <div id="qstem" class="stem"></div>
+    <div id="qfig" class="fig"></div>
+    <div id="opts"></div>
+    <div id="fb" class="fb" hidden aria-live="polite"></div>
+    <div class="nav">
+      <button class="btn ghost" type="button" id="prev">上一題</button>
+      <button class="btn" type="button" id="check">對答案</button>
+      <button class="btn" type="button" id="next">下一題</button>
+      <button class="btn ghost" type="button" id="quit">結束</button>
+    </div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="card">
+    <h2>成績</h2>
+    <div class="big"><b id="rscore"></b><span id="rpct"></span></div>
+    <p id="rmsg"></p>
+    <p id="rtime" class="muted"></p>
+    <div id="rtopics"></div>
+    <div class="nav">
+      <button class="btn" type="button" id="again">再考一次（新題目）</button>
+      <button class="btn ghost" type="button" id="retry">錯題重練</button>
+      <button class="btn ghost" type="button" id="tohist2">成績紀錄</button>
+      <button class="btn ghost" type="button" id="home2">回首頁</button>
+    </div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:22px"><h2>逐題檢討</h2><button class="btn ghost" type="button" id="onlywrong" aria-pressed="false">只看錯題</button></div>
+  <div id="review"></div>
+</section>
+
+<section id="history" hidden>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>成績紀錄</h2>
+      <div class="row"><label for="hname" class="muted">看誰的</label><select id="hname"></select></div></div>
+    <div id="hstats" class="stats"></div>
+    <div id="htopics"></div>
+    <p id="hempty" class="muted">還沒有紀錄。做完一份測驗，成績會自動存在這台裝置的瀏覽器裡。</p>
+    <div class="scroll"><table class="h stack" id="htable"><thead><tr><th>名字</th><th>時間</th><th>題數</th><th>範圍</th><th>成績</th></tr></thead><tbody id="hbody"></tbody></table></div>
+    <div class="nav"><button class="btn ghost" type="button" id="hback">回首頁</button><button class="btn ghost" type="button" id="hclear">清除紀錄</button></div>
+    <p class="muted">紀錄只存在這台裝置、這個瀏覽器；換手機或清除瀏覽資料就不見了。</p>
+  </div>
+</section>
+</main>
+<footer class="wrap">題目改編自 Grade 6 Chapter 6 Percent 講義、MA Course Pack P.30–53、Additional Practice 6A P.107–128。數字變化題的答案由程式計算。</footer>
+<script>
+/* 題庫：Percent、Pie Charts、Collecting & Displaying Data
+   每個題型 (gen) 回傳 {stem, fig, correct, wrong[], steps[], src}
+   數字變化題的答案都由程式計算。 */
+(function (G) {
+  'use strict';
+  // ---------- 工具 ----------
+  const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const P = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  const rnd6 = x => Math.round(x * 1e6) / 1e6;
+  const fmt = x => rnd6(x).toLocaleString('en-US', { maximumFractionDigits: 4 });
+  const usd = x => '$' + (Number.isInteger(rnd6(x)) ? fmt(x) : rnd6(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+  const simp = (n, d) => { const g = gcd(n, d); return [n / g, d / g]; };
+  const frS = (n, d) => { const [a, b] = simp(n, d); return b === 1 ? String(a) : fr(a, b); };
+  const terminates = d => { while (d % 2 === 0) d /= 2; while (d % 5 === 0) d /= 5; return d === 1; };
+  // n/d 換成百分率（可能是帶分數）
+  const pctOf = (n, d) => {
+    let N = 100 * n, D = d; const g = gcd(N, D); N /= g; D /= g;
+    if (D === 1) return fmt(N) + '%';
+    if (terminates(D) && Math.abs(rnd6(N / D) * 100 - Math.round(rnd6(N / D) * 100)) < 1e-6) return fmt(N / D) + '%';
+    const w = Math.floor(N / D), r = N % D;
+    return (w ? w + ' ' : '') + fr(r, D) + '%';
+  };
+  const pct = x => fmt(x) + '%';
+  const plain = s => String(s).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, '$1/$2').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const ratio = (a, b) => { const g = gcd(a, b); return `${a / g} : ${b / g}`; };
+  const ok = x => Number.isInteger(rnd6(x));
+
+  // ---------- 圖 ----------
+  const COLORS = ['#f6c85f', '#9fd3c7', '#f4a582', '#a6bddb', '#c2a5cf', '#b8e186', '#fdb863', '#d9d9d9'];
+  // slices: [{label, text, v}] v = 百分比（畫圖用）；opts.right: 這一片畫 90° 並標直角
+  function pieSVG(slices, opts = {}) {
+    const W = 340, cx = 170, cy = 165, r = 140;
+    let a0 = -90, out = '';
+    const marks = [];
+    slices.forEach((s, i) => {
+      const ang = s.v * 3.6, a1 = a0 + ang;
+      const rad = d => d * Math.PI / 180;
+      const x0 = cx + r * Math.cos(rad(a0)), y0 = cy + r * Math.sin(rad(a0));
+      const x1 = cx + r * Math.cos(rad(a1)), y1 = cy + r * Math.sin(rad(a1));
+      const large = ang > 180 ? 1 : 0;
+      out += `<path d="M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${large} 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${COLORS[i % COLORS.length]}" stroke="#333" stroke-width="1.5"/>`;
+      const am = rad((a0 + a1) / 2), lr = ang < 50 ? r * 0.7 : r * 0.58;
+      const lx = cx + lr * Math.cos(am), ly = cy + lr * Math.sin(am);
+      marks.push(`<text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" class="pl">${s.label}</text><text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="middle" class="pv">${s.text}</text>`);
+      if (opts.right === i) {
+        const q = 16, ux = Math.cos(rad(a0)), uy = Math.sin(rad(a0)), vx = Math.cos(rad(a1)), vy = Math.sin(rad(a1));
+        const p1 = [cx + q * ux, cy + q * uy], p2 = [cx + q * (ux + vx), cy + q * (uy + vy)], p3 = [cx + q * vx, cy + q * vy];
+        out += `<path d="M${p1[0].toFixed(1)},${p1[1].toFixed(1)} L${p2[0].toFixed(1)},${p2[1].toFixed(1)} L${p3[0].toFixed(1)},${p3[1].toFixed(1)}" fill="none" stroke="#333" stroke-width="1.5"/>`;
+        const tx = cx + 34 * Math.cos(rad(a0 + 45)), ty = cy + 34 * Math.sin(rad(a0 + 45));
+        out += `<text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle" class="pv">90°</text>`;
+      }
+      a0 = a1;
+    });
+    const title = opts.title ? `<text x="${cx}" y="328" text-anchor="middle" class="pt">${opts.title}</text>` : '';
+    return `<svg viewBox="0 0 ${W} 336" class="pie" role="img" aria-label="pie chart">${out}${marks.join('')}${title}</svg>`;
+  }
+  function gridSVG(shaded) { // shaded: Set of 0..99
+    let s = '';
+    for (let i = 0; i < 100; i++) {
+      const x = (i % 10) * 22 + 2, y = Math.floor(i / 10) * 22 + 2;
+      s += `<rect x="${x}" y="${y}" width="22" height="22" fill="${shaded.has(i) ? '#4f8fd6' : '#fff'}" stroke="#555" stroke-width="1"/>`;
+    }
+    return `<svg viewBox="0 0 224 224" class="grid" role="img" aria-label="100-square grid">${s}</svg>`;
+  }
+  function tallySVG(n) {
+    let s = '', x = 6;
+    const groups = Math.floor(n / 5), rest = n % 5;
+    for (let g = 0; g < groups; g++) {
+      for (let k = 0; k < 4; k++) s += `<line x1="${x + k * 9}" y1="6" x2="${x + k * 9}" y2="44" />`;
+      s += `<line x1="${x - 5}" y1="40" x2="${x + 32}" y2="10" />`;
+      x += 52;
+    }
+    for (let k = 0; k < rest; k++) s += `<line x1="${x + k * 9}" y1="6" x2="${x + k * 9}" y2="44" />`;
+    const w = x + rest * 9 + 6;
+    return `<svg viewBox="0 0 ${w} 50" class="tally" style="max-width:${w * 1.3}px" role="img" aria-label="tally marks"><g stroke="#222" stroke-width="3" stroke-linecap="round">${s}</g></svg>`;
+  }
+  const table = (head, rows) => `<table class="qt"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+  // 隨機產生和為 100、每片 >= min、為 step 倍數的百分比
+  function parts(k, step = 5, min = 10) {
+    for (;;) {
+      const units = 100 / step, minU = min / step;
+      let left = units - k * minU; if (left < 0) return null;
+      const a = Array(k).fill(minU);
+      while (left > 0) { a[R(0, k - 1)]++; left--; }
+      if (Math.max(...a) * step <= 45) return a.map(u => u * step);
+    }
+  }
+
+  // ---------- 主題 ----------
+  const TOPICS = {
+    pct: '百分率、分數與小數',
+    real: '百分率應用題',
+    pie: '圓餅圖',
+    data: '資料收集與呈現'
+  };
+  const AP = 'Additional Practice 6A', CP = 'MA Course Pack';
+
+  // =========================================================
+  // 1. 百分率、分數與小數 (pct)
+  // =========================================================
+  const gens = [];
+  const add = (topic, id, fn, w = 1) => gens.push({ topic, id, fn, w });
+
+  add('pct', 'grid', () => {
+    const cols = R(1, 7), extra = R(1, 9), n = cols * 10 + extra;
+    const vertical = Math.random() < 0.5;
+    const set = new Set();
+    for (let i = 0; i < n; i++) {
+      const c = Math.floor(i / 10), rr = i % 10;
+      set.add(vertical ? rr * 10 + c : c * 10 + rr);
+    }
+    const ask = P(['shaded', 'unshaded', 'decimal']);
+    const u = 100 - n;
+    if (ask === 'decimal') {
+      return {
+        stem: 'The 100-square grid represents 1 whole. Which decimal represents the <b>shaded</b> parts?',
+        fig: gridSVG(set), correct: fmt(n / 100), wrong: [fmt(n / 10), fmt(u / 100), fmt(n / 1000)],
+        steps: [`數一數：滿的 ${cols} 排各 10 格，再加 ${extra} 格，共 ${cols} × 10 + ${extra} = ${n} 格塗色。`,
+          `整個方格是 1 個整體 (1 whole)，共 100 格，所以塗色部分是 ${fr(n, 100)}。`,
+          `${fr(n, 100)} 寫成小數：百分位是 ${n} → <b>${fmt(n / 100)}</b>（也等於 ${n}%）。`],
+        src: `${AP} 6A(3) P.111 / ${CP} P.36 改編`
+      };
+    }
+    const val = ask === 'shaded' ? n : u;
+    return {
+      stem: `What percent of the 100-square grid is <b>${ask}</b>?`,
+      fig: gridSVG(set), correct: val + '%', wrong: [(ask === 'shaded' ? u : n) + '%', (val + 10) % 100 + '%', (val + 1) + '%'],
+      steps: [`數塗色格：${cols} 排 × 10 格 + ${extra} 格 = ${n} 格（共 100 格）。`,
+        ask === 'shaded' ? `塗色 (shaded) = ${n} out of 100 = <b>${n}%</b>。` : `未塗色 (unshaded) = 100% − ${n}% = <b>${u}%</b>。`,
+        '小提醒：shaded（塗色）+ unshaded（未塗色）一定等於 100%。'],
+      src: `${AP} 6A(1) P.107 改編`
+    };
+  }, 1.2);
+
+  add('pct', 'outof100', () => {
+    const n = R(2, 99);
+    return {
+      stem: `Express <b>${n} out of 100</b> as a percent.`,
+      correct: n + '%', wrong: [(100 - n) + '%', fmt(n / 100) + '%', (n * 10 > 100 ? n + 1 : n * 10) + '%'],
+      steps: ['percent（百分率）就是「每 100 個裡面有幾個」(a rate out of 100)。', `${n} out of 100 = ${fr(n, 100)} = <b>${n}%</b>。`],
+      src: `${AP} 6A(1) P.108 改編`
+    };
+  }, 0.5);
+
+  const P2F = [33, 41, 55, 96, 24, 45, 74, 36, 50, 40, 17, 3, 90, 5, 76, 35, 12, 15, 60, 64, 85, 8, 22, 48, 65, 18, 28, 72, 95, 4];
+  add('pct', 'p2f', () => {
+    const p = P(P2F); const [a, b] = simp(p, 100);
+    const w = [];
+    if (b !== 100) w.push(fr(p, 100));
+    w.push(frS(100 - p, 100), frS(p, 1000), fr(b, a), fr(p, 10));
+    return {
+      stem: `Express <b>${p}%</b> as a fraction in simplest form.`, correct: frS(p, 100), wrong: w,
+      steps: [`${p}% 意思是 ${p} out of 100，先寫成 ${fr(p, 100)}。`,
+        b === 100 ? `${p} 和 100 沒有共同的因數（除了 1），所以 ${fr(p, 100)} 已經是最簡分數 (simplest form)。`
+          : `分子分母同除以最大公因數 ${gcd(p, 100)}：${fr(p, 100)} = <b>${fr(a, b)}</b>。`,
+        '最簡分數 (simplest form)：分子和分母不能再一起約分。'],
+      src: `${AP} 6A(2) P.109 / Chapter Practice P.126 改編`
+    };
+  });
+
+  const F2P = [[1, 2], [1, 4], [3, 4], [3, 5], [16, 25], [7, 20], [4, 5], [9, 10], [37, 50], [12, 25], [23, 50], [17, 20], [29, 40], [3, 8], [3, 10], [3, 20], [7, 8], [9, 15], [9, 20], [14, 35], [10, 16], [5, 12], [18, 60], [18, 24], [19, 36], [4, 12], [3, 12], [14, 24], [8, 12], [2, 5], [6, 10], [3, 25]];
+  add('pct', 'f2p', () => {
+    const [n, d] = P(F2P);
+    const val = pctOf(n, d);
+    const exact = rnd6(100 * n / d);
+    const w = [pct(n + d), fmt(n / d) + '%', pctOf(d - n, d), pct(n * 10)];
+    let how;
+    if (100 % d === 0) how = `分子分母同乘 ${100 / d}：${fr(n, d)} = ${fr(n * 100 / d, 100)} = <b>${val}</b>。`;
+    else how = `${fr(n, d)} × 100% = ${fr(n * 100, d)}% = <b>${val}</b>${Number.isInteger(exact) ? '' : `（約 ${fmt(Math.round(exact * 100) / 100)}%）`}。`;
+    return {
+      stem: `Express ${fr(n, d)} as a percent.`, correct: val, wrong: w,
+      steps: ['分數化百分率：把分母變成 100，或直接 × 100%。', how],
+      src: `${AP} 6A(2) P.109、6A(4) P.115、6B(1) P.117 改編`
+    };
+  });
+
+  const D2P = [0.5, 0.25, 0.75, 0.06, 0.08, 0.56, 0.9, 0.073, 1.75, 2.55, 0.63, 0.7, 0.04, 0.21, 0.125, 0.3, 0.45, 1.2, 0.09, 0.82];
+  add('pct', 'd2p', () => {
+    const x = P(D2P), v = rnd6(x * 100);
+    return {
+      stem: `Express <b>${fmt(x)}</b> as a percent.`, correct: pct(v), wrong: [pct(x * 10), pct(x * 1000), pct(x)],
+      steps: ['小數化百分率：× 100%，也就是小數點往右移 2 位。', `${fmt(x)} × 100% = <b>${pct(v)}</b>。`,
+        x >= 1 ? '大於 1 的小數，百分率會超過 100%。' : `檢查：${pct(v)} = ${v} out of 100。`],
+      src: `${AP} 6A(3) P.111 / ${CP} P.36 改編`
+    };
+  });
+
+  const P2D = [5, 8, 9, 2, 76, 95, 32, 85, 105, 180, 45, 86, 3, 60, 12, 150, 7, 40];
+  add('pct', 'p2d', () => {
+    const p = P(P2D), v = rnd6(p / 100);
+    return {
+      stem: `Express <b>${p}%</b> as a decimal.`, correct: fmt(v), wrong: [fmt(p / 10), fmt(p / 1000), fmt(p < 100 ? (100 - p) / 100 : v + 1)],
+      steps: ['百分率化小數：÷ 100，也就是小數點往左移 2 位。', `${p}% = ${fr(p, 100)} = <b>${fmt(v)}</b>。`,
+        p < 10 ? `注意 ${p}% 只有一位數，要補 0：0.0${p}，不是 0.${p}。` : (p > 100 ? '超過 100% 的百分率，小數會大於 1。' : '')].filter(Boolean),
+      src: `${AP} 6A(3) P.112 / ${CP} P.36 改編`
+    };
+  });
+
+  // 一部分 / 全部 → 百分率
+  const PART = [
+    { t: 'Lily bakes {T} cookies. {a} of them are chocolate chip cookies and the rest are blueberry cookies. What percent of the cookies are <b>{Q}</b> cookies?', A: 'chocolate chip', B: 'blueberry', orig: [100, 48, 'A'] },
+    { t: 'There are {T} fruits in a carton. {a} of them are mangoes and the rest are peaches. What percent of the fruits are <b>{Q}</b>?', A: 'mangoes', B: 'peaches', orig: [100, 38, 'B'] },
+    { t: '{a} out of {T} students are girls and the rest are boys. What percent of the students are <b>{Q}</b>?', A: 'girls', B: 'boys', orig: [200, 90, 'B'] },
+    { t: 'Ahmad answered {a} out of {T} questions incorrectly. What percent of the questions did he answer <b>{Q}</b>?', A: 'incorrectly', B: 'correctly', orig: [30, 12, 'B'] },
+    { t: 'Of the {T} participants at an art competition, only {a} participants finished and submitted their drawings. What percent of the participants <b>{Q}</b> their drawings?', A: 'submitted', B: 'did not submit', orig: [300, 240, 'B'] },
+    { t: 'There are {T} visitors at a zoo. {a} of them are children, and the rest are adults. What percent of the visitors are <b>{Q}</b>?', A: 'children', B: 'adults', orig: [325, 208, 'B'] },
+    { t: '{a} out of {T} vehicles that passed an intersection were buses. The rest were cars. What percent of the vehicles were <b>{Q}</b>?', A: 'buses', B: 'cars', orig: [400, 96, 'A'] },
+    { t: 'There are {T} animals at a zoo. {a} of the animals are giraffes. What percent of the animals at the zoo are <b>{Q}</b>?', A: 'giraffes', B: 'not giraffes', orig: [500, 80, 'A'] },
+    { t: 'During a math contest, participants needed to answer {T} questions. Jerry only answered {a} questions. What percent of the questions <b>{Q}</b> by Jerry?', A: 'were answered', B: 'were not answered', orig: [100, 84, 'B'] }
+  ];
+  add('real', 'part', () => {
+    const c = P(PART);
+    let T, a, which;
+    if (Math.random() < 0.4) [T, a, which] = c.orig;
+    else {
+      T = P([20, 25, 40, 50, 100, 200, 300, 400, 500, 80, 60]);
+      const step = 100 / gcd(T, 100);
+      const ks = []; for (let k = step; k < 100; k += step) if (k >= 5 && k <= 95) ks.push(k);
+      a = T * P(ks) / 100; which = P(['A', 'B']);
+    }
+    const b = T - a, want = which === 'A' ? a : b, other = which === 'A' ? b : a;
+    const Q = which === 'A' ? c.A : c.B;
+    const stem = c.t.replace('{T}', fmt(T)).replace('{a}', fmt(a)).replace('{Q}', Q);
+    const ans = pctOf(want, T);
+    const steps = [];
+    if (which === 'B') steps.push(`題目給的是另一部分 (${c.A})：${a} 個，所以「${Q}」= ${fmt(T)} − ${a} = ${b}。`);
+    steps.push(T === 100 ? `${want} out of 100 = <b>${ans}</b>。`
+      : `${fr(want, fmt(T))} × 100% = <b>${ans}</b>${100 % T === 0 ? `（分子分母同乘 ${100 / T}）` : (T % 100 === 0 ? `（分子分母同除以 ${T / 100}，變成 ${fmt(want / (T / 100))} out of 100）` : '')}。`);
+    steps.push(`檢查：${pctOf(a, T)} + ${pctOf(b, T)} = 100%。`);
+    return { stem, correct: ans, wrong: [pctOf(other, T), pct(want), pct(100 * want / T + 10), pct(Math.abs(100 * want / T - 5))], steps, src: `${AP} 6A P.108–115、6B(1) P.118、6B(2) P.119 改編` };
+  }, 1.5);
+
+  // 三樣東西加總
+  const SUM3 = [
+    { t: 'Sally went to the market to buy some fruit. She bought {a} bananas, {b} oranges and {c} watermelons. What percentage of the fruit bought were <b>bananas</b>?', orig: [7, 9, 4] },
+    { t: 'Anne bakes {a} blueberry muffins, {b} bran muffins and {c} apple muffins. What percent of the muffins are <b>blueberry muffins</b>?', orig: [12, 20, 8] },
+    { t: 'In a class library there are {a} comic books, {b} storybooks and {c} science books. What percent of the books are <b>comic books</b>?', orig: null }
+  ];
+  add('pct', 'sum3', () => {
+    const c = P(SUM3);
+    let a, b, cc;
+    if (c.orig && Math.random() < 0.4) [a, b, cc] = c.orig;
+    else {
+      const T = P([20, 25, 40, 50, 60, 80]);
+      const step = 100 / gcd(T, 100);
+      for (;;) { a = T * step * R(1, Math.floor(60 / step)) / 100; if (a >= 2 && a < T - 4) break; }
+      b = R(1, T - a - 1); cc = T - a - b;
+    }
+    const T = a + b + cc;
+    return {
+      stem: c.t.replace('{a}', a).replace('{b}', b).replace('{c}', cc), correct: pctOf(a, T),
+      wrong: [pct(a), pctOf(b, T), pctOf(b + cc, T), pct(100 * a / T + 5)],
+      steps: [`先算總數：${a} + ${b} + ${cc} = ${T}。`, `${a} out of ${T} = ${fr(a, T)}。`,
+        100 % T === 0 ? `分子分母同乘 ${100 / T}：${fr(a * 100 / T, 100)} = <b>${pctOf(a, T)}</b>。` : `${fr(a, T)} × 100% = <b>${pctOf(a, T)}</b>。`],
+      src: `Percentages 講義 Slide 6 / ${AP} 6A(2) P.110 改編`
+    };
+  });
+
+  add('pct', 'ofB', () => {
+    let a, b;
+    if (Math.random() < 0.4) [a, b] = P([[24, 60], [64, 80], [6, 30], [135, 300], [45, 300]]);
+    else { b = P([20, 25, 40, 50, 60, 80, 30, 120, 200, 300, 500, 400]); const step = 100 / gcd(b, 100); a = b * step * R(1, Math.floor(95 / step)) / 100; }
+    return {
+      stem: `Express <b>${a}</b> as a percent of <b>${b}</b>.`, correct: pctOf(a, b), wrong: [pctOf(b, a * 4), pct(a), pctOf(b - a, b)],
+      steps: [`「${a} 是 ${b} 的百分之幾」→ 寫成 ${fr(a, b)}。`, `${fr(a, b)} × 100% = <b>${pctOf(a, b)}</b>。`],
+      src: `${AP} 6A(4) P.115 改編`
+    };
+  });
+
+  add('pct', 'mixture', () => {
+    const tot = 10;
+    let x;
+    if (Math.random() < 0.4) x = P([5.75, 3.5]);
+    else x = R(1, 8) + P([0, 0.25, 0.5, 0.75]);
+    const y = rnd6(tot - x);
+    const c = P([['kg of brown rice', 'kg of white rice', 'brown rice', 'mixture'], ['liters of orange juice', 'liters of apple juice', 'apple juice', 'drink']]);
+    const askFirst = c[2] === 'brown rice';
+    const want = askFirst ? x : y;
+    return {
+      stem: `${fmt(x)} ${c[0]} is mixed with ${fmt(y)} ${c[1]}. What percent of the ${c[3]} is <b>${c[2]}</b>?`,
+      correct: pct(want * 10), wrong: [pct(want), pct((tot - want) * 10), pct(want * 100)],
+      steps: [`總量：${fmt(x)} + ${fmt(y)} = ${tot}。`, `${fr(fmt(want), tot)} = ${fr(fmt(want * 10), 100)}（分子分母同乘 10）。`, `= <b>${pct(want * 10)}</b>。`],
+      src: `${AP} 6A(3) P.113–114 改編`
+    };
+  });
+
+  add('pct', 'girlsfrac', () => {
+    const [n, d] = P([[2, 5], [3, 4], [1, 4], [3, 5], [7, 10], [9, 20], [11, 25], [1, 5]]);
+    return {
+      stem: `${fr(n, d)} of the students in a hall are girls. What percent of the students in the hall are <b>boys</b>?`,
+      correct: pctOf(d - n, d), wrong: [pctOf(n, d), pct(d - n), pctOf(d, n * 10)],
+      steps: [`女生 ${fr(n, d)} = ${pctOf(n, d)}。`, `全部是 100%，男生 = 100% − ${pctOf(n, d)} = <b>${pctOf(d - n, d)}</b>。`],
+      src: `${AP} 6A(3) P.113 改編`
+    };
+  });
+
+  const VOC = [
+    ['The ______ of oranges is ten dollars. There is now a discount of forty percent, so the sale price is six dollars.', 'usual price', '原價 (usual price) = 打折前的正常價格。'],
+    ['The usual price of oranges is ten dollars. There is now a ______ of forty percent, so the sale price is six dollars.', 'discount', '折扣 (discount) = 價格減少的部分。'],
+    ['The usual price of oranges is ten dollars. There is now a discount of forty percent, so the ______ is six dollars.', 'sale price', '售價 (sale price) = 原價減掉折扣之後的價格。'],
+    ['Eighty percent of the grid is ______ pink while the rest of it is unshaded.', 'shaded', 'shaded = 塗上顏色的部分。'],
+    ['The decimals and percentages are shown on the ______.', 'number line', 'number line（數線）：數字等距排在一條直線上。'],
+    ['I had twenty-five dollars. I gave six dollars each to four of my friends, so I had a ______ of one dollar.', 'remainder', '25 − 6 × 4 = 1，剩下的叫 remainder（餘數、剩下的量）。'],
+    ['Seventeen out of twenty grade six students like K-pop. The ______ of grade six students who like K-pop is eighty-five percent.', 'percentage', '17 out of 20 = 85%，這是 percentage（百分率）。'],
+    ['Seventeen out of twenty students like K-pop. Expressed as a fraction, that would be seventeen-twentieths in its ______.', 'simplest form', '17/20 不能再約分，所以是 simplest form（最簡分數）。'],
+    ['Eighty-five percent expressed as a ______ would be eighty-five hundredths (0.85).', 'decimal', '0.85 是 decimal（小數）。']
+  ];
+  const VOCW = ['usual price', 'discount', 'sale price', 'shaded', 'unshaded', 'number line', 'remainder', 'percentage', 'fraction', 'decimal', 'simplest form'];
+  add('pct', 'vocab', () => {
+    const [s, a, why] = P(VOC);
+    const near = { 'usual price': ['sale price', 'discount'], 'sale price': ['usual price', 'discount'], discount: ['usual price', 'sale price'], shaded: ['unshaded'], decimal: ['fraction', 'percentage'], 'simplest form': ['decimal', 'number line'] };
+    const w = shuffle([...(near[a] || []), ...shuffle(VOCW.filter(x => x !== a))]).filter(x => x !== a);
+    return { stem: `Vocabulary: choose the word that fills the blank.<br><i>${s}</i>`, correct: a, wrong: [...new Set([...(near[a] || []), ...w])], steps: [why, `答案：<b>${a}</b>。`], src: `${CP} Ch.6 Vocabulary Practice P.33` };
+  }, 0.6);
+
+  // =========================================================
+  // 2. 百分率應用題 (real)
+  // =========================================================
+  add('real', 'sale', () => {
+    const items = ['digital camera', 'gaming system', 'pair of sneakers', 'bicycle', 'backpack', 'tablet', 'jacket', 'board game'];
+    let U, d, it;
+    const o = Math.random() < 0.35 ? P([[250, 30, 'digital camera'], [560, 15, 'gaming system']]) : null;
+    if (o) [U, d, it] = o; else { U = 20 * R(2, 40); d = P([10, 15, 20, 25, 30, 35, 40, 50]); it = P(items); }
+    const disc = U * d / 100, S = U - disc;
+    return {
+      stem: `The usual price of a ${it} is ${usd(U)}. At a sale, it is sold at a discount of ${d}%. How much is the <b>sale price</b> of the ${it}?`,
+      correct: usd(S), wrong: [usd(disc), usd(U + disc), usd(U - d)],
+      steps: [`方法一：折扣 (discount) = ${d}% × ${usd(U)} = ${fr(d, 100)} × ${U} = ${usd(disc)}。`, `售價 (sale price) = ${usd(U)} − ${usd(disc)} = <b>${usd(S)}</b>。`,
+        `方法二：打 ${d}% off，就是付 100% − ${d}% = ${100 - d}%：${fr(100 - d, 100)} × ${U} = ${usd(S)}。`,
+        `中文說法：${d}% off = 打 ${(100 - d) % 10 === 0 ? (100 - d) / 10 : 100 - d} 折。注意 discount 是「少付」的部分，不是要付的部分。`],
+      src: `${AP} 6B(3) P.121 / ${CP} P.37 改編`
+    };
+  }, 1.2);
+
+  add('real', 'usual', () => {
+    const d = P([10, 20, 25, 30, 40, 15, 50]);
+    const U = (d % 10 === 0 ? 10 : 20) * R(3, 40) * (d === 15 ? 1 : 1);
+    if (!ok(U * (100 - d) / 100)) return null;
+    const S = U * (100 - d) / 100, it = P(['watch', 'coat', 'speaker', 'scooter', 'lamp', 'printer']);
+    const wrong1 = S * (100 + d) / 100;
+    return {
+      stem: `A ${it} is on sale at ${d}% off. The sale price is ${usd(S)}. What was the <b>usual (original) price</b>?`,
+      correct: usd(U), wrong: [usd(wrong1), usd(S + d), usd(S * d / 100)],
+      steps: [`打 ${d}% off，售價就是原價的 100% − ${d}% = ${100 - d}%。`, `${100 - d}% → ${usd(S)}`,
+        `1% → ${usd(S)} ÷ ${100 - d} = ${usd(S / (100 - d))}`, `100% → ${usd(S / (100 - d))} × 100 = <b>${usd(U)}</b>。`,
+        `常見錯誤：把售價再加 ${d}%（${usd(S)} × ${(100 + d) / 100} = ${usd(wrong1)}）是錯的，因為 ${d}% 是原價的 ${d}%，不是售價的。`],
+      src: `${CP} P.38 Calculating the Usual Price 改編`
+    };
+  }, 1);
+
+  add('real', 'percentOf', () => {
+    let p, Q, unit;
+    if (Math.random() < 0.35) [p, Q, unit] = P([[35, 125, 'miles'], [65, 180, 'pounds']]);
+    else { p = P([5, 10, 15, 20, 25, 30, 35, 40, 45, 60, 65, 75, 80]); Q = P([40, 60, 80, 120, 140, 160, 180, 200, 240, 300, 360, 500]); unit = P(['miles', 'pounds', 'kg', 'liters', 'students', 'dollars']); }
+    const v = rnd6(p * Q / 100);
+    return {
+      stem: `Find the quantity represented by the percent: <b>${p}% of ${Q} ${unit}</b>.`, correct: `${fmt(v)} ${unit}`,
+      wrong: [`${fmt(Q - v)} ${unit}`, `${fmt(v * 10)} ${unit}`, `${fmt(p * Q / 10)} ${unit}`].filter(s => s !== `${fmt(v)} ${unit}`).concat([`${fmt(v + 5)} ${unit}`]),
+      steps: [`${p}% of ${Q} = ${fr(p, 100)} × ${Q}。`, `= ${fmt(p * Q)} ÷ 100 = <b>${fmt(v)} ${unit}</b>。`, `也可以先算 10% = ${fmt(Q / 10)}，再算 ${p}%。`],
+      src: `${AP} Chapter Practice P.126 #8 改編`
+    };
+  });
+
+  const WHOLE = [
+    { t: '{p}% of what value is {v}?', pre: '', u: '', o: [[18, 550], [47, 300]] },
+    { t: 'A ball pit is filled with red and yellow balls. {p}% of the balls are red. If there are {v} red balls, how many balls are there in the ball pit?', u: ' balls', o: [[60, 1200]] },
+    { t: "{p}% of Keith's savings is ${v}. How much is Keith's savings?", money: true, o: [[28, 1250]] },
+    { t: 'In a school, {p}% of the students wear glasses. If {v} students wear glasses, how many students are there in the school?', u: ' students', o: [] }
+  ];
+  add('real', 'whole', () => {
+    const c = P(WHOLE);
+    let p, W;
+    if (c.o.length && Math.random() < 0.4) [p, W] = P(c.o);
+    else { p = P([10, 15, 20, 25, 30, 40, 45, 60, 75, 80]); W = 20 * R(5, 60); }
+    const v = W * p / 100; if (!ok(v)) return null;
+    const f = x => c.money ? usd(x) : fmt(x) + (c.u || '');
+    return {
+      stem: c.t.replace('{p}', p).replace('{v}', fmt(v)), correct: f(W), wrong: [f(v * p / 100), f(v + p), f(v * 100 / (100 - p))].concat([f(W + 100)]),
+      steps: (ok(v / p) || p % 5) ? [`${p}% → ${f(v)}`, `1% → ${fmt(v)} ÷ ${p} = ${fmt(v / p)}`, `100% → ${fmt(v / p)} × 100 = <b>${f(W)}</b>。`, '口訣：先求 1%（或 10%），再求 100%。'] : [`${p}% → ${f(v)}`, `5% → ${fmt(v)} ÷ ${p / 5} = ${fmt(v * 5 / p)}`, `100% → ${fmt(v * 5 / p)} × 20 = <b>${f(W)}</b>。`, '口訣：先求 1%、5% 或 10%（選好算的），再求 100%。'],
+      src: `${AP} 6B(4) P.123 / Chapter Practice P.126 改編`
+    };
+  }, 1.2);
+
+  add('real', 'allowance', () => {
+    let p, M;
+    if (Math.random() < 0.4) [p, M] = [15, 120]; else { p = P([10, 15, 20, 25, 30]); M = 20 * R(3, 15); }
+    const save = M * p / 100; if (!ok(save)) return null; const year = save * 12;
+    return {
+      stem: `Abdullah saves ${p}% of his monthly allowance every month. If he saves ${usd(year)} a year, what is his <b>monthly allowance</b>?`,
+      correct: usd(M), wrong: [usd(year * 100 / p), usd(save), usd(year / 12 + p)],
+      steps: [`一年 12 個月，每個月存：${usd(year)} ÷ 12 = ${usd(save)}。`, `${p}% of 每月零用錢 → ${usd(save)}`, `1% → ${usd(save)} ÷ ${p} = ${usd(save / p)}`, `100% → ${usd(save / p)} × 100 = <b>${usd(M)}</b>。`,
+        `陷阱：直接用 ${usd(year)} 去算會得到「一年」的零用錢 ${usd(year * 100 / p)}，題目問的是每個月。`],
+      src: `${AP} 6B(4) P.123 #8 改編`
+    };
+  }, 0.6);
+
+  add('real', 'rest3count', () => {
+    let a, b, T;
+    if (Math.random() < 0.4) [a, b, T] = [30, 45, 480];
+    else { [a, b] = [P([10, 15, 20, 25, 30, 35]), P([20, 25, 30, 40, 45])]; T = 20 * R(6, 30); }
+    const c = 100 - a - b; const n = T * c / 100; if (c <= 0 || !ok(n)) return null;
+    return {
+      stem: `There are ${T} stalks of flowers in a shop. ${a}% of them are lilies, ${b}% of them are orchids, and the rest are roses. How many <b>roses</b> are there in the shop?`,
+      correct: fmt(n), wrong: [fmt(T * a / 100), fmt(T * b / 100), fmt(c)],
+      steps: [`玫瑰的百分率：100% − ${a}% − ${b}% = ${c}%。`, `${c}% × ${T} = ${fr(c, 100)} × ${T} = <b>${fmt(n)}</b> 支玫瑰。`],
+      src: `${AP} 6B(3) P.121 #1 改編`
+    };
+  });
+
+  add('real', 'cards', () => {
+    let a, b, f;
+    if (Math.random() < 0.4) [a, b, f] = [30, 25, 75];
+    else { a = P([20, 25, 30, 35, 40]); b = P([10, 15, 20, 25]); f = b * R(1, 8); }
+    const c = 100 - a - b, one = f / b, n = one * c; if (!ok(one) || !ok(n)) return null;
+    return {
+      stem: `${a}% of Joshua's card collection are basketball cards, ${b}% are football cards, and the rest are baseball cards. Joshua has ${f} football cards. How many <b>baseball cards</b> does he have?`,
+      correct: fmt(n), wrong: [fmt(one * a), fmt(c), fmt(f * c / 10)],
+      steps: [`棒球卡的百分率：100% − ${a}% − ${b}% = ${c}%。`, `${b}% → ${f}`, `1% → ${f} ÷ ${b} = ${fmt(one)}`, `${c}% → ${fmt(one)} × ${c} = <b>${fmt(n)}</b> 張棒球卡。`, '老師的提示：也可以先算 5%，答案一樣。'],
+      src: `${CP} P.37 #3 改編`
+    };
+  });
+
+  add('real', 'rest3pct', () => {
+    const ctx = P([
+      { t: 'Shahd makes {T} sandwiches. {a} of them are turkey ham sandwiches. {p}% are tuna sandwiches, and the rest are egg salad sandwiches. What percent of the sandwiches are <b>egg salad</b> sandwiches?', o: [240, 108, 20] },
+      { t: 'Of the {T} students enrolled in a school, {p}% of the students walk to school, {a} students come to school by bus, and the rest come by car. What percent of the students come to school <b>by car</b>?', o: [820, 287, 50] }
+    ]);
+    let T, a, p;
+    if (Math.random() < 0.4) [T, a, p] = ctx.o;
+    else { T = P([200, 240, 300, 400, 500, 600, 800]); p = P([20, 25, 30, 40, 50]); const k = R(10, 100 - p - 10); a = T * k / 100; }
+    const pc = T * p / 100, rest = T - a - pc; if (!ok(a) || !ok(pc) || rest <= 0) return null;
+    return {
+      stem: ctx.t.replace('{T}', T).replace('{a}', a).replace('{p}', p), correct: pctOf(rest, T),
+      wrong: [pctOf(a, T), pct(100 - p), pctOf(rest, T - pc)],
+      steps: [`先把 ${p}% 換成數量：${p}% × ${T} = ${fmt(pc)}。`, `剩下的數量：${T} − ${fmt(pc)} − ${a} = ${fmt(rest)}。`, `${fr(fmt(rest), T)} × 100% = <b>${pctOf(rest, T)}</b>。`],
+      src: `${AP} 6B(2) P.119 #2、#3 改編`
+    };
+  });
+
+  add('real', 'remrem', () => {
+    let S, a, b;
+    if (Math.random() < 0.4) [S, a, b] = [450, 30, 40];
+    else { S = 100 * R(2, 12); a = P([10, 20, 30, 40, 50]); b = P([20, 25, 40, 50, 60]); }
+    const x = S * a / 100, rem = S - x, y = rem * b / 100, left = rem - y; if (!ok(x) || !ok(y)) return null;
+    return {
+      stem: `Susan has ${usd(S)} in her savings. She uses ${a}% of it to buy a dress and ${b}% of the <b>remainder</b> to buy a pair of shoes. What percent of her savings is left?`,
+      correct: pctOf(left, S), wrong: [pct(100 - a - b), pctOf(rem, S), pctOf(y, S)],
+      steps: [`洋裝：${a}% × ${usd(S)} = ${usd(x)}，剩下 ${usd(S)} − ${usd(x)} = ${usd(rem)}。`, `鞋子是「剩下的」${b}%：${b}% × ${usd(rem)} = ${usd(y)}。`,
+        `最後剩下：${usd(rem)} − ${usd(y)} = ${usd(left)}。`, `${fr(fmt(left), fmt(S))} × 100% = <b>${pctOf(left, S)}</b>。`,
+        `陷阱：不能直接算 100% − ${a}% − ${b}% = ${100 - a - b}%，因為 ${b}% 是「剩下的錢」的 ${b}%，不是全部的。`],
+      src: `${AP} 6B(2) P.120 #5 改編`
+    };
+  });
+
+  add('real', 'moreDiff', () => {
+    const ctx = P([
+      { t: '{p}% of the books in a library are English books, and the rest are Spanish books. If there are {d} more English books than Spanish books, how many books are there <b>in all</b>?', ask: 'total', o: [60, 3200] },
+      { t: '{p}% of the books on a bookshelf are Science books, and the rest are reference books. There are {d} more Science books than reference books. How many <b>reference books</b> are there on the bookshelf?', ask: 'small', o: [62, 500] }
+    ]);
+    let p, T;
+    if (Math.random() < 0.4) [p, T] = ctx.o; else { p = P([55, 60, 65, 70, 75, 80]); T = 100 * R(2, 20); }
+    const q = 100 - p, dp = p - q, d = T * dp / 100, small = T * q / 100; if (!ok(d) || !ok(small)) return null;
+    const ans = ctx.ask === 'total' ? T : small;
+    return {
+      stem: ctx.t.replace('{p}', p).replace('{d}', fmt(d)), correct: fmt(ans),
+      wrong: ctx.ask === 'total' ? [fmt(T * p / 100), fmt(2 * d), fmt(T + d)] : [fmt(T), fmt(T * p / 100), fmt(d * q / 10)],
+      steps: [`另一種書：100% − ${p}% = ${q}%。`, `兩者相差：${p}% − ${q}% = ${dp}% → ${fmt(d)} 本。`, `1% → ${fmt(d)} ÷ ${dp} = ${fmt(d / dp)}`,
+        ctx.ask === 'total' ? `100% → ${fmt(d / dp)} × 100 = <b>${fmt(T)}</b> 本。` : `${q}% → ${fmt(d / dp)} × ${q} = <b>${fmt(small)}</b> 本參考書。`],
+      src: `${AP} 6B(4) P.123 #9、Chapter Practice P.127 #13 改編`
+    };
+  });
+
+  add('real', 'localForeign', () => {
+    let T, p;
+    if (Math.random() < 0.4) [T, p] = [600, 52]; else { T = 100 * R(2, 12); p = P([52, 55, 58, 60, 64, 70, 75]); }
+    const L = T * p / 100, F = T - L;
+    return {
+      stem: `There are ${T} stamps in an album. ${p}% of them are local stamps and the rest are foreign stamps. How many <b>more</b> local stamps than foreign stamps are there in the album?`,
+      correct: fmt(L - F), wrong: [fmt(F), fmt(L), fmt(2 * p - 100 === L - F ? L - F + 10 : 2 * p - 100)],
+      steps: [`本地郵票：${p}% × ${T} = ${fmt(L)}。`, `外國郵票：${T} − ${fmt(L)} = ${fmt(F)}。`, `多了：${fmt(L)} − ${fmt(F)} = <b>${fmt(L - F)}</b> 張。`, `快速法：差是 ${p}% − ${100 - p}% = ${2 * p - 100}%，${2 * p - 100}% × ${T} = ${fmt(L - F)}。`],
+      src: `${AP} Chapter Practice P.125 #4 改編`
+    };
+  }, 0.8);
+
+  add('real', 'computer', () => {
+    let C, p;
+    if (Math.random() < 0.4) [C, p] = [1560, 30]; else { C = 100 * R(4, 25); p = P([10, 20, 25, 30, 40, 50]); }
+    const pr = C * p / 100, T = C + pr;
+    return {
+      stem: `Lionel bought a computer and a printer for ${usd(T)}. The cost of the printer is ${p}% that of the computer. Find the cost of the <b>computer</b>.`,
+      correct: usd(C), wrong: [usd(T * (100 - p) / 100), usd(pr), usd(T - p)],
+      steps: [`電腦當作 100%，印表機是 ${p}%，合起來是 ${100 + p}%。`, `${100 + p}% → ${usd(T)}`, `100% → ${usd(T)} ÷ ${100 + p} × 100 = <b>${usd(C)}</b>。`,
+        `陷阱：${usd(T)} × ${(100 - p) / 100} = ${usd(T * (100 - p) / 100)} 是錯的，因為 ${p}% 是「電腦價格」的 ${p}%，不是總價的。`],
+      src: `${AP} 6B(3) P.122 #6 改編`
+    };
+  }, 0.8);
+
+  add('real', 'hall', () => {
+    for (let t = 0; t < 50; t++) {
+      let T, p, g;
+      if (t === 0 && Math.random() < 0.4) [T, p, g] = [350, 20, 50];
+      else { T = 50 * R(3, 10); p = P([10, 20, 30, 40]); g = 10 * R(2, 10); }
+      const G0 = T * p / 100, G1 = G0 + g, N = T + g;
+      if (ok(G0) && ok(100 * G1 / N)) return {
+        stem: `There are ${T} students in a hall. ${p}% of them are girls. Another ${g} girls enter the hall. What percent of the students in the hall are girls <b>now</b>?`,
+        correct: pct(100 * G1 / N), wrong: [pctOf(G1, T), pct(p + g / 10 === 100 * G1 / N ? p + 5 : p + g / 10), pct(p)],
+        steps: [`原本女生：${p}% × ${T} = ${fmt(G0)}。`, `現在女生：${fmt(G0)} + ${g} = ${fmt(G1)}。`, `現在總人數也變了：${T} + ${g} = ${N}。`, `${fr(fmt(G1), N)} × 100% = <b>${pct(100 * G1 / N)}</b>。`],
+        src: `${AP} Chapter Practice P.127 #11 改編`
+      };
+    }
+    return null;
+  }, 0.7);
+
+  add('real', 'classics', () => {
+    for (let t = 0; t < 80; t++) {
+      let T, d;
+      if (t === 0 && Math.random() < 0.4) [T, d] = [300, 48]; else { T = P([100, 200, 300, 400, 500]); d = 2 * R(5, 60); }
+      const c = (T - d) / 2; if (!ok(c) || c <= 0 || !ok(100 * c / T)) continue;
+      return {
+        stem: `There are ${T} science fiction and classics books on a bookshelf. There are ${d} more science fiction books than classics books. What percent of the books are <b>classics</b> books?`,
+        correct: pctOf(c, T), wrong: [pctOf(c + d, T), pctOf(T - d, T), pctOf(d, T)],
+        steps: [`把多出來的 ${d} 本拿掉，剩下兩種一樣多：${T} − ${d} = ${T - d}。`, `古典書：${T - d} ÷ 2 = ${c} 本。`, `${fr(c, T)} × 100% = <b>${pctOf(c, T)}</b>。`],
+        src: `${AP} 6B(3) P.121 #3 改編`
+      };
+    }
+    return null;
+  }, 0.6);
+
+  add('real', 'bus', () => {
+    for (let t = 0; t < 80; t++) {
+      let T, g, pg, pb;
+      if (t === 0 && Math.random() < 0.4) [T, g, pg, pb] = [1800, 55, 30, 70];
+      else { T = 100 * R(4, 20); g = P([40, 45, 50, 55, 60]); pg = P([20, 30, 40, 50]); pb = P([30, 40, 50, 60, 70]); }
+      const G = T * g / 100, B = T - G, gb = G * pg / 100, bb = B * pb / 100;
+      if (!ok(G) || !ok(gb) || !ok(bb) || !ok(100 * (gb + bb) / T)) continue;
+      const ask = P(['girls', 'boys', 'pct']);
+      const stem = `Of the ${fmt(T)} students enrolled in a school, ${g}% are girls. Of the girls, ${pg}% take the bus to school. Of the boys, ${pb}% take the bus to school. ` +
+        (ask === 'girls' ? 'How many <b>girls</b> take the bus to school?' : ask === 'boys' ? 'How many <b>boys</b> take the bus to school?' : 'What <b>percent of the students</b> take the bus to school?');
+      const steps = [`女生：${g}% × ${fmt(T)} = ${fmt(G)}；男生：${fmt(T)} − ${fmt(G)} = ${fmt(B)}。`];
+      if (ask !== 'boys') steps.push(`搭公車的女生：${pg}% × ${fmt(G)} = ${fmt(gb)}。`);
+      if (ask !== 'girls') steps.push(`搭公車的男生：${pb}% × ${fmt(B)} = ${fmt(bb)}。`);
+      let correct, wrong;
+      if (ask === 'girls') { correct = fmt(gb); wrong = [fmt(T * pg / 100), fmt(bb), fmt(G - gb)]; steps.push(`答案：<b>${fmt(gb)}</b> 位女生。`); }
+      else if (ask === 'boys') { correct = fmt(bb); wrong = [fmt(T * pb / 100), fmt(gb), fmt(B - bb)]; steps.push(`答案：<b>${fmt(bb)}</b> 位男生。`); }
+      else { correct = pct(100 * (gb + bb) / T); wrong = [pct((pg + pb) / 2 === 100 * (gb + bb) / T ? (pg + pb) / 2 + 5 : (pg + pb) / 2), pct(pg + pb > 100 ? pb : pg + pb), pct(100 - 100 * (gb + bb) / T)];
+        steps.push(`搭公車總人數：${fmt(gb)} + ${fmt(bb)} = ${fmt(gb + bb)}。`, `${fr(fmt(gb + bb), fmt(T))} × 100% = <b>${correct}</b>。`, '陷阱：不能把兩個百分率直接平均，因為男生女生人數不一樣。'); }
+      return { stem, correct, wrong, steps, src: `${AP} Chapter Practice P.127 #14 改編` };
+    }
+    return null;
+  }, 0.7);
+
+  add('real', 'library', () => {
+    for (let t = 0; t < 80; t++) {
+      let s, x, y, T;
+      if (t === 0 && Math.random() < 0.4) [s, x, y, T] = [20, 30, 15, 1600];
+      else { s = P([20, 25, 40]); x = P([10, 20, 30, 40, 50]); y = P([10, 15, 20, 25]); T = 100 * R(5, 30); }
+      const bp = s * x / 100 + (100 - s) * y / 100; if (!ok(bp * 10) ) continue;
+      const left = T * (100 - bp) / 100; if (!ok(left)) continue;
+      const ask = P(['pct', 'total']);
+      const intro = `${s}% of the books in a library are Spanish books while the rest are English books. ${x}% of the Spanish books and ${y}% of the English books are borrowed.`;
+      const s1 = `西文書借出：${x}% × ${s}% = ${fmt(s * x / 100)}%（全部書的）。`, s2 = `英文書佔 ${100 - s}%，借出：${y}% × ${100 - s}% = ${fmt((100 - s) * y / 100)}%。`, s3 = `借出合計：${fmt(s * x / 100)}% + ${fmt((100 - s) * y / 100)}% = ${fmt(bp)}%。`;
+      if (ask === 'pct') return { stem: intro + ' What percent of the total number of books are <b>borrowed</b>?', correct: pct(bp), wrong: [pct((x + y) / 2), pct(x + y), pct(100 - bp)], steps: [s1, s2, s3, `答案：<b>${pct(bp)}</b>。`, '提示：這是「百分率的百分率」(a percent of a percent)，用線段圖畫出來最清楚。'], src: `${AP} Chapter Practice P.128 #15 改編` };
+      return { stem: intro + ` After the books are borrowed out, there are ${fmt(left)} books left in the library. How many books are in the library <b>at first</b>?`, correct: fmt(T), wrong: [fmt(left + left * bp / 100), fmt(left * 100 / (100 - x - y)), fmt(left + T * bp / 1000)], steps: [s1, s2, s3, `剩下：100% − ${fmt(bp)}% = ${fmt(100 - bp)}% → ${fmt(left)} 本。`, `1% → ${fmt(left)} ÷ ${fmt(100 - bp)} = ${fmt(left / (100 - bp))}`, `100% → <b>${fmt(T)}</b> 本。`], src: `${AP} Chapter Practice P.128 #15 改編` };
+    }
+    return null;
+  }, 0.5);
+
+  // 課本原題（固定數字）
+  const FIX = [
+    () => ({ stem: 'Darren buys 19.25 liters of gasoline at $1.80 per liter. He also buys a tin of engine oil for $55.35. What percent of the total spending is spent on <b>gasoline</b>?', correct: '38.5%', wrong: ['61.5%', '34.65%', '35%'],
+      steps: ['汽油花費：$1.80 × 19.25 = $34.65。', '總花費：$34.65 + $55.35 = $90。', `${fr('34.65', 90)} × 100% = <b>38.5%</b>。`], src: `${AP} 6B(3) P.121 #2` }),
+    () => ({ stem: 'Of the 400 people at a school carnival, 85% of the people are students and the rest are teachers. If 24 of the teachers are math teachers, what percent of the people at the carnival are <b>not math teachers</b>?', correct: '94%', wrong: ['9%', '6%', '60%'],
+      steps: ['學生：85% × 400 = 340；老師：400 − 340 = 60。', '不是數學老師的人：400 − 24 = 376（學生也算「不是數學老師」）。', `${fr(376, 400)} × 100% = <b>94%</b>。`,
+        '注意：答案本寫 9%，那是「60 − 24 = 36 位非數學老師的老師」佔全部的百分率，跟題目問的不一樣；照題目原文，正確答案是 94%。'], src: `${AP} 6B(2) P.120 #6（答案本與題目不符，已更正）` }),
+    () => ({ stem: 'Joyce bakes 1,250 cookies. She needs 25 containers to keep all the cookies. What percent of the cookies are in each container?', correct: '4%', wrong: ['2%', '5%', '50%'],
+      steps: ['每個盒子：1,250 ÷ 25 = 50 片。', `${fr(50, '1,250')} = ${fr(1, 25)} = ${fr(4, 100)} = <b>4%</b>。`, '更快：25 個盒子平分 100%，100% ÷ 25 = 4%。',
+        '注意：課本選項是 2%、5%、40%、50%，答案本選 A (2%)，但正確答案應是 4%，課本選項裡沒有，這裡已更正。'], src: `${AP} Chapter Practice P.125 #2（答案本有誤，已更正）` }),
+    () => ({ stem: 'There are 90 girls and 60 boys in a badminton team. What percent of the children in the badminton team are <b>girls</b>?', correct: '60%', wrong: ['40%', '50%', `66 ${fr(2, 3)}%`],
+      steps: ['總人數：90 + 60 = 150。', `${fr(90, 150)} = ${fr(3, 5)} = <b>60%</b>。`, `陷阱：${fr(60, 90)} = 66${fr(2, 3)}% 是拿男生除以女生，分母要用全部人數。`], src: `${AP} Chapter Practice P.125 #3` }),
+    () => ({ stem: 'Ms. Smith bakes 84 cupcakes and muffins. After giving 18 cupcakes away, there are 20% more muffins than cupcakes left. How many cupcakes does Ms. Smith bake?', correct: '48', wrong: ['30', '36', '66'],
+      steps: ['送出 18 個後剩 84 − 18 = 66 個。', `剩下的杯子蛋糕當 100%（5 份），馬芬多 20%，是 120%（6 份），共 11 份。`, '1 份：66 ÷ 11 = 6；剩下的杯子蛋糕 = 5 × 6 = 30。', '原本烤了：30 + 18 = <b>48</b> 個杯子蛋糕。'], src: `${AP} Chapter Practice P.127 #12` }),
+    () => ({ stem: "Stacey uses 20% of her savings to buy a birthday cake and 40% of the remaining money to buy a purse for her mother. The purse costs $48 more than the cake. How much are Stacey's savings?", correct: '$400', wrong: ['$240', '$120', '$480'],
+      steps: ['蛋糕：20%；剩下 80%。', '皮包：40% × 80% = 32%。', '差：32% − 20% = 12% → $48。', '1% → $4；100% → <b>$400</b>。'], src: `${AP} 6B(4) P.124 #11` }),
+    () => ({ stem: 'Some sandwiches were made for a tea party. 55% of the sandwiches were cheese sandwiches. 60% of the remaining sandwiches were chicken sandwiches. If there were 81 chicken sandwiches, how many sandwiches were made altogether?', correct: '300', wrong: ['135', '180', '147'],
+      steps: ['剩下：100% − 55% = 45%。', '雞肉：60% × 45% = 27% → 81 個。', '1% → 81 ÷ 27 = 3。', '100% → <b>300</b> 個。'], src: `${AP} 6B(4) P.124 #12` }),
+    () => ({ stem: '30% of the fruits in a box are apples. There are 12 more oranges than apples. The rest of the fruits in the box are pears. There are 52 pears. How many oranges are there in the box?', correct: '60', wrong: ['48', '64', '52'],
+      steps: ['蘋果 30%，橘子 = 30% + 12 個。', '所以 12 + 52 = 64 個佔了 100% − 30% − 30% = 40%。', '10% → 64 ÷ 4 = 16；30% → 48 個（蘋果）。', '橘子：48 + 12 = <b>60</b> 個。'], src: `${AP} 6B(3) P.122 #5` }),
+    () => ({ stem: 'A box contains 160 fruits of which 48 are apples. 25% of the remainder are pears and the rest are oranges. What percent of the fruits in the box are <b>oranges</b>?', correct: '52.5%', wrong: ['75%', '45%', '70%'],
+      steps: ['剩下：160 − 48 = 112。', '梨子：25% × 112 = 28；橘子：112 − 28 = 84。', `${fr(84, 160)} × 100% = <b>52.5%</b>。`], src: `${AP} 6B(2) P.119 #4` }),
+    () => ({ stem: 'The figure is made up of 24 rectangles. 4 rectangles are shaded. How many more rectangles must be shaded to show 75%?', correct: '14', wrong: ['18', '20', '6'],
+      steps: [`75% = ${fr(3, 4)}。`, `${fr(3, 4)} × 24 = 18 個要塗色。`, '已經塗了 4 個：18 − 4 = <b>14</b> 個。'], src: `${AP} 6B(1) P.118 #3` }),
+    () => ({ stem: 'A group of students were asked to name their favorite fruit. Apples: 30, Oranges: 15, Strawberries: 40, Pears: 25, Peaches: 10. What percent of the students prefer <b>strawberries or pears</b>?', correct: `54 ${fr(1, 6)}%`, wrong: ['65%', `33 ${fr(1, 3)}%`, `20 ${fr(5, 6)}%`],
+      steps: ['總人數：30 + 15 + 40 + 25 + 10 = 120。', '草莓或梨子：40 + 25 = 65。', `${fr(65, 120)} × 100% = ${fr(325, 6)}% = <b>54 ${fr(1, 6)}%</b>。`], src: `${AP} 6B(1) P.118 #5(c)` })
+  ];
+  FIX.forEach((f, i) => add('real', 'fix' + i, f, 0.35));
+
+  // =========================================================
+  // 3. 圓餅圖 (pie)
+  // =========================================================
+  const THEMES = [
+    { title: 'Spotted Animals', intro: 'The pie chart shows the different animals we spotted during our school trip to the National Park.', cats: ['Deer', 'Foxes', 'Bears', 'Birds', 'Rabbits'], unit: 'animals' },
+    { title: 'Favorite Film', intro: 'A group of people were asked about their favorite film of all time.', cats: ['Rocky', 'Titanic', 'Frozen', 'Godfather', 'Toy Story'], unit: 'people' },
+    { title: 'Going to School', intro: 'The pie chart shows the way a group of students comes to school in the morning.', cats: ['Car', 'On Foot', 'Bus', 'Bicycle', 'Metro'], unit: 'students' },
+    { title: 'Holiday Expenses', intro: 'The pie chart shows the expenses of our last holiday.', cats: ['Food', 'Souvenirs', 'Air Tickets', 'Diving', 'Resort'], unit: '$', money: true },
+    { title: 'Our Pets', intro: 'Some students were asked what pets they keep.', cats: ['Dogs', 'Cats', 'Birds', 'Rabbits', 'Fish'], unit: 'students' },
+    { title: 'Favorite Activity', intro: 'People were asked about their favorite activity.', cats: ['Swimming', 'Golf', 'Tennis', 'Running', 'Cycling'], unit: 'people' },
+    { title: 'Favorite Movie Type', intro: 'People were asked about their favorite type of movie.', cats: ['Comedy', 'Action', 'Drama', 'Cartoon', 'Horror'], unit: 'people' },
+    { title: 'Favorite Snack', intro: 'The students in Grade 6 were asked about their favorite snack.', cats: ['Chips', 'Cookies', 'Fruit', 'Popcorn', 'Ice Cream'], unit: 'students' }
+  ];
+  const amt = (th, x) => th.money ? usd(x) : `${fmt(x)} ${th.unit}`;
+
+  // 一張「一片給數量、其他給 %」的圖，問各種問題
+  add('pie', 'pieCount', () => {
+    const th = P(THEMES), k = P([4, 5, 5]);
+    const ps = parts(k); if (!ps) return null;
+    const cats = shuffle(th.cats).slice(0, k);
+    const step = 100 / gcd(...ps.concat(100));
+    const N = (th.money ? 100 : 20) * R(2, th.money ? 40 : 25);
+    const cnt = ps.map(p => N * p / 100); if (!cnt.every(ok)) return null;
+    const hid = R(0, k - 1);
+    const slices = cats.map((c, i) => ({ label: c, text: i === hid ? amt(th, cnt[i]) : ps[i] + '%', v: ps[i] }));
+    const fig = pieSVG(slices, { title: th.title });
+    const others = ps.filter((_, i) => i !== hid);
+    const sHid = `「${cats[hid]}」的百分率：100% − (${others.join(' + ')})% = ${ps[hid]}%。`;
+    const uP = ok(N / 100) ? 1 : 5, uV = N * uP / 100, m = x => x / uP;
+    const per = `${ps[hid]}% → ${amt(th, cnt[hid])}，所以 ${uP}% → ${fmt(cnt[hid])} ÷ ${m(ps[hid])} = ${fmt(uV)}。`;
+    const ask = P(['pct', 'total', 'other', 'not', 'either', 'which']);
+    const j = P([...Array(k).keys()].filter(i => i !== hid));
+    const j2 = P([...Array(k).keys()].filter(i => i !== hid && i !== j));
+    const intro = th.intro + ' Use the information in the pie chart to answer the question.<br>';
+    if (ask === 'pct') return { stem: intro + `What percentage ${th.money ? 'did we spend on' : 'of the ' + th.unit + ' chose'} <b>${cats[hid]}</b>?`, fig, correct: ps[hid] + '%', wrong: [pct(100 - ps[hid]), pct(others.reduce((a, b) => a + b, 0) - ps[hid] > 0 ? others.reduce((a, b) => a + b, 0) : ps[hid] + 10), pct(cnt[hid] < 100 ? cnt[hid] : ps[hid] + 5)], steps: ['整個圓餅圖 = 100%。', sHid.replace(`${ps[hid]}%。`, `<b>${ps[hid]}%</b>。`)], src: `${CP} Pie Charts P.45–48 改編` };
+    if (ask === 'total') return { stem: intro + `How much money did we spend <b>in total</b>?`.replace('How much money did we spend', th.money ? 'How much money did we spend' : `How many ${th.unit} were there`), fig, correct: amt(th, N), wrong: [amt(th, cnt[hid] * ps[hid]), amt(th, N + cnt[hid]), amt(th, cnt[hid] * 10)], steps: [sHid, per, `100% → ${fmt(uV)} × ${m(100)} = <b>${amt(th, N)}</b>。`], src: `${CP} Pie Charts P.45–48 改編` };
+    if (ask === 'other') return { stem: intro + (th.money ? `How much money did we spend on <b>${cats[j]}</b>?` : `How many ${th.unit} chose <b>${cats[j]}</b>?`), fig, correct: amt(th, cnt[j]), wrong: [amt(th, ps[j]), amt(th, cnt[hid] * ps[j] / 10), amt(th, cnt[j] + cnt[hid])], steps: [sHid, per, `${cats[j]} 是 ${ps[j]}% → ${fmt(uV)} × ${m(ps[j])} = <b>${amt(th, cnt[j])}</b>。`], src: `${CP} Pie Charts P.47–48 改編` };
+    if (ask === 'not') return { stem: intro + (th.money ? `How much money did we spend on things that were <b>not ${cats[j]}</b>?` : `How many ${th.unit} did <b>not</b> choose ${cats[j]}?`), fig, correct: amt(th, N - cnt[j]), wrong: [amt(th, cnt[j]), amt(th, 100 - ps[j]), amt(th, N)], steps: [sHid, per, `不是 ${cats[j]}：100% − ${ps[j]}% = ${100 - ps[j]}%。`, `${100 - ps[j]}% → ${fmt(uV)} × ${m(100 - ps[j])} = <b>${amt(th, N - cnt[j])}</b>。`], src: `${CP} Pie Charts P.47 #4 改編` };
+    if (ask === 'either') return { stem: intro + (th.money ? `How much money did we spend on <b>${cats[j]} or ${cats[hid]}</b>?` : `How many ${th.unit} chose <b>${cats[j]} or ${cats[hid]}</b>?`), fig, correct: amt(th, cnt[j] + cnt[hid]), wrong: [amt(th, cnt[j]), amt(th, ps[j] + ps[hid]), amt(th, cnt[hid] + ps[j])], steps: [sHid, per, `${cats[j]}：${ps[j]}% → ${amt(th, cnt[j])}。`, `合計：${amt(th, cnt[j])} + ${amt(th, cnt[hid])} = <b>${amt(th, cnt[j] + cnt[hid])}</b>。`], src: `${CP} Pie Charts P.47 #5 改編` };
+    // which
+    const choices = cats.filter((_, i) => i !== j);
+    return { stem: intro + (th.money ? `On what did we spend <b>${amt(th, cnt[j])}</b>?` : `Which category was chosen by <b>${amt(th, cnt[j])}</b>?`), fig, correct: cats[j], wrong: choices, steps: [sHid, per, `${fmt(cnt[j])} ÷ ${fmt(uV)} = ${m(ps[j])} 份 ${uP}%，也就是 ${ps[j]}%；圖上 ${ps[j]}% 的是 <b>${cats[j]}</b>。`], src: `${CP} Pie Charts P.48 #5 改編`, same: ps.filter(p => p === ps[j]).length > 1 };
+  }, 2.2);
+
+  // 全部給 %，問分數、比
+  add('pie', 'pieRatio', () => {
+    const th = P(THEMES.filter(t => !t.money)), k = P([4, 5]);
+    const ps = parts(k); if (!ps) return null;
+    const cats = shuffle(th.cats).slice(0, k);
+    const fig = pieSVG(cats.map((c, i) => ({ label: c, text: ps[i] + '%', v: ps[i] })), { title: th.title });
+    const [i, j] = shuffle([...Array(k).keys()]);
+    const ask = P(['frac', 'ratio', 'ratioTotal', 'survey']);
+    const intro = th.intro + '<br>';
+    if (ask === 'frac') return { stem: intro + `What <b>fraction</b> of the ${th.unit} chose either ${cats[i]} or ${cats[j]}? Give your answer in simplest form.`, fig, correct: frS(ps[i] + ps[j], 100), wrong: [frS(ps[i], 100), frS(100 - ps[i] - ps[j], 100), fr(ps[i] + ps[j], 100)].filter(x => x !== frS(ps[i] + ps[j], 100)).concat([frS(ps[i] + ps[j] + 5, 100)]), steps: [`${ps[i]}% + ${ps[j]}% = ${ps[i] + ps[j]}%。`, `${fr(ps[i] + ps[j], 100)} 約分：同除以 ${gcd(ps[i] + ps[j], 100)}，得 <b>${frS(ps[i] + ps[j], 100)}</b>（最簡分數）。`], src: `${CP} Pie Charts P.45–46 #3 改編` };
+    if (ask === 'ratio') return { stem: intro + `What is the <b>ratio</b> of ${th.unit} who chose ${cats[i]} to ${th.unit} who chose ${cats[j]}? Give it in simplest form.`, fig, correct: ratio(ps[i], ps[j]), wrong: [ratio(ps[j], ps[i]), `${ps[i]} : ${ps[j]}` === ratio(ps[i], ps[j]) ? ratio(ps[i] + 5, ps[j]) : `${ps[i]} : ${ps[j]}`, ratio(ps[i], 100)], steps: [`用百分率直接比：${cats[i]} : ${cats[j]} = ${ps[i]} : ${ps[j]}。`, `同除以 ${gcd(ps[i], ps[j])}：<b>${ratio(ps[i], ps[j])}</b>（最簡比）。`, '注意順序：題目先說誰，比的前項就是誰。'], src: `${CP} Pie Charts P.45–48 #4 改編` };
+    if (ask === 'ratioTotal') return { stem: intro + `What is the ratio of ${th.unit} who chose ${cats[i]} to the <b>total number</b> of ${th.unit}? Give it in simplest form.`, fig, correct: ratio(ps[i], 100), wrong: [ratio(100, ps[i]), ratio(ps[i], 100 - ps[i]), `${ps[i]} : 100` === ratio(ps[i], 100) ? ratio(ps[i] + 5, 100) : `${ps[i]} : 100`], steps: [`全部 = 100%，所以比是 ${ps[i]} : 100。`, `同除以 ${gcd(ps[i], 100)}：<b>${ratio(ps[i], 100)}</b>。`], src: `${CP} Pie Charts P.46 #5 改編` };
+    const N = P([200, 300, 400, 500, 600, 800, 1000]);
+    return { stem: intro + `If <b>${N}</b> ${th.unit} were surveyed, how many ${th.unit} chose ${cats[i]}?`, fig, correct: fmt(N * ps[i] / 100), wrong: [fmt(ps[i]), fmt(N * ps[i] / 1000), fmt(N - N * ps[i] / 100)], steps: [`${ps[i]}% = ${ps[i]} out of 100。`, `${N} 是 100 的 ${N / 100} 倍：${ps[i]} × ${N / 100} = <b>${fmt(N * ps[i] / 100)}</b>。`], src: 'Pie Charts 講義 Slide 7 改編' };
+  }, 1.6);
+
+  // 直角那一片
+  add('pie', 'pieRight', () => {
+    const th = P(THEMES.filter(t => !t.money));
+    let scaled;
+    for (;;) { const a = 5 * R(2, 8), b = 5 * R(2, 8), c = 75 - a - b; if (c >= 10 && c <= 40) { scaled = [a, b, c]; break; } }
+    const cats = shuffle(th.cats).slice(0, 4);
+    const ps = [25, ...scaled];
+    const fig = pieSVG(cats.map((c, i) => ({ label: c, text: i === 0 ? '? %' : ps[i] + '%', v: ps[i] })), { title: th.title, right: 0 });
+    return { stem: th.intro + `<br>The ${cats[0]} part of the pie chart is a right angle (90°). What percentage of the ${th.unit} chose <b>${cats[0]}</b>?`, fig, correct: '25%', wrong: ['90%', '9%', '50%'], steps: ['整個圓 = 360° = 100%。', `90° 是 360° 的 ${fr(90, 360)} = ${fr(1, 4)}。`, `${fr(1, 4)} = <b>25%</b>（直角 right angle 就是四分之一個圓）。`, `檢查：${ps.slice(1).join('% + ')}% + 25% = 100%。`], src: `${CP} Pie Charts P.46 #1 改編` };
+  }, 0.6);
+
+  // 角度（畫圓餅圖）
+  const DEG = [
+    { q: 'We asked a group of {N} people about their favorite color.', cats: ['Red', 'Blue', 'Yellow', 'Green', 'Orange'], o: [18, 15, 9, 6, 12], u: 'people' },
+    { q: 'We asked a group of {N} students about their favorite vegetables.', cats: ['Broccoli', 'Spinach', 'Asparagus', 'Lettuce', 'Green Peas'], o: [6, 15, 9, 7, 8], u: 'students' },
+    { q: 'I counted all the {N} cars parked in my street.', cats: ['Toyota', 'Honda', 'BMW', 'Audi', 'Chrysler', 'Mercedes'], o: [9, 5, 3, 6, 3, 4], u: 'cars' }
+  ];
+  add('pie', 'pieDeg', () => {
+    const c = P(DEG);
+    let f;
+    if (Math.random() < 0.45) f = c.o.slice();
+    else {
+      const N = P([20, 24, 30, 36, 40, 45, 60, 72, 90, 120]);
+      for (;;) { f = c.cats.map(() => 2); let left = N - 2 * f.length; while (left-- > 0) f[R(0, f.length - 1)]++; if (Math.max(...f) <= N * 0.4) break; }
+    }
+    const N = f.reduce((a, b) => a + b, 0), per = 360 / N;
+    if (!ok(per)) return null;
+    const i = R(0, f.length - 1), ans = f[i] * per;
+    const tb = table(['Variable', 'Frequency'], c.cats.map((x, k) => [x, f[k]]).concat([['Total', N]]));
+    const ask = Math.random() < 0.75 ? 'deg' : 'type';
+    if (ask === 'deg') return { stem: c.q.replace('{N}', N) + ` You want to show the data in a pie chart. What angle should the <b>${c.cats[i]}</b> sector be?`, fig: tb, correct: fmt(ans) + '°', wrong: [fmt(f[i]) + '°', fmt(ans / 2 === f[i] ? ans + per : ans / 2) + '°', fmt(ans + per) + '°'],
+      steps: ['一個圓是 360°。', `每 1 個${c.u === 'cars' ? '（車）' : '人'}佔：360° ÷ ${N} = ${fmt(per)}°。`, `${c.cats[i]}：${f[i]} × ${fmt(per)}° = <b>${fmt(ans)}°</b>。`, `檢查：全部角度加起來 = ${N} × ${fmt(per)}° = 360°。`], src: `${CP} Pie Charts P.49–51 改編` };
+    const t = ans < 90 ? 'an acute angle' : ans === 90 ? 'a right angle' : ans < 180 ? 'an obtuse angle' : 'a straight angle';
+    if (ans >= 180) return null;
+    return { stem: c.q.replace('{N}', N) + ` In a pie chart of this data, what kind of angle is the <b>${c.cats[i]}</b> sector?`, fig: tb, correct: t, wrong: ['an acute angle', 'a right angle', 'an obtuse angle', 'a reflex angle'].filter(x => x !== t),
+      steps: [`360° ÷ ${N} = ${fmt(per)}°（每 1 個）。`, `${c.cats[i]}：${f[i]} × ${fmt(per)}° = ${fmt(ans)}°。`, `小於 90° 是銳角 (acute)，等於 90° 是直角 (right)，90° 到 180° 是鈍角 (obtuse)。所以答案是 <b>${t}</b>。`], src: `${CP} Pie Charts P.40、P.49–51 改編` };
+  }, 1.2);
+
+  add('pie', 'deg2pct', () => {
+    const p = P([10, 15, 20, 25, 30, 35, 40, 45, 50, 5]); const d = p * 3.6;
+    return { stem: `In a pie chart, one sector has an angle of <b>${fmt(d)}°</b>. What percentage of the data does this sector show?`, correct: p + '%', wrong: [pct(d), pct(rnd6(d / 360)), pct(p * 2)],
+      steps: ['360° = 100%，所以 1% = 3.6°。', `${fmt(d)}° ÷ 3.6° = <b>${p}%</b>。`, `或：${fr(fmt(d), 360)} × 100% = ${p}%。`], src: 'Collecting, Recording & Displaying Data 講義 改編' };
+  }, 0.6);
+
+  // 原講義四張圖（固定題）
+  const ORIG = [
+    { title: 'Spotted Animals', s: [['Deer', '25%', 25], ['Foxes', '15%', 15], ['Bears', '10%', 10], ['Birds', '60 animals', 30], ['Rabbits', '20%', 20]], intro: 'The pie graph shows the different animals we spotted during our recent school trip to the National Park.', src: `${CP} P.45 Animals Spotted Pie Graph`,
+      qs: [
+        ['What percentage of the spotted animals was a <b>bird</b>?', '30%', ['60%', '25%', '20%'], ['100% − (25 + 15 + 10 + 20)% = <b>30%</b>。']],
+        ['What percentage of the animals was <b>not a rabbit</b>?', '80%', ['20%', '75%', '70%'], ['兔子 20%，不是兔子：100% − 20% = <b>80%</b>。']],
+        ['What fraction of the spotted animals was either a bird or a deer? (simplest form)', fr(11, 20), [fr(55, 100), fr(9, 20), fr(1, 4)], ['鳥 30% + 鹿 25% = 55%。', `${fr(55, 100)} 同除以 5 = <b>${fr(11, 20)}</b>（最簡分數）。`, `${fr(55, 100)} 數值對，但不是最簡分數。`]],
+        ['What was the ratio of spotted bears to spotted foxes? (simplest form)', '2 : 3', ['3 : 2', '10 : 15', '1 : 3'], ['用百分率比：熊 10 : 狐狸 15。', '同除以 5 = <b>2 : 3</b>。']],
+        ['What was the ratio of spotted winged animals to spotted rabbits? (simplest form)', '3 : 2', ['2 : 3', '30 : 20', '3 : 5'], ['有翅膀的動物 = 鳥 30%，兔子 20%。', '30 : 20 = <b>3 : 2</b>。']],
+        ['How many animals did we spot <b>in total</b>?', '200', ['60', '180', '300'], ['鳥 30% → 60 隻。', '10% → 20 隻。', '100% → <b>200</b> 隻。']]] },
+    { title: 'Favorite Film of All Time', s: [['Rocky', '30 people', 15], ['Titanic', '? %', 25], ['Toy Story', '20%', 20], ['Godfather', '30%', 30], ['Frozen', '10%', 10]], right: 1, intro: 'Students of the Film Academy asked a group of random people about their favorite film of all time. The graph shows their findings.', src: `${CP} P.46 Favorite Films Circle Graph`,
+      qs: [
+        ['What percentage of the surveyed people liked <b>Titanic</b> the most?', '25%', ['90%', '20%', '30%'], ['Titanic 那一片是直角 90°。', '90° = 四分之一個圓 = <b>25%</b>。']],
+        ['What percentage of the interviewed people liked <b>Rocky</b> the most?', '15%', ['30%', '10%', '20%'], ['Titanic 是 25%（直角）。', '100% − (10 + 25 + 30 + 20)% = <b>15%</b>。', '注意：圖上的「30」是人數，不是百分率。']],
+        ['What fraction of the people liked either Frozen or Toy Story the best? (simplest form)', fr(3, 10), [fr(30, 100), fr(1, 5), fr(1, 10)], ['10% + 20% = 30%。', `${fr(30, 100)} = <b>${fr(3, 10)}</b>。`]],
+        ['What was the ratio of people who liked Rocky to the Godfather? (simplest form)', '1 : 2', ['2 : 1', '15 : 30', '1 : 3'], ['Rocky 15% : Godfather 30%。', '15 : 30 = <b>1 : 2</b>。']],
+        ['What was the ratio of people who liked Toy Story to the total number of people? (simplest form)', '1 : 5', ['5 : 1', '1 : 4', '20 : 100'], ['Toy Story 20%，全部 100%。', '20 : 100 = <b>1 : 5</b>。']],
+        ['How many people were asked about their favorite film?', '200', ['30', '150', '300'], ['Rocky 15% → 30 人。', '1% → 2 人。', '100% → <b>200</b> 人。']]] },
+    { title: 'Going to School', s: [['Car', '30%', 30], ['On Foot', '20%', 20], ['Bus', '50 students', 25], ['Metro', '10%', 10], ['Bicycle', '15%', 15]], intro: 'The pie graph shows the way a group of students comes to school in the morning.', src: `${CP} P.47 Going to School`,
+      qs: [
+        ['What percentage of the students goes to school <b>by bus</b>?', '25%', ['50%', '20%', '30%'], ['100% − (30 + 20 + 15 + 10)% = <b>25%</b>。']],
+        ['How many students go to school <b>by bicycle</b>?', '30', ['15', '50', '75'], ['公車 25% → 50 人。', '5% → 10 人。', '15% → <b>30</b> 人。']],
+        ['What fraction of the students goes <b>on foot</b>? (simplest form)', fr(1, 5), [fr(20, 100), fr(1, 4), fr(2, 5)], [`20% = ${fr(20, 100)} = <b>${fr(1, 5)}</b>。`]],
+        ['How many students do <b>not</b> go to school by metro?', '180', ['20', '90', '160'], ['捷運 10%，不是捷運 = 90%。', '5% → 10；10% → 20。', '90% → <b>180</b> 人。']],
+        ['How many students go to school by car or bus?', '110', ['55', '60', '100'], ['10% → 20，汽車 30% → 60 人。', '公車 50 人。', '60 + 50 = <b>110</b> 人。']],
+        ['How many students are in this surveyed group?', '200', ['50', '100', '250'], ['公車 25% → 50 人。', '10% → 20 人。', '100% → <b>200</b> 人。']]] },
+    { title: 'Expenses of Our Holiday', s: [['Food', '10%', 10], ['Souvenirs', '$300', 15], ['Air Tickets', '25%', 25], ['Diving', '20%', 20], ['Resort', '30%', 30]], intro: 'The pie graph shows the expenses of our last holiday.', src: `${CP} P.48 Holiday Expenses`,
+      qs: [
+        ['What percentage did we spend on <b>souvenirs</b>?', '15%', ['30%', '10%', '20%'], ['100% − (10 + 30 + 25 + 20)% = <b>15%</b>。']],
+        ['What is the ratio of the money we spent on the resort to that on souvenirs? (simplest form)', '2 : 1', ['1 : 2', '30 : 15', '3 : 1'], ['Resort 30% : Souvenirs 15%。', '30 : 15 = <b>2 : 1</b>。']],
+        ['How much money did we spend on <b>food</b>?', '$200', ['$100', '$300', '$30'], ['紀念品 15% → $300。', '5% → $100。', '10% → <b>$200</b>。']],
+        ['How much money did <b>diving</b> cost us?', '$400', ['$200', '$600', '$300'], ['10% → $200。', '20% → <b>$400</b>。']],
+        ['On what did we spend <b>500 dollars</b>?', 'Air Tickets', ['Resort', 'Diving', 'Souvenirs'], ['5% → $100。', '$500 = 25%。', '25% 的是 <b>Air Tickets</b>（機票）。']],
+        ['How much money did we spend <b>in total</b>?', '$2,000', ['$300', '$1,500', '$3,000'], ['10% → $200。', '100% → <b>$2,000</b>。']]] }
+  ];
+  ORIG.forEach((o, oi) => o.qs.forEach((q, qi) => add('pie', `orig${oi}_${qi}`, () => ({
+    stem: o.intro + '<br>' + q[0], fig: pieSVG(o.s.map(([l, t, v]) => ({ label: l, text: t, v })), { title: o.title, right: o.right }),
+    correct: q[1], wrong: q[2], steps: q[3], src: o.src
+  }), 0.25)));
+
+  // =========================================================
+  // 4. 資料收集與呈現 (data)
+  // =========================================================
+  const STATQ = ['Who is your favourite basketball team?', 'Which country will you visit this summer?', 'What did you do last weekend?', 'What do you want for Christmas?', 'How many hours do the students in our class sleep each night?', 'What is your favourite fruit?', 'How do the students in our class get to school?', 'What is your favourite subject at school?'];
+  const NOTSTAT = ['How many days are there in a week?', 'What is the capital city of Taiwan?', 'How many legs does a spider have?', 'What is 25% of 200?', 'What time does our school start in the morning?', 'How many minutes are in one hour?', 'What colour is the school bus outside right now?', 'What is the name of our principal?'];
+  add('data', 'statq', () => {
+    if (Math.random() < 0.6) {
+      const a = P(STATQ);
+      return { stem: 'Which of these is a <b>statistical question</b>?', correct: a, wrong: shuffle(NOTSTAT).slice(0, 3), steps: ['統計問題 (statistical question)：答案會因人而異 (variable answers)，需要收集資料才能回答。', `「${a}」每個人的答案不一樣，所以是統計問題。`, '其他選項只有一個固定答案 (a fixed answer)，不是統計問題。'], src: 'Collecting, Recording & Displaying Data 講義 Slide 3' };
+    }
+    const a = P(NOTSTAT);
+    return { stem: 'Which of these is <b>NOT</b> a statistical question?', correct: a, wrong: shuffle(STATQ).slice(0, 3), steps: [`「${a}」只有一個固定答案，不需要做調查 (survey)，所以<b>不是</b>統計問題。`, '其他選項大家的答案都不同，要做調查收集資料，是統計問題。'], src: 'Collecting, Recording & Displaying Data 講義 Slide 3' };
+  }, 1.2);
+
+  add('data', 'tally', () => {
+    const n = R(6, 27), g = Math.floor(n / 5), r = n % 5;
+    return { stem: 'What <b>frequency</b> do these tally marks show?', fig: tallySVG(n), correct: String(n), wrong: [String(g * 4 + r), String(n + 1), String(n - 1 === g * 4 + r ? n + 2 : n - 1)],
+      steps: ['畫記 (tallies) 每 5 筆一組：4 條直線 + 1 條斜線。', `這裡有 ${g} 組完整的 5，加上 ${r} 條。`, `${g} × 5 + ${r} = <b>${n}</b>。`, '常見錯誤：只數直線、忘了斜線也算 1。'], src: 'Collecting, Recording & Displaying Data 講義 Slide 4–5' };
+  }, 1);
+
+  const FT = [
+    { q: 'What is your favourite sport?', cats: ['Basketball', 'Badminton', 'Soccer', 'Swimming'] },
+    { q: 'How do you get to school?', cats: ['Bus', 'Car', 'On foot', 'Bicycle', 'Metro'] },
+    { q: 'What is your favourite fruit?', cats: ['Apples', 'Bananas', 'Grapes', 'Mangoes'] },
+    { q: 'What do you do after school?', cats: ['Homework', 'Video games', 'Sports', 'Music lessons'] }
+  ];
+  add('data', 'freqTable', () => {
+    const c = P(FT), f = c.cats.map(() => R(2, 14));
+    if (new Set(f).size !== f.length) return null;
+    const N = f.reduce((a, b) => a + b, 0);
+    const tb = table(['Variable', 'Tally', 'Frequency'], c.cats.map((x, k) => [x, tallySVG(f[k]), f[k]]));
+    const ask = P(['total', 'most', 'least', 'diff', 'conclusion']);
+    const intro = `A class did a survey: "<i>${c.q}</i>" The frequency table shows the results.<br>`;
+    const mx = f.indexOf(Math.max(...f)), mn = f.indexOf(Math.min(...f));
+    if (ask === 'total') return { stem: intro + 'How many students were surveyed <b>in total</b>?', fig: tb, correct: String(N), wrong: [String(N - f[0]), String(Math.max(...f)), String(N + 5)], steps: [`把所有 frequency 加起來：${f.join(' + ')} = <b>${N}</b>。`], src: 'Pie Charts Project 頻率表 改編' };
+    if (ask === 'most' || ask === 'least') { const i = ask === 'most' ? mx : mn; return { stem: intro + `Which answer was the <b>${ask === 'most' ? 'most' : 'least'} popular</b>?`, fig: tb, correct: c.cats[i], wrong: c.cats.filter((_, k) => k !== i), steps: [`比較 frequency：${c.cats.map((x, k) => `${x} ${f[k]}`).join('、')}。`, `${ask === 'most' ? '最多' : '最少'}的是 <b>${c.cats[i]}</b>（${f[i]}）。`], src: 'Collecting, Recording & Displaying Data 講義 Step 4 Draw Conclusions' }; }
+    if (ask === 'diff') { const d = f[mx] - f[mn]; return { stem: intro + `How many <b>more</b> students chose ${c.cats[mx]} than ${c.cats[mn]}?`, fig: tb, correct: String(d), wrong: [String(f[mx] + f[mn]), String(f[mx]), String(d + 1)], steps: [`${c.cats[mx]}：${f[mx]}，${c.cats[mn]}：${f[mn]}。`, `${f[mx]} − ${f[mn]} = <b>${d}</b>。`], src: 'Collecting, Recording & Displaying Data 講義 Step 4 Draw Conclusions' }; }
+    const o = [...Array(f.length).keys()].filter(k => k !== mx && k !== mn)[0];
+    const trueS = `More students chose ${c.cats[mx]} than ${c.cats[o]}.`;
+    const falseS = [`More students chose ${c.cats[mn]} than ${c.cats[mx]}.`, `${c.cats[mn]} was the most popular answer.`, `Exactly ${N + 2} students were surveyed.`, `Nobody chose ${c.cats[mn]}.`];
+    return { stem: intro + 'Which <b>conclusion</b> can be drawn from the data?', fig: tb, correct: trueS, wrong: falseS, steps: [`${c.cats[mx]} 有 ${f[mx]} 人，${c.cats[o]} 有 ${f[o]} 人，${f[mx]} > ${f[o]}，所以「${trueS}」正確。`, `其他敘述跟表格不符：總人數是 ${N}，最少的是 ${c.cats[mn]}（${f[mn]} 人）。`], src: 'Collecting, Recording & Displaying Data 講義 Step 4' };
+  }, 1.3);
+
+  const DV = [
+    ['A tool used to measure and draw angles is a ______.', 'protractor', '量角器 (protractor) 用來量角度、畫角度。', ['compass', 'ruler', 'calculator']],
+    ['An instrument used to draw circles is a ______.', 'compass', '圓規 (compass) 用來畫圓。', ['protractor', 'ruler', 'pie chart']],
+    ['A pie chart is a full circle, so all its angles add up to ______.', '360°', '一個圓 = 360°。', ['100°', '180°', '90°']],
+    ['Lines in groups of five that help to count data are called ______.', 'tallies', '畫記 (tallies)：每 5 筆一組。', ['frequencies', 'ratios', 'sectors']],
+    ['The number of times a value occurs in a set of data is its ______.', 'frequency', '次數 (frequency)：某個答案出現幾次。', ['tally', 'percentage', 'survey']],
+    ['When you do a ______, you ask people questions to collect data.', 'survey', '調查 (survey)：問問題來收集資料。', ['pie chart', 'protractor', 'frequency table']],
+    ['A way of organising collected data in columns showing the variables and their frequency is a ______.', 'frequency table', '次數分配表 (frequency table)。', ['pie chart', 'bar chart', 'number line']],
+    ['An angle that measures exactly 90° is a ______.', 'right angle', '直角 (right angle) = 90°。', ['acute angle', 'obtuse angle', 'straight angle']],
+    ['An angle that measures more than 90° but less than 180° is an ______.', 'obtuse angle', '鈍角 (obtuse angle)：大於 90°、小於 180°。', ['acute angle', 'right angle', 'straight angle']],
+    ['An angle that measures more than 0° but less than 90° is an ______.', 'acute angle', '銳角 (acute angle)：大於 0°、小於 90°。', ['obtuse angle', 'right angle', 'straight angle']],
+    ['A circular graph divided into sectors that are proportional to the data is a ______.', 'pie chart', '圓餅圖 (pie chart)。', ['bar chart', 'frequency table', 'number line']],
+    ['The ______ of students who like video games to students who like homework is seven to three (7 : 3).', 'ratio', '比 (ratio) 用來比較兩個量。', ['fraction', 'percentage', 'frequency']],
+    ['Information such as facts, observations, numbers or measurements is called ______.', 'data', '資料 (data)。', ['survey', 'tallies', 'ratio']]
+  ];
+  add('data', 'dvocab', () => {
+    const [s, a, why, w] = P(DV);
+    return { stem: `Vocabulary: choose the word that fills the blank.<br><i>${s}</i>`, correct: a, wrong: w, steps: [why, `答案：<b>${a}</b>。`], src: `${CP} Pie Charts Vocabulary P.39–44` };
+  }, 1.1);
+
+  const STEPS5 = ['Write a statistical question.', 'Do a survey to collect data.', 'Record the data in a frequency table.', 'Display the data using a pie chart.', 'Draw conclusions about the data that you have collected.'];
+  add('data', 'process', () => {
+    const i = R(0, 4);
+    return { stem: `In the process of collecting, recording and displaying data, what is <b>Step ${i + 1}</b>?`, correct: STEPS5[i], wrong: STEPS5.filter((_, k) => k !== i), steps: ['五個步驟：', ...STEPS5.map((s, k) => `Step ${k + 1}: ${s}${k === i ? ' ← 答案' : ''}`)], src: `${CP} P.42–43 The Process of Collecting, Recording & Displaying Data` };
+  }, 0.6);
+
+  add('data', 'angleType', () => {
+    const d = P([R(10, 85), 90, R(95, 175)]);
+    const t = d < 90 ? 'acute angle' : d === 90 ? 'right angle' : 'obtuse angle';
+    return { stem: `An angle measures <b>${d}°</b>. What type of angle is it?`, correct: t, wrong: ['acute angle', 'right angle', 'obtuse angle', 'straight angle'].filter(x => x !== t),
+      steps: ['銳角 acute：0° 到 90° 之間；直角 right：剛好 90°；鈍角 obtuse：90° 到 180° 之間。', `${d}° → <b>${t}</b>。`], src: `${CP} Pie Charts Vocabulary P.40` };
+  }, 0.6);
+
+  // ---------- 組卷 ----------
+  const WEIGHT = { pct: 0.3, real: 0.3, pie: 0.28, data: 0.12 };
+  function makeOne(g) {
+    for (let t = 0; t < 40; t++) {
+      const q = g.fn(); if (!q) continue;
+      const ck = plain(q.correct);
+      const seen = new Set([ck]); const opts = [q.correct];
+      for (const w of q.wrong) { const k = plain(w); if (!seen.has(k) && k !== '' && !/NaN|undefined|Infinity|-\d/.test(k)) { seen.add(k); opts.push(w); } if (opts.length === 4) break; }
+      if (opts.length < 4 || q.same) continue;
+      const order = shuffle(opts);
+      return { id: g.id, topic: g.topic, stem: q.stem, fig: q.fig || '', options: order, answer: order.indexOf(q.correct), steps: q.steps, src: q.src, key: plain(q.stem) };
+    }
+    return null;
+  }
+  function build(n, topics) {
+    topics = topics.filter(t => WEIGHT[t]);
+    const tw = topics.reduce((a, t) => a + WEIGHT[t], 0);
+    const quota = {}; let used = 0;
+    topics.forEach(t => { quota[t] = Math.floor(n * WEIGHT[t] / tw); used += quota[t]; });
+    const byRem = topics.slice().sort((a, b) => (n * WEIGHT[b] / tw % 1) - (n * WEIGHT[a] / tw % 1));
+    for (let i = 0; used < n; i++, used++) quota[byRem[i % byRem.length]]++;
+    const out = [], keys = new Set();
+    for (const t of topics) {
+      const pool = gens.filter(g => g.topic === t);
+      const cnt = {};
+      let tries = 0;
+      while (out.filter(q => q.topic === t).length < quota[t] && tries < 2000) {
+        tries++;
+        const cap = Math.ceil(quota[t] / 4);
+        const avail = pool.filter(g => (cnt[g.id] || 0) < (g.id.startsWith('orig') || g.id.startsWith('fix') ? 1 : cap));
+        const tot = avail.reduce((a, g) => a + g.w, 0); let x = Math.random() * tot, g = avail[0];
+        for (const a of avail) { x -= a.w; if (x <= 0) { g = a; break; } }
+        const q = makeOne(g); if (!q || keys.has(q.key)) continue;
+        keys.add(q.key); cnt[g.id] = (cnt[g.id] || 0) + 1; out.push(q);
+      }
+    }
+    return shuffle(out);
+  }
+  G.BANK = { build, TOPICS, gens, makeOne, plain };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>
+{
+  const B = window.BANK;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const HK = 'gfr-history-v1', NK = 'gfr-name';
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  };
+  let memHist = null;
+  const hist = () => memHist || store.get(HK, []);
+  const saveHist = h => { if (!store.set(HK, h)) memHist = h; };
+
+  let S = { view: 'home', n: 20, topics: ['pct', 'real', 'pie', 'data'], mode: 'learn', qs: [], i: 0, picks: [], start: 0, saved: false, retry: false };
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => S);
+
+  function show(v) {
+    S.view = v;
+    for (const id of ['home', 'quiz', 'result', 'history']) $(id).hidden = id !== v;
+    document.body.classList.toggle('slim', v !== 'home');
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- home ----------
+  function renderHome() {
+    $('name').value = $('name').value || store.get(NK, '');
+    document.querySelectorAll('[name=n]').forEach(r => r.checked = +r.value === S.n);
+    document.querySelectorAll('[name=topic]').forEach(c => c.checked = S.topics.includes(c.value));
+    document.querySelectorAll('[name=mode]').forEach(r => r.checked = r.value === S.mode);
+    const h = hist(); const last = h[0];
+    $('lastline').textContent = last ? `上次：${last.name}，${last.n} 題答對 ${last.score} 題（${last.pct}%）` : '';
+  }
+  $('setup').addEventListener('submit', e => {
+    e.preventDefault();
+    const topics = [...document.querySelectorAll('[name=topic]:checked')].map(c => c.value);
+    if (!topics.length) { $('err').textContent = '請至少選一個範圍。'; return; }
+    $('err').textContent = '';
+    S.n = +document.querySelector('[name=n]:checked').value;
+    S.topics = topics;
+    S.mode = document.querySelector('[name=mode]:checked').value;
+    store.set(NK, $('name').value.trim());
+    startQuiz(B.build(S.n, topics), false);
+  });
+  function startQuiz(qs, retry) {
+    S.qs = qs; S.i = 0; S.picks = qs.map(() => null); S.start = Date.now(); S.saved = false; S.retry = retry; S.done = qs.map(() => false);
+    show('quiz'); renderQ();
+  }
+
+  // ---------- quiz ----------
+  const L = 'ABCD';
+  function renderQ() {
+    const q = S.qs[S.i], pick = S.picks[S.i], done = S.done[S.i];
+    $('qnum').textContent = `第 ${S.i + 1} 題 / 共 ${S.qs.length} 題`;
+    $('qtopic').textContent = B.TOPICS[q.topic];
+    $('bar').style.width = (100 * S.i / S.qs.length) + '%';
+    $('qstem').innerHTML = q.stem;
+    $('qfig').innerHTML = q.fig; $('qfig').hidden = !q.fig;
+    $('opts').innerHTML = q.options.map((o, k) => {
+      let cls = 'opt';
+      if (done) { if (k === q.answer) cls += ' right'; else if (k === pick) cls += ' wrong'; }
+      else if (k === pick) cls += ' picked';
+      return `<button type="button" class="${cls}" data-k="${k}" ${done ? 'disabled' : ''}><b>${L[k]}</b><span>${o}</span></button>`;
+    }).join('');
+    const fb = $('fb');
+    if (done) {
+      const good = pick === q.answer;
+      fb.hidden = false;
+      fb.className = 'fb ' + (good ? 'good' : 'bad');
+      fb.innerHTML = `<p class="verdict">${good ? '答對了！' : `答錯了，正確答案是 ${L[q.answer]}`}</p>${explain(q)}`;
+    } else fb.hidden = true;
+    const last = S.i === S.qs.length - 1;
+    $('next').hidden = !(done || (S.mode === 'exam' && pick != null));
+    $('next').textContent = last ? (S.mode === 'exam' ? '交卷' : '看成績') : '下一題';
+    $('check').hidden = !(S.mode === 'learn' && pick != null && !done);
+    $('prev').hidden = !(S.mode === 'exam' && S.i > 0);
+  }
+  function explain(q) {
+    return `<div class="exp"><h3>解題步驟</h3><ol>${q.steps.map(s => `<li>${s}</li>`).join('')}</ol><p class="src">出處：${esc(q.src)}</p></div>`;
+  }
+  $('opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    S.picks[S.i] = +b.dataset.k;
+    renderQ();
+  });
+  $('check').addEventListener('click', () => { S.done[S.i] = true; renderQ(); $('fb').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); });
+  $('next').addEventListener('click', () => {
+    if (S.i < S.qs.length - 1) { S.i++; renderQ(); window.scrollTo(0, $('quiz').offsetTop - 8); }
+    else finish();
+  });
+  $('prev').addEventListener('click', () => { if (S.i > 0) { S.i--; renderQ(); } });
+  $('quit').addEventListener('click', () => { if ($('quit').dataset.sure) { delete $('quit').dataset.sure; $('quit').textContent = '結束'; show('home'); renderHome(); } else { $('quit').dataset.sure = 1; $('quit').textContent = '確定結束？（不記成績）'; setTimeout(() => { delete $('quit').dataset.sure; $('quit').textContent = '結束'; }, 4000); } });
+
+  // ---------- result ----------
+  function finish() {
+    S.done = S.qs.map(() => true);
+    const score = S.qs.filter((q, k) => S.picks[k] === q.answer).length;
+    const n = S.qs.length, pctv = Math.round(100 * score / n);
+    const secs = Math.round((Date.now() - S.start) / 1000);
+    const byT = {};
+    S.qs.forEach((q, k) => { const t = byT[q.topic] || (byT[q.topic] = [0, 0]); t[1]++; if (S.picks[k] === q.answer) t[0]++; });
+    if (!S.saved) {
+      const h = hist();
+      const items = S.qs.map((q, k) => ({ question_id: q.id, topic: q.topic, prompt: B.plain(q.stem).slice(0, 240), student_answer: S.picks[k] == null ? null : B.plain(q.options[S.picks[k]]), student_index: S.picks[k], correct_answer: B.plain(q.options[q.answer]), correct_index: q.answer, is_correct: S.picks[k] === q.answer }));
+      h.unshift({ name: $('name').value.trim() || '（未填名字）', at: Date.now(), n, score, pct: pctv, secs, mode: S.mode, retry: S.retry, topics: Object.keys(byT), byT, items });
+      saveHist(h.slice(0, 100)); S.saved = true;
+    }
+    S.result = { score, n, pctv, secs, byT };
+    show('result'); renderResult();
+  }
+  const mmss = s => `${Math.floor(s / 60)} 分 ${s % 60} 秒`;
+  function renderResult() {
+    const { score, n, pctv, secs, byT } = S.result;
+    $('rscore').textContent = `${score} / ${n}`;
+    $('rpct').textContent = `${pctv}%`;
+    $('rmsg').textContent = pctv === 100 ? '全對！太厲害了。' : pctv >= 80 ? '很棒，再看一下錯題就更穩了。' : pctv >= 60 ? '及格了，把錯題的步驟再做一次。' : '先看詳解，再用「錯題重練」練一次。';
+    $('rtime').textContent = `用時 ${mmss(secs)}${S.retry ? '・錯題重練' : ''}${hist() === memHist ? '・這個瀏覽器不能存紀錄，成績只保留到關閉頁面' : ''}`;
+    $('rtopics').innerHTML = Object.entries(byT).map(([t, [a, b]]) => `<div class="trow"><span>${B.TOPICS[t]}</span><span class="tbar"><i style="width:${100 * a / b}%"></i></span><span>${a}/${b}</span></div>`).join('');
+    const wrong = S.qs.filter((q, k) => S.picks[k] !== q.answer).length;
+    $('retry').hidden = !wrong;
+    $('onlywrong').hidden = !wrong;
+    renderReview();
+  }
+  function renderReview() {
+    const only = $('onlywrong').getAttribute('aria-pressed') === 'true';
+    $('review').innerHTML = S.qs.map((q, k) => {
+      const p = S.picks[k], good = p === q.answer;
+      if (only && good) return '';
+      return `<details class="rv ${good ? 'good' : 'bad'}" ${good ? '' : 'open'}><summary><span class="mark">${good ? '✓' : '✗'}</span> 第 ${k + 1} 題・${B.TOPICS[q.topic]}</summary>
+        <div class="rvb"><div class="stem">${q.stem}</div>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}
+        <p>你的答案：${p == null ? '（未作答）' : `${L[p]}. ${q.options[p]}`}</p><p>正確答案：<b>${L[q.answer]}. ${q.options[q.answer]}</b></p>${explain(q)}</div></details>`;
+    }).join('');
+  }
+  $('onlywrong').addEventListener('click', () => { const b = $('onlywrong'); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); b.textContent = b.getAttribute('aria-pressed') === 'true' ? '顯示全部' : '只看錯題'; renderReview(); });
+  $('again').addEventListener('click', () => startQuiz(B.build(S.n, S.topics), false));
+  $('retry').addEventListener('click', () => {
+    const w = S.qs.filter((q, k) => S.picks[k] !== q.answer).map(q => ({ ...q, ...reshuffle(q) }));
+    startQuiz(w, true);
+  });
+  function reshuffle(q) {
+    const idx = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+    return { options: idx.map(i => q.options[i]), answer: idx.indexOf(q.answer) };
+  }
+  $('home2').addEventListener('click', () => { show('home'); renderHome(); });
+
+  // ---------- history ----------
+  function renderHistory() {
+    const h = hist();
+    const names = [...new Set(h.map(r => r.name))];
+    const sel = $('hname'), cur = sel.value;
+    sel.innerHTML = `<option value="">全部的人</option>` + names.map(n => `<option>${esc(n)}</option>`).join('');
+    sel.value = names.includes(cur) ? cur : '';
+    const rows = h.filter(r => !sel.value || r.name === sel.value);
+    $('hempty').hidden = rows.length > 0;
+    $('htable').hidden = !rows.length;
+    const fmtD = t => new Date(t).toLocaleString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+    $('hbody').innerHTML = rows.map(r => `<tr><td>${esc(r.name)}</td><td>${fmtD(r.at)}</td><td>${r.n} 題${r.mode === 'exam' ? '・考試' : '・練習'}${r.retry ? '・錯題' : ''}</td><td>${(r.topics || []).map(t => ({ pct: '百分率', real: '應用題', pie: '圓餅圖', data: '資料' })[t] || '').join('、')}</td><td><b>${r.score}/${r.n}</b>（${r.pct}%）</td></tr>`).join('');
+    const full = rows.filter(r => !r.retry);
+    if (full.length) {
+      const best = Math.max(...full.map(r => r.pct)), avg = Math.round(full.reduce((a, r) => a + r.pct, 0) / full.length);
+      $('hstats').innerHTML = `<div><b>${full.length}</b><span>次測驗</span></div><div><b>${best}%</b><span>最高分</span></div><div><b>${avg}%</b><span>平均</span></div>`;
+      const tt = {}; full.forEach(r => Object.entries(r.byT || {}).forEach(([t, [a, b]]) => { const x = tt[t] || (tt[t] = [0, 0]); x[0] += a; x[1] += b; }));
+      $('htopics').innerHTML = Object.entries(tt).map(([t, [a, b]]) => `<div class="trow"><span>${B.TOPICS[t]}</span><span class="tbar"><i style="width:${100 * a / b}%"></i></span><span>${Math.round(100 * a / b)}%</span></div>`).join('');
+    } else { $('hstats').innerHTML = ''; $('htopics').innerHTML = ''; }
+  }
+  $('hname').addEventListener('change', renderHistory);
+  for (const id of ['tohist', 'tohist2']) $(id).addEventListener('click', () => { show('history'); renderHistory(); });
+  $('hback').addEventListener('click', () => { show('home'); renderHome(); });
+  $('hclear').addEventListener('click', () => {
+    const b = $('hclear');
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '再按一次確認清除'; setTimeout(() => { delete b.dataset.sure; b.textContent = '清除紀錄'; }, 4000); return; }
+    delete b.dataset.sure; b.textContent = '清除紀錄';
+    const who = $('hname').value;
+    saveHist(who ? hist().filter(r => r.name !== who) : []);
+    renderHistory();
+  });
+
+  // ---------- boot ----------
+  function boot(d) {
+    if (d && d.view && d.qs) {
+      S = Object.assign(S, d);
+      hot?.snapshot?.(() => S);
+      show(S.view);
+      if (S.view === 'quiz') renderQ(); else if (S.view === 'result') renderResult(); else if (S.view === 'history') renderHistory(); else renderHome();
+    } else { show('home'); renderHome(); }
+  }
+  hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+}
+</script>
+<script src="/assets/hub-nav.js" defer></script>
+</body></html>
