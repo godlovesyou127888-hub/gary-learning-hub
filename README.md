@@ -127,3 +127,9 @@ Item-level data must be included in local result persistence and in coach/result
 - `/gept-elementary-mock-test/`：原創 Test 1，聽力 30、閱讀 30、寫作 16、口說 18。題庫在 `bank-listening.js`、`bank-reading.js`、`bank-ws.js`，作答程式在 `app.js`。
 - 聽力用瀏覽器內建語音（speechSynthesis）朗讀，附逐字稿與中譯；每題詳解格式固定為 English／中文詳解／高分策略。
 - 成績逐題存在 localStorage（`gept-elem-t1-history`），可下載 CSV。
+
+## 全民英檢中級模擬考（2026-12）
+
+- `/gept-intermediate-mock-test/`：原創 Test 1，依現行中級題型：聽力 35（看圖辨義 5、問答 10、簡短對話 10、簡短談話 10）、閱讀 35（詞彙 10、段落填空 10、閱讀理解 15）、寫作 2（中譯英、英文作文）、口說 13（朗讀 2、回答問題 10、看圖敘述 1）。
+- 題庫與圖片（內嵌 SVG）全部在 `data.json`；作答程式在 `index.html`。聽力與口說題目音檔在 `a/`（電腦語音合成 mp3）。
+- 每題詳解固定為中文／English 對照＋高分策略提醒。成績與逐題紀錄存在 localStorage（`gept-int-v1:*`），可下載 CSV、寄信給 Gary 教練。
