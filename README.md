@@ -139,3 +139,9 @@ Item-level data must be included in local result persistence and in coach/result
 - `/cambridge-a2-key-mock-test-1/`：原創 Test 1，依 2020 年起的 A2 Key 題型：Reading & Writing 60 分鐘（閱讀 Parts 1–5 共 30 題、寫作 Part 6 Email 25 字以上、Part 7 看圖故事 35 字以上）、Listening 5 部分 25 題、Speaking 2 部分。
 - 和劍橋 PET 模擬考同一套版型：題庫在 `data-reading.js`、`data-listening.js`、`data-ws.js`，作答程式在 `app.js`。聽力用瀏覽器內建英式語音朗讀，附逐字稿。
 - 量尺換算用劍橋官方練習測驗對照點（例如 Reading 20/30 ≈ 120、28/30 ≈ 140）；成績逐題存在 localStorage（`gary_ket_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
+
+## 全民英檢高級模擬考（2026-12）
+
+- `/gept-advanced-mock-test/`：原創 Test 1，聽力 40（短篇 15、長篇對話及談話 25）、閱讀 40（略讀 20、精讀 20）、寫作 2 題（摘要寫作、圖表寫作）、口說 3 部分。題庫在 `bank-l1.js`、`bank-l2.js`、`bank-r1.js`、`bank-r2.js`、`bank-ws.js`，作答程式在 `app.js`。
+- 聽力用瀏覽器內建語音（speechSynthesis）朗讀，長篇自動切句；每題詳解格式固定為 English／中文詳解／高分策略。圖表寫作的數據是虛構練習資料。
+- 成績逐題存在 localStorage（`gept-adv-t1-history`），可下載 CSV。
