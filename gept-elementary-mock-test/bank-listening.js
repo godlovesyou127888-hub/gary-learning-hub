@@ -14,7 +14,7 @@ function clock730(){
   var t='',i,a;
   for(i=1;i<=12;i++){a=(i*30-90)*Math.PI/180;t+=lab((95+Math.cos(a)*56).toFixed(1),(112+Math.sin(a)*56+5).toFixed(1),i,13,700);}
   return '<circle cx="95" cy="110" r="72" fill="#fff" stroke="#1b2333" stroke-width="4"/>'+t+
-    '<line x1="95" y1="110" x2="95" y2="52" stroke="#1b2333" stroke-width="4" stroke-linecap="round"/>'+
+    '<line x1="95" y1="110" x2="95" y2="166" stroke="#1b2333" stroke-width="4" stroke-linecap="round"/>'+
     '<line x1="95" y1="110" x2="'+(95+Math.cos((225-90)*Math.PI/180)*38).toFixed(1)+'" y2="'+(110+Math.sin((225-90)*Math.PI/180)*38).toFixed(1)+'" stroke="#1b2333" stroke-width="6" stroke-linecap="round"/>'+
     '<circle cx="95" cy="110" r="5" fill="#b3261e"/>';
 }
@@ -53,7 +53,7 @@ G.LISTENING = [
     zh:'Tue（星期二）下面是下雨的圖示，所以答案是會下雨。晴天是星期一、陰天是星期三。',
     tip:'表格題先看「欄位標題」(Mon / Tue / Wed)。聽到星期幾，馬上對到那一欄，其他欄的資訊都是陷阱。'},
   { id:'L1-04', skill:'位置介系詞',
-    fig: svg(emo(95,120,90,'🛋️')+emo(98,72,48,'🐈')+emo(260,125,86,'🎹')+emo(262,70,54,'👧')+'<rect x="20" y="190" width="320" height="8" rx="4" fill="#d9c6a5"/>'),
+    fig: svg(emo(95,130,96,'🛋️')+emo(80,118,46,'🐈')+emo(262,140,80,'🎹')+emo(262,66,54,'👧')+'<rect x="20" y="190" width="320" height="8" rx="4" fill="#d9c6a5"/>'),
     say:[{s:'N',t:'Look at the picture. Where is the cat?'},{s:'N',t:'A. It\'s under the table.'},{s:'N',t:'B. It\'s next to the door.'},{s:'N',t:'C. It\'s on the sofa.'}],
     opts:['It\'s under the table.','It\'s next to the door.','It\'s on the sofa.'], a:2,
     tr:'看圖。貓在哪裡？ A. 在桌子下面。B. 在門旁邊。C. 在沙發上。',
