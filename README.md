@@ -145,3 +145,9 @@ Item-level data must be included in local result persistence and in coach/result
 - `/gept-advanced-mock-test/`：原創 Test 1，聽力 40（短篇 15、長篇對話及談話 25）、閱讀 40（略讀 20、精讀 20）、寫作 2 題（摘要寫作、圖表寫作）、口說 3 部分。題庫在 `bank-l1.js`、`bank-l2.js`、`bank-r1.js`、`bank-r2.js`、`bank-ws.js`，作答程式在 `app.js`。
 - 聽力用瀏覽器內建語音（speechSynthesis）朗讀，長篇自動切句；每題詳解格式固定為 English／中文詳解／高分策略。圖表寫作的數據是虛構練習資料。
 - 成績逐題存在 localStorage（`gept-adv-t1-history`），可下載 CSV。
+
+## 劍橋 C1 Advanced（CAE）模擬考（2026-12）
+
+- `/cambridge-c1-advanced-mock-test-1/`：原創 Test 1，依現行 C1 Advanced 題型：Reading and Use of English 90 分鐘 8 部分 56 題、Writing 90 分鐘（Part 1 Essay＋Part 2 提案／評論／報告三選一，各 220–260 字）、Listening 約 40 分鐘 4 部分 30 題、Speaking 4 部分。
+- 和劍橋 PET 模擬考同一套版型：題庫在 `data-ruoe-a.js`（Part 1–4）、`data-ruoe-b.js`（Part 5–8）、`data-listening.js`、`data-ws.js`，作答程式在 `app.js`。聽力音檔在 `audio/`（kokoro 英式語音合成 mp3），附逐字稿。
+- 量尺換算用劍橋官方 C1 練習測驗對照點（Reading 32/50、Use of English 16/28、Listening 18/30 ≈ 180）；成績逐題存在 localStorage（`gary_cae_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
