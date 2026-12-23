@@ -101,7 +101,7 @@ button:focus-visible,audio:focus-visible{outline:3px solid var(--yel);outline-of
 .pane{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
 .passage{white-space:pre-wrap;font-size:16px;line-height:1.7}
 @media(min-width:861px){.unit:not(.one) .left{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
-.scene{background:var(--redbg);border-radius:12px;padding:16px;font-size:17px}.scene b{color:var(--red);display:block;font-size:13px;margin-bottom:4px}
+.photo{margin:10px 0}.photo img{display:block;width:100%;max-width:640px;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}.photo details{margin-top:8px;font-size:15px}.photo summary{cursor:pointer;color:var(--mute)}.scene{background:var(--redbg);border-radius:12px;padding:16px;font-size:17px}.scene b{color:var(--red);display:block;font-size:13px;margin-bottom:4px}
 audio{width:100%;margin:10px 0}
 .gt{font-weight:700;margin:12px 0 6px}table.g{border-collapse:collapse;width:100%;font-size:15px}table.g th,table.g td{border:1px solid var(--line);padding:6px 10px;text-align:left}table.g th{background:var(--redbg)}
 .q{border-bottom:1px dashed var(--line);padding:14px 0}.q:last-child{border:0}
@@ -205,7 +205,7 @@ function hintText(u,q){const p=u.part,t=(q.q||'').toLowerCase(),o=q.o;
 function unit(){const u=run.list[run.i],L=u.sec==='L';
  let left='',right='';
  if(u.audio)left+=`<audio controls preload="none" src="${esc(u.audio)}"></audio>`;
- if(u.scene)left+=`<div class="scene"><b>照片情境（題本上的照片）</b>${esc(u.scene)}</div>`;
+ if(u.img)left+=`<figure class="photo"><img src="${esc(u.img)}" alt="${esc(u.scene||'Part 1 照片')}" width="800" height="600" loading="lazy">${u.scene?`<details><summary>看照片文字說明（作答後再看）</summary>${esc(u.scene)}</details>`:''}</figure>`;else if(u.scene)left+=`<div class="scene"><b>照片情境（題本上的照片）</b>${esc(u.scene)}</div>`;
  if(u.part===2)left+='<p class="note">Part 2 題本上沒有文字，請專心聽題目和三個回應。</p>';
  if(u.graphic)left+=u.graphic;
  if(u.text)left+=`<div class="passage">${esc(u.text).replace(/---(\d+)---/g,'<b style="color:var(--red)">［$1］</b>').replace(/\n---\n/g,'\n<hr style="border:0;border-top:2px dashed var(--line)">')}</div>`;
