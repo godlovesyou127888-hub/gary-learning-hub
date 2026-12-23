@@ -146,6 +146,12 @@ Item-level data must be included in local result persistence and in coach/result
 - 聽力用瀏覽器內建語音（speechSynthesis）朗讀，長篇自動切句；每題詳解格式固定為 English／中文詳解／高分策略。圖表寫作的數據是虛構練習資料。
 - 成績逐題存在 localStorage（`gept-adv-t1-history`），可下載 CSV。
 
+## 劍橋 B2 First（FCE）模擬考（2026-12）
+
+- `/cambridge-b2-first-mock-test-1/`：原創 Test 1，依現行 B2 First 題型：Reading and Use of English 75 分鐘 7 部分 52 題、Writing 80 分鐘（Part 1 Essay＋Part 2 文章／信件／評論／報告選一，各 140–190 字）、Listening 約 40 分鐘 4 部分 30 題、Speaking 4 部分。
+- 題庫在 `data-reading-a.js`（Part 1–4 與量尺對照點）、`data-reading-b.js`（Part 5–7）、`data-listening.js`、`data-ws.js`，作答程式在 `app.js`。聽力音檔在 `audio/`（kokoro 英式語音合成 mp3），音檔失敗時改用瀏覽器語音。
+- 量尺換算用劍橋官方 B2 First 練習測驗對照點（Reading 24/42、Use of English 18/28、Writing 24/40、Listening 18/30、Speaking 36/60 ≈ 160）；成績逐題存在 localStorage（`gary_fce_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
+
 ## 劍橋 C1 Advanced（CAE）模擬考（2026-12）
 
 - `/cambridge-c1-advanced-mock-test-1/`：原創 Test 1，依現行 C1 Advanced 題型：Reading and Use of English 90 分鐘 8 部分 56 題、Writing 90 分鐘（Part 1 Essay＋Part 2 提案／評論／報告三選一，各 220–260 字）、Listening 約 40 分鐘 4 部分 30 題、Speaking 4 部分。
