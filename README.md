@@ -121,3 +121,9 @@ Item-level data must be included in local result persistence and in coach/result
 - 教練頁面用後端環境變數 `ADMIN_TOKEN` 登入。
 - 診斷報告經 FormSubmit 寄給 Gary，並自動回覆一份給學員；本機測試可設 `MAIL_DISABLED=1`。
 - 目前全部為規則式，未接 AI。
+
+## 全民英檢初級模擬考（2026-12）
+
+- `/gept-elementary-mock-test/`：原創 Test 1，聽力 30、閱讀 30、寫作 16、口說 18。題庫在 `bank-listening.js`、`bank-reading.js`、`bank-ws.js`，作答程式在 `app.js`。
+- 聽力用瀏覽器內建語音（speechSynthesis）朗讀，附逐字稿與中譯；每題詳解格式固定為 English／中文詳解／高分策略。
+- 成績逐題存在 localStorage（`gept-elem-t1-history`），可下載 CSV。
