@@ -53,7 +53,7 @@ table.struct th{color:var(--mute);font-weight:500}
 .bar .wrap{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;padding-block:10px}
 .bar .sec{font-weight:700}.bar .prog{opacity:.85;font-size:14px}
 .bar .clock{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;background:#ffffff1f;border-radius:8px;padding:4px 10px}
-.bar .clock.low{background:#b42318}
+.bar .clock.low{background:#b42318}.bar .clock:empty{display:none}
 .bar button{min-height:36px;padding:4px 12px;background:transparent;color:#fff;border-color:#ffffff66}
 .track{height:4px;background:#ffffff33}.track i{display:block;height:100%;background:#4fd1c5;width:0}
 .page{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -65,7 +65,7 @@ table.struct th{color:var(--mute);font-weight:500}
 .passage p{margin:0 0 12px}
 .ctw{line-height:2.3;font-size:17px}
 .ctw input{width:calc(var(--n)*1ch + 18px);font-family:ui-monospace,Menlo,Consolas,monospace;border:none;border-bottom:2px solid var(--teal);background:var(--tealbg);padding:1px 4px;border-radius:4px 4px 0 0;letter-spacing:.12em}
-.ctw .stem{font-weight:500}
+.ctw .stem{font-weight:500}.ctw .wd{white-space:nowrap}
 .q{margin:0 0 18px}.q .qt{font-weight:500;margin-bottom:8px}
 .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px}
 .opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
