@@ -169,3 +169,9 @@ Item-level data must be included in local result persistence and in coach/result
 - `/cambridge-pre-a1-starters-mock-test-1/`：原創 Test 1，依現行 Pre A1 Starters 題型：Listening 約 20 分鐘 4 部分 20 題（連連看、寫名字或數字、選圖、塗顏色）、Reading & Writing 20 分鐘 5 部分 25 題、Speaking 3–5 分鐘 4 部分。
 - 插圖全部用程式畫的 SVG（`art.js`），題目與詳解在 `data.js`，作答程式在 `app.js`。聽力音檔在 `audio/`（Kokoro TTS 英式語音，每段正式模式播兩次）。
 - 成績以盾牌（每科 1–5 面）估算，劍橋沒有公布換算表；逐題存在 localStorage（`gary_starters_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
+
+## 劍橋 A2 Flyers 模擬考（2026-12）
+
+- `/cambridge-a2-flyers-mock-test-1/`：原創 Test 1，依現行 A2 Flyers 題型：Listening 約 25 分鐘 5 部分 25 題、Reading & Writing 40 分鐘 7 部分 44 題、Speaking 7–9 分鐘 4 部分。
+- 題庫在 `data-listening.js`、`data-rw.js`、`data-speaking.js`，插圖是 `pics.js` 畫的 SVG，作答程式在 `app.js`，音檔在 `audio/`（Kokoro TTS 英式語音）。
+- 盾牌依答對比例估算（90%/75%/60%/40%），寫作 Part 7 與口說由家長或老師評分；成績逐題存在 localStorage（`gary_flyers_mock_test1_v1`），可下載 CSV、開 Gmail 草稿寄給 Gary 教練。
