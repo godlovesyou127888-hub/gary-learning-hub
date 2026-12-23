@@ -166,7 +166,7 @@ function unanswered(pg){
 function ctwWords(x){ return [...x.text.matchAll(/\{([^}]+)\}/g)].map(m => { const w = m[1], k = Math.floor(w.length / 2); return { w, stem:w.slice(0, k), miss:w.slice(k) }; }); }
 function pCtw(pg){
   const x = pg.x;
-  const html = esc(x.text).replace(/\{([^}]+)\}/g, (m, w) => { const k = Math.floor(w.length / 2), key = x.id + ":" + w; return `<span class="stem">${esc(w.slice(0, k))}</span><input data-k="${esc(key)}" maxlength="${w.length - k}" style="--n:${w.length - k}" placeholder="${"_".repeat(w.length - k)}" value="${esc(st.ans[key] || "")}" aria-label="填入 ${esc(w.slice(0, k))} 後面缺少的 ${w.length - k} 個字母" autocomplete="off" autocapitalize="off" spellcheck="false">`; });
+  const html = esc(x.text).replace(/\{([^}]+)\}/g, (m, w) => { const k = Math.floor(w.length / 2), key = x.id + ":" + w; return `<span class="wd"><span class="stem">${esc(w.slice(0, k))}</span><input data-k="${esc(key)}" maxlength="${w.length - k}" style="--n:${w.length - k}" placeholder="${"_".repeat(w.length - k)}" value="${esc(st.ans[key] || "")}" aria-label="填入 ${esc(w.slice(0, k))} 後面缺少的 ${w.length - k} 個字母" autocomplete="off" autocapitalize="off" spellcheck="false"></span>`; });
   return `<div class="page one"><div class="panel"><div class="kicker">Complete the Words</div><p class="dir">Fill in the missing letters in the paragraph. 在空格補上缺少的字母（底線數＝缺幾個字母）。</p><h3 style="margin-bottom:8px">${esc(x.title)}</h3><div class="ctw">${html}</div></div></div>`;
 }
 function qsHtml(x){
