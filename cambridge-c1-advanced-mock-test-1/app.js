@@ -156,7 +156,7 @@ function renderReading() {
   let h = `<div class="paperbar"><h2>Reading and Use of English　90 分鐘・56 題</h2>${timerHtml("ruoe", 90)}</div><div class="scorebox"></div>`;
   CAE.ruoe.forEach(p => {
     h += `<div class="part" id="part-${p.id}"><h3>${esc(p.title)}</h3><p class="instr">${esc(p.instr)}</p><p class="instrzh">${esc(p.instrZh)}</p>${strat(p.strategy)}`;
-    if (p.intro) h += `<p><i>${esc(p.intro)}</i></p>`;
+    if (p.intro && !p.instr.startsWith(p.intro.replace(/\.$/, ""))) h += `<p><i>${esc(p.intro)}</i></p>`;
     if (p.passage) h += `<div class="passage">${p.textTitle ? `<h4>${esc(p.textTitle)}</h4>` : ""}${fillGaps(p.passage, p)}</div>`;
     if (p.texts) h += `<div class="texts">${p.texts.map(t => `<div class="tx"><h5>${t[0]}　${esc(t[1])}</h5>${t[2]}</div>`).join("")}</div>`;
     if (p.sections) h += `<div class="passage">${p.textTitle ? `<h4>${esc(p.textTitle)}</h4>` : ""}${p.sections.map(s => `<h4>${s[0]}　<small>${esc(s[1])}</small></h4>${s[2]}`).join("")}</div>`;
@@ -243,7 +243,7 @@ function renderListening() {
     };
     if (p.extracts) p.extracts.forEach((x, i) => { h += `<p class="subhead">Extract ${i + 1}</p><p><i>${esc(x.intro)}</i></p>${playerHtml(x.key)}<div class="tscript ${exam ? "hidden" : ""}">${scriptHtml(x.script)}</div>` + x.items.map(itemHtml).join(""); });
     else {
-      if (p.intro) h += `<p><i>${esc(p.intro)}</i></p>`;
+      if (p.intro && !p.instr.startsWith(p.intro.replace(/\.$/, ""))) h += `<p><i>${esc(p.intro)}</i></p>`;
       h += playerHtml(p.id);
       if (p.speakers) h += `<div class="tscript ${exam ? "hidden" : ""}">${p.speakers.map((s, i) => scriptHtml(s.script, `逐字稿 Speaker ${i + 1}`)).join("")}</div>`;
       else h += `<div class="tscript ${exam ? "hidden" : ""}">${scriptHtml(p.script)}</div>`;
