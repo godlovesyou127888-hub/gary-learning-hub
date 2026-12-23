@@ -54,7 +54,7 @@ table.fmt th{background:var(--brand2)}
 .opt.sel{border-color:var(--brand);background:var(--brand2)}
 .opt.right{border-color:var(--ok);background:var(--okbg)}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)}
-.opt:disabled{cursor:default}
+.opt:disabled{cursor:default;color:inherit;opacity:1}
 .letters{display:flex;gap:8px}
 .letters .opt{justify-content:center;width:64px}
 .passage{background:#fbfcfb;border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-height:46vh;overflow:auto;font-size:.97rem}
@@ -181,7 +181,8 @@ function startTimer(){
 function save(){if(S&&!S.done)store.set("prog-"+S.sec,S);}
 function figFor(it){
   var k=it.picture||it.chart;if(!k)return "";
-  return '<div class="fig" role="img" aria-label="'+(it.picture?"題目圖片":"圖表")+'">'+D.listening.pictures[k]+'</div>';
+  var lab=it.picture?"Picture "+String.fromCharCode(64+(+k.slice(1))):"";
+  return '<div class="fig" role="img" aria-label="'+(it.picture?"題目圖片 "+lab:"圖表")+'">'+(lab?'<p class="tag" style="margin:2px 0 4px;font-weight:700">'+lab+'</p>':'')+D.listening.pictures[k]+'</div>';
 }
 function passageHtml(it){
   var p=D.reading.passages[it.passage];if(!p)return "";
@@ -218,10 +219,13 @@ function showItem(){
   }
   if(reveal)html+=explain(it,S.ans[it.id]);
   html+='<div class="navq"><button class="btn ghost" id="prev" '+(S.idx===0?"disabled":"")+'>← 上一題</button>'+(S.idx<34?'<button class="btn" id="next">下一題 →</button>':'<button class="btn" id="fin">交卷看成績</button>')+'</div>';
-  html+='<p class="row" style="margin-top:10px"><button class="btn small ghost" id="fin2">交卷</button><span class="tag">已作答 '+Object.keys(S.ans).length+' / 35</span></p></div>';
+  html+='<p class="row" style="margin-top:10px"><button class="btn small ghost" id="fin2">交卷</button><span class="tag" id="cnt">已作答 '+Object.keys(S.ans).length+' / 35</span></p></div>';
   h(html);
   var pb=app.querySelectorAll(".pal button");for(var i=0;i<pb.length;i++)pb[i].onclick=function(){S.idx=+this.getAttribute("data-i");save();showItem();};
-  var ob=app.querySelectorAll("[data-opt]");for(var j=0;j<ob.length;j++)ob[j].onclick=function(){if(prac&&S.ans[it.id]!=null)return;S.ans[it.id]=+this.getAttribute("data-opt");save();showItem();if(!prac&&S.idx<34){}};
+  var ob=app.querySelectorAll("[data-opt]");for(var j=0;j<ob.length;j++)ob[j].onclick=function(){if(prac&&S.ans[it.id]!=null)return;S.ans[it.id]=+this.getAttribute("data-opt");save();
+    if(prac){showItem();return;}
+    for(var k=0;k<ob.length;k++){var on=ob[k]===this;ob[k].classList.toggle("sel",on);ob[k].setAttribute("aria-pressed",on);}
+    var cb=app.querySelector('.pal button[data-i="'+S.idx+'"]');if(cb)cb.classList.add("done");$("cnt").textContent="已作答 "+Object.keys(S.ans).length+" / 35";};
   if($("prev"))$("prev").onclick=function(){S.idx--;save();showItem();};
   if($("next"))$("next").onclick=function(){S.idx++;save();showItem();};
   var fin=function(){var n=35-Object.keys(S.ans).length;if(confirm(n?"還有 "+n+" 題沒作答，確定交卷？":"確定交卷？"))finish();};
