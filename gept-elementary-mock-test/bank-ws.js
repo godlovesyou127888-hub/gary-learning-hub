@@ -85,8 +85,8 @@ G.WRITING = {
     how:'請根據三張連環圖畫，寫一篇約 50 字的英文短文，說明發生了什麼事。',
     strategy:'每張圖至少寫一到兩句，三張圖都要寫到。用 First / Then / Finally 串起來，最後加一句感想，就能有清楚的開頭、經過和結尾。時態全部用過去式。',
     comics:[
-      panel('1', emo(70,100,58,'👧')+emo(150,140,40,'👛')+emo(160,60,34,'🏫')+lab(110,168,'on the way home',13)),
-      panel('2', emo(70,100,58,'👧')+emo(150,95,58,'👮')+emo(110,140,30,'👛')+lab(110,168,'police station',13)),
+      panel('1', emo(70,92,58,'👧')+emo(150,122,34,'👛')+emo(170,48,30,'🏫')+'<line x1="20" y1="142" x2="200" y2="142" stroke="#d9c6a5" stroke-width="4"/>'+lab(110,168,'on the way home',13)),
+      panel('2', emo(65,92,58,'👧')+emo(155,88,58,'👮')+emo(110,122,28,'👛')+lab(110,168,'police station',13)),
       panel('3', emo(70,95,58,'👵')+emo(150,95,58,'👧')+emo(110,45,30,'❤️')+lab(110,168,'"Thank you!"',13))
     ],
     words:'可參考的字：wallet（錢包）、on the way home（回家路上）、pick up（撿起）、police station（警察局）、owner（失主）、thank（感謝）',
