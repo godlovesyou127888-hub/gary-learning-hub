@@ -175,3 +175,9 @@ Item-level data must be included in local result persistence and in coach/result
 - `/cambridge-a2-flyers-mock-test-1/`：原創 Test 1，依現行 A2 Flyers 題型：Listening 約 25 分鐘 5 部分 25 題、Reading & Writing 40 分鐘 7 部分 44 題、Speaking 7–9 分鐘 4 部分。
 - 題庫在 `data-listening.js`、`data-rw.js`、`data-speaking.js`，插圖是 `pics.js` 畫的 SVG，作答程式在 `app.js`，音檔在 `audio/`（Kokoro TTS 英式語音）。
 - 盾牌依答對比例估算（90%/75%/60%/40%），寫作 Part 7 與口說由家長或老師評分；成績逐題存在 localStorage（`gary_flyers_mock_test1_v1`），可下載 CSV、開 Gmail 草稿寄給 Gary 教練。
+
+## 劍橋 A1 Movers（YLE）模擬考（2026-12）
+
+- `/cambridge-a1-movers-mock-test-1/`：原創 Test 1，依現行 A1 Movers 題型：Listening 約 25 分鐘 5 部分 25 題、Reading & Writing 30 分鐘 6 部分 35 題、Speaking 5–7 分鐘 4 部分。
+- 題庫在 `data-listening.js`、`data-rw.js`、`data-speaking.js`，插圖是 `art.js` 手寫 SVG，作答程式在 `app.js`。聽力音檔 `audio/*.mp3` 由 Kokoro TTS 英式語音產生。
+- 盾牌依答對比例估算（官方沒有公布換算表）；成績存在 localStorage（`gary_movers_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
