@@ -148,3 +148,4 @@ button{font:inherit}
   .tickgrid,.spellgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media print{.tabs,.paperbar,.btnrow,.hero,.foot,#gary-hub-nav{display:none}.tab{display:none}#tab-report{display:block}}
+.exponly{display:none}.show .exponly{display:block}
