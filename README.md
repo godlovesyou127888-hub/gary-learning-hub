@@ -188,3 +188,9 @@ Item-level data must be included in local result persistence and in coach/result
 - 題庫在 `data-program.js`（逐字稿、中譯、時間點）、`data-article.js`、`data-ws.js`、`data-check.js`，作答程式在 `app.js`，音檔在 `audio/`（Kokoro TTS 合成語音）。
 - 25 題理解檢核是本站加值練習，不是正式題型。問答題數（4 題）和題目指示語是推估。
 - 草稿存在 localStorage（`gept-sup-t1-draft`），成績存在 `gept-sup-t1-history`，可下載 CSV；改逐字稿後要重新產生音檔並更新 `marks`。
+
+## 全民英檢中高級模擬考（2026-12）
+
+- `/gept-high-intermediate-mock-test/`：原創 Test 1，依現行中高級題型：聽力 40（問答 10、對話 15、談話 15；官網只寫後兩部分合計 30 題，各 15 題為推估）、閱讀 40（詞彙 10、段落填空 10、閱讀理解 20）、寫作 2（中譯英、引導寫作 150–180 字）、口說 10（回答問題 8、看圖敘述、申述）。
+- 題庫、圖表與插圖在 `data.json`，作答程式在 `app.js`；聽力與口說題目音檔在 `a/`（kokoro 語音合成 mp3）。改聽力原文後要重新產生音檔。
+- 成績與逐題紀錄存在 localStorage（`gept-hi-v1:*`），可下載 CSV、寄信給 Gary 教練。
