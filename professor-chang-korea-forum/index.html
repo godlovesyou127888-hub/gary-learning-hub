@@ -59,9 +59,9 @@ nav a{display:grid;place-items:center;min-height:56px;text-decoration:none;color
 .q summary b{display:block;font-size:1.08em;line-height:1.4}.tag{color:var(--leaft);font-weight:700;font-size:.85em}
 .in{padding-bottom:22px}.in h3{font-size:22px;margin:22px 0 6px;color:var(--redt)}.in ol{padding-left:1.4em;margin:0}.in li{margin:10px 0}.in li::marker{color:var(--redt);font-weight:700}
 .pg{display:inline-block;background:var(--soft);color:var(--redt);border-radius:6px;padding:0 8px;font-size:.8em;font-weight:700;white-space:nowrap;min-height:0}
-.note{background:var(--soft);border-radius:14px;padding:14px 16px}.note b{color:var(--redt)}.f{margin:12px 0}.f p{margin:2px 0}
+.f{margin:12px 0}.f p{margin:2px 0}
 </style>
-<section class="view" id="v-qa" hidden><h2>十大可能提問</h2><p class="lead">每題有英文提問、對方用意、回答大綱、示範回答、追問和待補資料。標「第幾頁」的內容來自您的投影片；標「補充」的是另外查證的公開資料。</p><div id="qas"></div>
+<section class="view" id="v-qa" hidden><h2>十大可能提問</h2><p class="lead">每題有英文提問、對方用意、回答大綱、示範回答和追問。標「第幾頁」的內容來自您的投影片；標「補充」的是另外查證的公開資料。</p><div id="qas"></div>
 <h3 style="margin-top:28px">補充資料來源</h3><ol style="padding-left:1.4em" id="src"></ol></section>
 <style>
 #card{background:var(--leaf);color:#fff;border-radius:22px;padding:24px 20px;margin:14px 0}#card .zh{color:#e2f3e4}#card .en{font-size:1.25em;font-weight:700;line-height:1.4;display:block}#time{font:900 64px/1 "Noto Serif TC",serif;font-variant-numeric:tabular-nums;margin:16px 0 0}#card .btn{background:#fff;color:#1d5532}#card .btn.o{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
@@ -115,7 +115,7 @@ $('prev').onclick=()=>{after=null;show(si-1,true)};$('next').onclick=()=>{after=
 /* Q&A */
 const pg=p=>!p?'':' <span class="pg">'+p.split(', ').map(x=>x[0]==='s'?'補充 '+(keys.indexOf(x)+1):'第 '+x+' 頁').join('、')+'</span>';
 const outline=q=>'<ol>'+q.o.map(o=>`<li><span class="en t" lang="en">${o[0]}</span>${pg(o[2])}<br><span class="zh t">${o[1]}</span></li>`).join('')+'</ol>';
-const body=(q,i)=>{const d=document.createElement('div');d.className='in';d.innerHTML=`<div class="row"><button class="btn hear">聽英文提問</button><button class="btn g ok"></button></div><h3>對方為什麼問</h3><p style="margin:0">最可能提問的人：${q.who}。${q.why}</p><h3>回答大綱</h3>${outline(q)}<h3>示範回答</h3><p style="margin:0">約一分鐘，點句子可單句播放。</p><div class="row"><button class="btn ans">播放完整回答</button></div><div class="al"></div><h3>可能的追問</h3>${q.f.map(f=>`<div class="f"><p lang="en"><b>${f[0]}</b></p><p class="zh">${f[1]}</p><p>${f[2]}</p></div>`).join('')}<div class="note"><b>請教授補充或確認</b><br>${q.n}</div>`;
+const body=(q,i)=>{const d=document.createElement('div');d.className='in';d.innerHTML=`<div class="row"><button class="btn hear">聽英文提問</button><button class="btn g ok"></button></div><h3>對方為什麼問</h3><p style="margin:0">最可能提問的人：${q.who}。${q.why}</p><h3>回答大綱</h3>${outline(q)}<h3>示範回答</h3><p style="margin:0">約一分鐘，點句子可單句播放。</p><div class="row"><button class="btn ans">播放完整回答</button></div><div class="al"></div><h3>可能的追問</h3>${q.f.map(f=>`<div class="f"><p lang="en"><b>${f[0]}</b></p><p class="zh">${f[1]}</p><p>${f[2]}</p></div>`).join('')}`;
  d.querySelector('.al').append(...q.a.map(s=>line(s,'a'+(i+1))));
  d.querySelector('.hear').onclick=()=>{after=null;play('q'+(i+1),0,99,'第 '+(i+1)+' 題提問')};
  d.querySelector('.ans').onclick=()=>{after=null;play('a'+(i+1),0,q.a[q.a.length-1][3]+.2,'第 '+(i+1)+' 題回答',[...d.querySelector('.al').children])};
