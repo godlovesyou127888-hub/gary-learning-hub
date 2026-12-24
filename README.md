@@ -181,3 +181,10 @@ Item-level data must be included in local result persistence and in coach/result
 - `/cambridge-a1-movers-mock-test-1/`：原創 Test 1，依現行 A1 Movers 題型：Listening 約 25 分鐘 5 部分 25 題、Reading & Writing 30 分鐘 6 部分 35 題、Speaking 5–7 分鐘 4 部分。
 - 題庫在 `data-listening.js`、`data-rw.js`、`data-speaking.js`，插圖是 `art.js` 手寫 SVG，作答程式在 `app.js`。聽力音檔 `audio/*.mp3` 由 Kokoro TTS 英式語音產生。
 - 盾牌依答對比例估算（官方沒有公布換算表）；成績存在 localStorage（`gary_movers_mock_test1_v1`），可下載 CSV、寄信給 Gary 教練。
+
+## 全民英檢優級模擬考（2026-12）
+
+- `/gept-superior-mock-test/`：原創 Test 1。優級只有整合式寫作（節目＋約 3,000 字文章＋約 750 字報告，3 小時）和整合式口說（準備 30 分、報告 10 分、問答約 10 分），沒有選擇題；官網說明只接受團體委託，不受理個人報名。
+- 題庫在 `data-program.js`（逐字稿、中譯、時間點）、`data-article.js`、`data-ws.js`、`data-check.js`，作答程式在 `app.js`，音檔在 `audio/`（Kokoro TTS 合成語音）。
+- 25 題理解檢核是本站加值練習，不是正式題型。問答題數（4 題）和題目指示語是推估。
+- 草稿存在 localStorage（`gept-sup-t1-draft`），成績存在 `gept-sup-t1-history`，可下載 CSV；改逐字稿後要重新產生音檔並更新 `marks`。
