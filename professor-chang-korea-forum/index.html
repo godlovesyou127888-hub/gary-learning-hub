@@ -9,14 +9,15 @@ main{padding:24px 20px}label{display:block;font-weight:700;margin:16px 0 6px}inp
 .c{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin:8px 0 0}.c input{width:30px;height:30px;flex:none;accent-color:var(--red)}
 button{width:100%;margin-top:18px;min-height:64px;border:0;border-radius:99px;background:var(--red);color:#fff;font-family:inherit;font-size:24px;font-weight:700;cursor:pointer}button:disabled{opacity:.6}:focus-visible{outline:3px solid #2b8a50;outline-offset:2px}
 #msg{min-height:1.6em;color:var(--redt);font-weight:700;margin:14px 0}a{color:var(--redt)}
+.ask{display:grid;place-items:center;min-height:64px;margin:10px 0;border:2px solid var(--red);border-radius:99px;font-size:24px;font-weight:700;text-decoration:none}
 </style></head><body>
 <header><div><h1>演講練習登入</h1><p>請輸入帳號和密碼</p></div></header>
 <main><form id="f"><label for="u">帳號</label><input id="u" name="username" type="text" inputmode="numeric" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
 <label for="p">密碼</label><input id="p" name="password" type="password" inputmode="numeric" autocomplete="current-password" required>
 <label class="c"><input id="show" type="checkbox">顯示密碼</label><label class="c"><input id="keep" type="checkbox" checked>記住這支手機</label>
-<button id="go">登入</button><p id="msg" role="alert"></p></form><p style="border-top:1px solid var(--line);padding-top:20px"><b>不知道密碼？</b><br><a href="mailto:godlovesyou127888@gmail.com?subject=%E8%AB%8B%E5%95%8F%E6%BC%94%E8%AC%9B%E7%B7%B4%E7%BF%92%E7%B6%B2%E7%AB%99%E7%9A%84%E5%AF%86%E7%A2%BC">寫信問 Gary 教練</a><br><span style="font-size:20px;overflow-wrap:anywhere">godlovesyou127888@gmail.com</span></p></main>
+<button id="go">登入</button><p id="msg" role="alert"></p></form><p style="border-top:1px solid var(--line);padding-top:20px"><b>不知道密碼？</b><br><a href="mailto:godlovesyou127888@gmail.com?subject=%E8%AB%8B%E5%95%8F%E6%BC%94%E8%AC%9B%E7%B7%B4%E7%BF%92%E7%B6%B2%E7%AB%99%E7%9A%84%E5%AF%86%E7%A2%BC" class="ask">按這裡問 Gary 教練</a><span style="font-size:20px;overflow-wrap:anywhere">godlovesyou127888@gmail.com</span></p></main>
 <script>{
-const SALT='8bgVP+Y9fKq90tbMLdT/UQ==',N=600000,ID='chang-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),E=new TextEncoder();
+const SALT='dce84c0EqRChvSRaLwDaCw==',N=600000,ID='chang-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),E=new TextEncoder();
 const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
 const store=v=>{try{v?localStorage.setItem(ID,v):localStorage.removeItem(ID)}catch{}};
 const load=async(key,n)=>{const r=await fetch(n+'.bin');if(!r.ok)throw new Error('net');const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:E.encode(n)},key,b.slice(12))};
