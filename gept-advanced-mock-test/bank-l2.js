@@ -9,116 +9,116 @@ window.GA_L2 = {
   sets: [
     {
       id: "L2-C1",
-      title: "Conversation 1: A radio interview about a community repair café",
-      titleZh: "對話一：電台專訪——社區修理咖啡館",
+      title: "Conversation 1: A radio interview with a film subtitler",
+      titleZh: "對話一：電台專訪——電影字幕翻譯",
       say: [
-        { s: "M", t: "Good afternoon, and welcome back to City Voices. Every month, in a community hall not far from this studio, people turn up carrying broken toasters, torn jackets and laptops that refuse to start. Most of the time, they leave with those things working again. My guest today, Laura Chen, started the city's first repair café six years ago. Laura, welcome." },
-        { s: "W", t: "Thanks for having me. And I should say straight away that I didn't invent the idea. Repair cafés began in Europe more than a decade ago. I just happened to read about one while I was waiting for a train, and I thought, why don't we have that here?" },
-        { s: "M", t: "So how does it actually work? If I bring in, say, a lamp that keeps flickering, what happens?" },
-        { s: "W", t: "You sit down at a table with one of our volunteer fixers, and the key thing is that you stay. We don't take your lamp away and hand it back an hour later. You watch, you hold the screwdriver, and ideally you learn enough that next time you might not need us at all. That's really the heart of it. It isn't a free repair service. It's more like a workshop where people get their confidence back." },
-        { s: "M", t: "And how many volunteers do you have now?" },
-        { s: "W", t: "We started with four, all retired engineers from the same neighbourhood. Today there are about sixty on our list, although on any given Saturday maybe twenty turn up. We've got people who do electronics, sewing, bicycles, even someone who restores old clocks." },
-        { s: "M", t: "I've seen a figure on your website saying you've kept over twelve tons of goods out of landfill. That sounds enormous. How on earth do you measure that?" },
-        { s: "W", t: "Honestly, it's a rough estimate. Every item that comes through is weighed, and we record whether it was fixed. Last year, about seventy percent of items left in working order. The twelve tons is the total weight of all the successful repairs since we opened. So it isn't perfectly scientific, but it isn't invented either." },
-        { s: "M", t: "Now, some critics say this is a nice hobby for people with free time, but it doesn't really challenge our throwaway culture. Manufacturers will keep making products that are designed to break. What's your answer to that?" },
-        { s: "W", t: "I think that's a fair point, actually, and I wouldn't pretend that a few tables in a church hall are going to change the global economy. But two things. First, people who've fixed something themselves start asking different questions when they shop. They look for screws instead of glue. They ask whether spare parts are available. And second, we've started recording which brands come in most often and why they fail. Last spring we passed that report to the city council, and it was quoted in a public consultation on right to repair rules. So the small stuff and the big stuff aren't as separate as people think." },
-        { s: "M", t: "That's interesting. What's the hardest thing to repair?" },
-        { s: "W", t: "Smartphones, without question. Batteries glued in, special screws, parts you simply can't buy. Our electronics volunteers get quite frustrated. Whereas a forty-year-old sewing machine, you can almost always bring back to life." },
-        { s: "M", t: "And what's next for the café?" },
-        { s: "W", t: "Well, we're opening a second location next month, in a public library in the eastern district. And we're starting a training course so that young people, especially secondary school students, can become fixers themselves. Most of our volunteers are over sixty, and if we don't pass the skills on, we'll be in trouble in ten years." },
-        { s: "M", t: "Laura Chen, thank you very much." }
+        { s: "M", t: "Good afternoon, and welcome back to City Voices. If you've ever watched a foreign film at home, you've almost certainly read the work of somebody like my guest today, although I doubt you could tell me that person's name. Helen Wu has been writing subtitles for film and television for sixteen years. Helen, welcome." },
+        { s: "W", t: "Thank you. And please don't feel guilty about the name. My first boss used to say that a subtitler is like a window cleaner. People only notice you when you've left a mark." },
+        { s: "M", t: "I like that. So take us through it. A film arrives on your desk. What do you actually do?" },
+        { s: "W", t: "Well, most people imagine me sitting there with a script and a dictionary. In fact, I watch the whole film once without touching the keyboard, just as an ordinary viewer would. Then I go back and decide exactly when each subtitle will appear and disappear. Only after that do I start translating. That middle stage surprises people, because it has nothing to do with vocabulary. It's about rhythm. If a line shows up even half a second early, you can ruin a joke, or give away who the murderer is." },
+        { s: "M", t: "And once you do start translating, how much room do you have?" },
+        { s: "W", t: "Very little. Two short lines at most, and usually no more than six seconds on the screen. People often speak faster than an audience can comfortably read while also watching the picture, so something has to go." },
+        { s: "M", t: "How much, roughly?" },
+        { s: "W", t: "I once went through five of my own films and compared them with the original scripts. On average, I'd cut about a third of the words. In a slow family drama it was closer to a fifth, and in a courtroom thriller it was nearly half. Five films is a tiny sample, of course, so I wouldn't build a theory on it, but it gives you an idea." },
+        { s: "M", t: "A third! Now, that's precisely what some viewers complain about. They understand a little of the original, they hear ten words and read five, and they go online and say the translator was lazy, or hiding something." },
+        { s: "W", t: "I get those messages, and I don't think those viewers are being silly. Sometimes they're right. I've made choices I'd love to take back. But what they're comparing is words, and what I'm trying to protect is the scene. If your eyes are stuck at the bottom of the screen, you'll miss the look on the actor's face, and that look may be telling you the character is lying. So I'd rather lose a few words than lose the lie." },
+        { s: "M", t: "What gives you the most trouble? Slang? Swearing?" },
+        { s: "W", t: "Oh, swearing's easy. It's wordplay. A pun depends on two meanings sharing one sound, and in the other language those two meanings almost never sound alike. I once spent two whole days on a single line about a baker. In the end I threw out the original joke and wrote a new one that got a laugh at the same moment." },
+        { s: "M", t: "Two days for one line! And what are you working on now?" },
+        { s: "W", t: "Apart from a detective series I'm not allowed to discuss, I'm setting up a mentoring scheme with two colleagues. More and more, studios are using software to produce the first draft, and newcomers are hired simply to correct it. That sounds efficient, but writing those first drafts, dull as it was, is how my generation learned to make decisions. If beginners only ever tidy up a machine's sentences, I worry they'll never develop judgement of their own. So each of us will take on two beginners a year and have them subtitle short films from scratch." },
+        { s: "M", t: "Helen Wu, thank you. I'll be watching the bottom of the screen with new respect." }
       ],
-      tr: "M：午安，歡迎回到《城市之聲》。每個月，在離本錄音室不遠的一間社區活動中心，總有人帶著壞掉的烤麵包機、破掉的夾克和開不了機的筆電前來。大多數時候，他們離開時那些東西都又能用了。今天的來賓陳蘿拉六年前創辦了本市第一家修理咖啡館。蘿拉，歡迎妳。\nW：謝謝邀請。我得先說清楚，這個點子不是我發明的。修理咖啡館十多年前就在歐洲出現了。我只是某次等火車時剛好讀到相關報導，心想：我們這裡怎麼沒有呢？\nM：那實際上是怎麼運作的？假如我帶一盞一直閃爍的檯燈來，會怎麼樣？\nW：你會和一位志工修理師坐在同一張桌子前，而關鍵是你要留下來。我們不會把檯燈拿走、一小時後再還你。你在旁邊看、親手拿螺絲起子，理想的情況是你學到夠多，下次也許根本不需要我們。這才是核心。這不是免費維修服務，比較像一個讓人重拾信心的工作坊。\nM：那你們現在有多少志工？\nW：一開始只有四位，都是同一個社區的退休工程師。現在名單上大約有六十人，不過每個星期六實際到場的大概二十人。有人修電子產品、有人做縫紉、有人修腳踏車，甚至還有人專門修復古董鐘。\nM：我在你們網站上看到一個數字，說你們已經讓超過十二公噸的物品免於進入垃圾掩埋場。聽起來非常驚人。你們到底怎麼計算的？\nW：老實說，那是粗略的估計。每件送來的物品都會秤重，我們也會記錄是否修好。去年大約百分之七十的物品離開時能正常使用。十二公噸是開業以來所有成功修復物品的總重量。所以它不算完全科學，但也絕非捏造。\nM：有些批評者說，這是給有閒的人的不錯嗜好，卻沒有真正挑戰用過即丟的文化。製造商還是會繼續生產設計來會壞的產品。妳怎麼回應？\nW：我其實覺得這個看法很中肯，我也不會假裝教會活動廳裡的幾張桌子就能改變全球經濟。但有兩點。第一，自己動手修好過東西的人，購物時會開始問不一樣的問題。他們會找用螺絲而不是用膠黏合的產品，也會問有沒有備用零件。第二，我們開始記錄哪些品牌最常送修、為什麼故障。去年春天我們把這份報告交給市議會，它在一場關於「維修權」法規的公眾諮詢中被引用。所以小事和大事並不像大家以為的那樣毫無關聯。\nM：真有意思。什麼東西最難修？\nW：毫無疑問是智慧型手機。電池被膠黏死、特殊規格的螺絲、根本買不到的零件。我們的電子類志工常常很挫折。相較之下，一台四十年前的縫紉機，幾乎總是能讓它起死回生。\nM：那修理咖啡館接下來有什麼計畫？\nW：下個月我們要在東區的一間公共圖書館開第二個據點。我們也要開辦培訓課程，讓年輕人，尤其是中學生，自己也能成為修理師。我們大多數志工都超過六十歲，如果不把技術傳下去，十年後就麻煩了。\nM：陳蘿拉，非常感謝妳。",
+      tr: "M：午安，歡迎回到《城市之聲》。如果你曾在家看過外國電影，幾乎可以肯定讀過像今天來賓這樣的人寫的作品，不過我想你大概說不出那個人的名字。吳海倫從事電影和電視字幕翻譯已經十六年了。海倫，歡迎妳。\nW：謝謝。大家不必因為記不得名字而過意不去。我的第一位老闆常說，字幕翻譯就像擦窗戶的工人，只有在留下痕跡的時候，別人才會注意到你。\nM：這個比喻我喜歡。那就帶我們走一遍流程吧。一部電影送到妳桌上，妳實際上會做什麼？\nW：嗯，多數人想像我坐在那裡，旁邊放著劇本和字典。其實我會先完整看一遍電影，完全不碰鍵盤，就像一般觀眾那樣。接著我會回到開頭，決定每一句字幕出現和消失的確切時間。做完這些之後才開始翻譯。中間這個階段常讓人意外，因為它和詞彙一點關係也沒有，重點是節奏。一句字幕哪怕只早出現半秒，都可能毀掉一個笑話，或者洩漏兇手是誰。\nM：那真正開始翻譯以後，妳有多少空間？\nW：非常少。最多兩行短句，而且停留在螢幕上通常不超過六秒。人講話的速度，常常比觀眾一邊看畫面一邊能舒服閱讀的速度還快，所以一定得捨去一些東西。\nM：大概捨去多少？\nW：我曾經把自己翻譯的五部電影拿來和原始劇本對照。平均下來，我刪掉了大約三分之一的字。步調緩慢的家庭劇比較接近五分之一，法庭驚悚片則將近一半。當然，五部電影的樣本非常小，我不會拿它來建立什麼理論，但可以讓你有個概念。\nM：三分之一！這正是有些觀眾抱怨的地方。他們聽得懂一點原文，聽到十個字卻只讀到五個字，就上網說譯者偷懶，或是在隱瞞什麼。\nW：我會收到那些訊息，我也不覺得那些觀眾無理取鬧。有時候他們說得對，有些選擇我很希望能收回。但他們比較的是字，而我想保護的是那場戲。如果你的眼睛一直黏在螢幕底部，就會錯過演員臉上的神情，而那個神情也許正在告訴你這個角色在說謊。所以我寧可少掉幾個字，也不願讓觀眾錯過那個謊言。\nM：什麼最讓妳頭痛？俚語？髒話？\nW：喔，髒話很簡單。難的是文字遊戲。雙關語靠的是兩個意思共用一個發音，而在另一種語言裡，那兩個意思幾乎從來不會發音相近。我曾經為了一句和麵包師傅有關的台詞花了整整兩天。最後我捨棄原來的笑話，另外寫了一個，讓觀眾在同一個時間點笑出來。\nM：一句話花兩天！那妳現在在忙什麼？\nW：除了一部我不能談的偵探影集之外，我正和兩位同事籌備一個師徒計畫。現在越來越多製片公司用軟體產生初稿，再請新人來修正。聽起來很有效率，但親手寫那些初稿雖然枯燥，我們這一代正是這樣學會做決定的。如果新手永遠只是在整理機器寫的句子，我擔心他們培養不出自己的判斷力。所以我們每個人每年會帶兩位新手，讓他們從零開始為短片製作字幕。\nM：吳海倫，謝謝妳。以後看螢幕底部時，我會多一份敬意。",
       items: [
         {
           id: "L2-01",
           q: "What is the main purpose of the interview?",
           opts: [
-            "To recruit retired engineers for a new volunteer scheme",
-            "To criticise manufacturers for making products that break easily",
-            "To explain how a community repair project works and what it has achieved",
-            "To compare repair cafés in Europe with those in the city"
+            "To advise listeners on learning languages through foreign films",
+            "To answer complaints about a recently released foreign film",
+            "To explain how subtitles are made and the choices behind them",
+            "To warn that software is replacing human subtitlers"
           ],
           a: 2,
           skill: "主旨",
-          en: "The host introduces the guest as the founder of the city's first repair café, and the whole interview covers how it works, its volunteers, its results ('twelve tons') and its plans, so (C) is correct. (B) is tempting because product design is discussed, but it is only one critic's point within the interview, not its purpose; Europe in (D) is mentioned only once as the origin of the idea.",
-          zh: "主持人介紹來賓是本市第一家修理咖啡館的創辦人，整段訪談談的是運作方式、志工、成果（「十二公噸」）與未來計畫，所以 (C) 正確。(B) 容易誘人，因為訪談中確實提到產品設計，但那只是批評者的一個論點，不是訪談目的；(D) 的歐洲只在說明點子來源時提到一次。",
-          tip: "主旨題要看「整段都在談什麼」，開頭主持人的介紹句（My guest today ... started ...）通常就點出主題。只出現一兩次的細節（如歐洲、製造商）多半是陷阱。"
+          en: "The host asks the guest to 'take us through it', and the conversation moves from the order of her work to limits on space, difficult jokes and the future of the job, so (C) covers the whole interview. (B) is tempting because viewers' complaints are discussed, but they are general complaints and take up only one exchange; software in (D) is mentioned only near the end, as the reason for a mentoring scheme.",
+          zh: "主持人請來賓「帶我們走一遍流程」，之後依序談到工作步驟、字數限制、難翻的笑話和這一行的未來，所以涵蓋整段訪談的是 (C)。(B) 容易誘人，因為訪談確實提到觀眾抱怨，但那是一般性的抱怨，只占一次問答；(D) 的軟體只在接近結尾、說明師徒計畫的原因時才出現。",
+          tip: "主旨題要選「能蓋住整段錄音」的選項。只在某一次問答出現的內容（抱怨、軟體）再怎麼真實，也只是細節。主持人的提問句（What do you actually do?）常直接點出主題。"
         },
         {
           id: "L2-02",
-          q: "Why does the woman mention reading about repair cafés while waiting for a train?",
+          q: "Why does the woman mention a window cleaner?",
           opts: [
-            "To show that she adapted an existing idea rather than inventing it",
-            "To explain why the first café opened near a railway station",
-            "To suggest that commuters are the café's main visitors",
-            "To emphasise how quickly she decided to give up her job"
+            "To suggest that good subtitles should go unnoticed",
+            "To describe a job she had before entering the film industry",
+            "To complain that her work is poorly paid",
+            "To show that viewers often remember subtitlers' names"
           ],
           a: 0,
           skill: "說話者目的",
-          en: "She says 'I didn't invent the idea. Repair cafés began in Europe ... I just happened to read about one while I was waiting for a train', so the train detail supports her point that she borrowed an existing idea, which is (A). (B) is a trap built on the word 'train'; nothing is said about where the café is located except a community hall.",
-          zh: "她說「這個點子不是我發明的……修理咖啡館源自歐洲……我只是等火車時剛好讀到」，等火車這個細節是用來說明她是借用既有的點子，所以選 (A)。(B) 是利用 train 這個字設下的陷阱，錄音並未說咖啡館開在車站附近，只說在社區活動中心。",
-          tip: "問「Why does the speaker mention X?」時，要找 X 前後的主張句，X 是支持哪個論點的例子。別被與 X 字面相關的選項（車站、通勤族）吸引。"
+          en: "She quotes her first boss: 'a subtitler is like a window cleaner. People only notice you when you've left a mark.' A mark on a window is a fault, so the comparison means that well-made subtitles are not noticed, which is (A). (B) is a trap built on the words 'first boss'; (D) is the opposite of what both speakers say about names.",
+          zh: "她引用第一位老闆的話：「字幕翻譯就像擦窗戶的工人，只有在留下痕跡的時候，別人才會注意到你。」窗戶上的痕跡代表沒擦乾淨，所以這個比喻的意思是：做得好的字幕不會被注意到，答案是 (A)。(B) 是利用 first boss 設下的陷阱；(D) 和兩人談到名字時的說法剛好相反。",
+          tip: "問「為什麼提到某個比喻」時，答案在比喻後面的解釋句（People only notice you when ...）。先把比喻換成白話，再找意思相同的選項，不要選字面上和擦窗戶、工作有關的選項。"
         },
         {
           id: "L2-03",
-          q: "According to the woman, what makes the repair café different from an ordinary repair shop?",
+          q: "What does the woman do immediately after watching a film for the first time?",
           opts: [
-            "Every repair is completed in less than an hour.",
-            "Only items made by local companies are accepted.",
-            "All of the volunteers are qualified engineers.",
-            "Owners stay and take part in repairing their own items."
+            "She looks up unfamiliar words in the script.",
+            "She writes a rough translation of the dialogue.",
+            "She asks other viewers which jokes they enjoyed.",
+            "She sets the timing for each subtitle."
           ],
           a: 3,
           skill: "細節",
-          en: "She stresses that 'the key thing is that you stay ... You watch, you hold the screwdriver', and calls it 'more like a workshop', so (D) is correct. (A) twists 'hand it back an hour later', which describes what they do not do; (C) is wrong because only the first four volunteers were retired engineers, and others do sewing or bicycles.",
-          zh: "她強調「關鍵是你要留下來……你在旁邊看、親手拿螺絲起子」，並說這比較像工作坊，所以 (D) 正確。(A) 扭曲了「一小時後再還你」，那是他們「不做」的事；(C) 錯在只有最初四位是退休工程師，其他志工有做縫紉、修腳踏車的。",
-          tip: "聽到 the key thing is / the heart of it 這類強調語，後面就是答案所在。也要注意否定句（We don't ...），選項常把被否定的內容改寫成肯定句來騙人。"
+          en: "After the first viewing she says, 'Then I go back and decide exactly when each subtitle will appear and disappear', which is (D). (B) comes too early, because 'only after that do I start translating'; (A) reflects the image most people have of her job, 'a script and a dictionary', which she corrects with 'In fact'.",
+          zh: "第一次看完之後，她說「接著我會回到開頭，決定每一句字幕出現和消失的確切時間」，也就是 (D)。(B) 的順序太早，因為她說「做完這些之後才開始翻譯」；(A) 是多數人對這份工作的想像（劇本和字典），她用 In fact 更正了。",
+          tip: "順序題要抓 once、then、only after that 這類時間標記，筆記寫成「① 看 ② 定時間 ③ 翻譯」。Only after that do I ... 是倒裝句，強調「那之後才」，常拿來當考點。"
         },
         {
           id: "L2-04",
-          q: "What does the woman say about the figure of twelve tons?",
+          q: "What does the woman say about the figure of one third?",
           opts: [
-            "It includes items that could not be fixed.",
-            "It is an approximate total of the weight of successfully repaired items.",
-            "It was calculated by researchers from the city council.",
-            "It refers only to the repairs carried out last year."
+            "It is the maximum reduction that film studios allow.",
+            "It is an average from a small check of her own work.",
+            "It comes from a survey of her colleagues' films.",
+            "It applies to family dramas and thrillers equally."
           ],
           a: 1,
           skill: "細節",
-          en: "She calls it 'a rough estimate' and explains that 'the twelve tons is the total weight of all the successful repairs since we opened', which matches (B). (D) is tempting because 'last year' and 'seventy percent' come just before, but that figure is the success rate, while the twelve tons covers the period since opening; (A) contradicts 'successful repairs'.",
-          zh: "她說那是「粗略的估計」，並解釋「十二公噸是開業以來所有成功修復物品的總重量」，與 (B) 相符。(D) 容易誘人，因為前一句提到「去年」與「百分之七十」，但那是修復成功率，十二公噸指的是開業至今；(A) 與「成功修復」矛盾。",
-          tip: "數字題最容易混淆，聽到數字時要一併記下它的「單位與範圍」（since we opened vs last year）。筆記可寫成「12t＝開業至今、只算修好的」。"
+          en: "She compared 'five of my own films' with the scripts and says 'on average, I'd cut about a third', adding that 'five films is a tiny sample', so (B) is correct. (D) contradicts the details that follow: about a fifth for the family drama and nearly half for the courtroom thriller. Neither studios' limits nor colleagues' films are mentioned here.",
+          zh: "她把「自己翻譯的五部電影」和劇本對照，說「平均刪掉約三分之一」，又補充「五部電影的樣本非常小」，所以 (B) 正確。(D) 和後面的細節矛盾：家庭劇約五分之一，法庭驚悚片將近一半。這裡沒有提到製片公司的上限，也沒有提到同事的作品。",
+          tip: "聽到數字時，把「來源、範圍、可信度」一起記下，例如「1/3＝自己 5 部片平均、樣本小」。後面出現的其他數字（1/5、1/2）是用來考你有沒有把平均值和個別情況分清楚。"
         },
         {
           id: "L2-05",
-          q: "How does the woman respond to the criticism that repair cafés do not challenge throwaway culture?",
+          q: "How does the woman respond to viewers who complain about missing words?",
           opts: [
-            "She partly accepts it but argues that their work can influence shoppers and policy.",
-            "She rejects it, saying manufacturers have already started making products easier to repair.",
-            "She dismisses it as a view held only by people with no free time.",
-            "She agrees completely and admits the café is mainly a hobby."
+            "She admits to some poor choices but defends shortening the dialogue.",
+            "She insists that they would think differently if they understood the original language better.",
+            "She blames the film studios for giving translators too little time to work.",
+            "She agrees with them and now cuts far less than she used to."
           ],
           a: 0,
           skill: "態度",
-          en: "She begins with a concession, 'I think that's a fair point, actually', then says 'But two things': customers start asking different questions, and their report was quoted in a consultation on right to repair rules. This partial agreement plus counter-argument is (A). (D) captures only the concession and ignores the 'But'; she never claims manufacturers have changed, so (B) is wrong.",
-          zh: "她先讓步說「我其實覺得這個看法很中肯」，接著說「但有兩點」：消費者會開始問不同問題，而且他們的報告在維修權法規諮詢中被引用。這種「部分同意＋反駁」就是 (A)。(D) 只抓到讓步而忽略了 But；她從未說製造商已經改變，所以 (B) 錯。",
-          tip: "態度題常是「讓步＋轉折」結構：fair point / I admit ... but ...。真正立場在 but 之後，選項若只反映前半句就是陷阱。"
+          en: "She concedes 'Sometimes they're right. I've made choices I'd love to take back', then turns with 'But': 'what I'm trying to protect is the scene', and concludes 'I'd rather lose a few words than lose the lie.' Partial agreement plus a defence is (A). (B) misses that she does not think the viewers are 'being silly'; (D) takes the concession too far, since she never says she now cuts less.",
+          zh: "她先讓步：「有時候他們說得對，有些選擇我很希望能收回」，接著用 But 轉折：「我想保護的是那場戲」，最後說「我寧可少掉幾個字，也不願讓觀眾錯過那個謊言」。先部分同意、再為自己的做法辯護，就是 (A)。(B) 忽略了她並不覺得那些觀眾無理取鬧；(D) 把讓步誇大，她從沒說自己現在刪得比較少。",
+          tip: "態度題先聽讓步（Sometimes they're right），再等 But 之後的真正立場。結論常用 I'd rather A than B 表達，A 才是說話者的選擇。只反映前半段的選項就是陷阱。"
         },
         {
           id: "L2-06",
-          q: "Why is the café starting a training course for young people?",
+          q: "Why is the woman starting a mentoring scheme?",
           opts: [
-            "Smartphones can only be repaired by people with specialist training.",
-            "The public library requires it before the new location can open.",
-            "Most current volunteers are older, so the skills need to be passed on.",
-            "Secondary schools have asked for help with their science lessons."
+            "Studios have asked for more people who can correct software errors.",
+            "The detective series she is working on needs extra staff.",
+            "Entry-level work no longer teaches beginners to think for themselves.",
+            "Experienced subtitlers are leaving the profession because of long hours."
           ],
           a: 2,
           skill: "細節／因果",
-          en: "She explains, 'Most of our volunteers are over sixty, and if we don't pass the skills on, we'll be in trouble in ten years', which is (C). (A) mixes up the earlier discussion of smartphones being hard to repair with the reason for the course; the library is only the place of the second location, so (B) is not supported.",
-          zh: "她說明「我們大多數志工都超過六十歲，如果不把技術傳下去，十年後就麻煩了」，即 (C)。(A) 把前面談到手機難修的內容和開課原因混在一起；圖書館只是第二據點的地點，(B) 無根據。",
-          tip: "對話最後一段常考「接下來的計畫與原因」。聽到 so that、because、if we don't ... 這類因果訊號時，立刻在該題旁記下關鍵字。"
+          en: "She explains that newcomers are now hired 'simply to correct' software drafts and worries that 'they'll never develop judgement of their own', so her scheme will have beginners subtitle films 'from scratch'. That is (C). (A) turns the cause of the problem into a request that nobody makes; (B) uses the detective series, which she mentions only as a separate project she cannot discuss.",
+          zh: "她說明新人現在只被請來「修正」軟體產生的初稿，擔心他們「培養不出自己的判斷力」，所以師徒計畫要讓新手「從零開始」製作字幕，即 (C)。(A) 把造成問題的現象說成有人提出的要求，錄音裡沒有；(B) 的偵探影集只是她順帶提到、不能多談的另一份工作。",
+          tip: "問計畫的原因時，聽 I worry ... So ... 這組訊號：擔心的內容是原因，So 後面是做法。選項若只借用同一段出現的名詞（software、detective series），要回頭確認因果關係是否真的存在。"
         }
       ]
     },

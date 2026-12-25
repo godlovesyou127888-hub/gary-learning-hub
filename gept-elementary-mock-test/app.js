@@ -16,7 +16,7 @@ var tT;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show'
 function ask(msg,yes){var m=$('modal');$('modalMsg').textContent=msg;m.hidden=false;
   $('modalYes').onclick=function(){m.hidden=true;yes()};$('modalNo').onclick=function(){m.hidden=true};$('modalYes').focus()}
 
-/* ---------- TTS：相容 iPhone / Android / LINE ---------- */
+/* ---------- 備用：裝置語音朗讀（音檔載入失敗時才用） ---------- */
 var VF=null,VM=null,ttsWarned=false;
 function loadVoices(){try{var v=speechSynthesis.getVoices()||[];var en=v.filter(function(x){return/^en[-_](US|GB|AU|CA)/i.test(x.lang)});if(!en.length)en=v.filter(function(x){return/^en/i.test(x.lang)});
   VF=en.find(function(x){return/Samantha|Jenny|Aria|Zira|Karen|Moira|Female|Google US English|Ava|Allison|Susan/i.test(x.name)})||en[0]||null;
@@ -24,8 +24,8 @@ function loadVoices(){try{var v=speechSynthesis.getVoices()||[];var en=v.filter(
 if('speechSynthesis' in window){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
 function ttsHelp(){if(ttsWarned)return;ttsWarned=true;toast('🔇 沒聽到聲音？請關掉手機靜音、把音量調大；若在 LINE 裡，請改用 Safari 或 Chrome 開啟。')}
 var speakId=0;
-function speak(lines,done){
-  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){ttsHelp();if(done)done();return}
+function speak(lines,done,onfail){
+  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){ttsHelp();if(done)done();if(onfail)onfail();return}
   var s=speechSynthesis,my=++speakId;
   var go=function(){try{var started=false,left=lines.length;
     lines.forEach(function(l,i){var u=new SpeechSynthesisUtterance(l.t);u.lang='en-US';u.rate=0.88;u.volume=1;
@@ -37,10 +37,24 @@ function speak(lines,done){
       s.speak(u);
       if(i<lines.length-1){var p=new SpeechSynthesisUtterance(' ');p.volume=0;p.rate=1;s.speak(p)}
     });s.resume();
-    setTimeout(function(){if(!started&&!s.speaking)ttsHelp()},2500);}catch(e){ttsHelp();if(done)done()}};
+    setTimeout(function(){if(!started&&!s.speaking&&my===speakId){ttsHelp();if(onfail)onfail()}},2500);}catch(e){ttsHelp();if(done)done()}};
   if(s.speaking||s.pending){s.cancel();setTimeout(go,150)}else go();
 }
-function stopSpeak(){speakId++;try{speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){stopAudio();speakId++;try{speechSynthesis.cancel()}catch(e){}}
+/* ---------- 錄製音檔：a/<題號>.mp3；載入失敗才改用裝置語音 ---------- */
+var au=null,auId=0,badAudio={};
+function stopAudio(){auId++;if(au){au.onended=au.onerror=au.onplaying=null;try{au.pause()}catch(e){}}}
+function playKey(key,lines,onfail){
+  stopSpeak();var my=auId;
+  if(badAudio[key]||!window.Audio){speak(lines,null,onfail);return}
+  if(!au){au=new Audio();au.preload='auto'}
+  var t,fell=false,fall=function(){if(fell||my!==auId)return;fell=true;clearTimeout(t);badAudio[key]=1;stopAudio();speak(lines,null,onfail)};
+  au.onplaying=function(){clearTimeout(t)};au.onerror=fall;
+  au.src='a/'+key+'.mp3';t=setTimeout(function(){if(my===auId&&au.currentTime===0)fall()},12000);
+  var p=au.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='AbortError')return;fall()});
+}
+/* 兩種聲音都放不出來時，把模考的播放次數還給考生 */
+function refund(r,k,again){return function(){if(r!==run||r.done||!(r.plays[k]>0))return;r.plays[k]--;again();toast('音檔沒有播出來，這次不算，請再按一次播放。')}}
 
 /* ---------- 共用 ---------- */
 function show(id){['home','test','result','writing','wresult','speaking','history'].forEach(function(p){$(p).hidden=(p!==id)});window.scrollTo({top:0,behavior:'smooth'})}
@@ -126,13 +140,12 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-play]');
   if(b&&run){var n=+b.dataset.play,x=run.list[n-1];if(run.mode==='exam'&&!run.done&&(run.plays[n]||0)>=1)return;
     run.plays[n]=(run.plays[n]||0)+1;
-    var lines=x.it.say.slice();
-    speak(lines);renderQ(x);return}
+    playKey(x.it.id,x.it.say,refund(run,n,function(){renderQ(x)}));renderQ(x);return}
   var a=e.target.closest('[data-ans]');
   if(a&&run&&!run.done){var n2=+a.dataset.ans,i=+a.dataset.i,x2=run.list[n2-1];
     if(run.mode==='practice'&&run.checked[n2])return;
     run.ans[n2]=i;if(run.mode==='practice')run.checked[n2]=true;renderQ(x2);tick();return}
-  var s=e.target.closest('[data-say]');if(s){speak([{s:s.dataset.who||'N',t:s.dataset.say}]);return}
+  var s=e.target.closest('[data-say]');if(s){playKey(s.dataset.key,[{s:'N',t:s.dataset.say}]);return}
 });
 
 function finishLR(force){
@@ -239,7 +252,7 @@ function startSpeaking(){stopSpeak();sr={self:{},t0:Date.now()};
   var h='<div class="card warnbox">這一部分需要麥克風來錄音。第一次按「開始錄音」時，瀏覽器會問你是否允許使用麥克風；錄音只存在這台裝置，不會上傳。沒有麥克風也可以照著練習，只是不能回放。</div>';
   S.parts.forEach(function(p){h+=partHead(p);
     if(p.part===1)p.items.forEach(function(it,i){h+=sItem(it.id,i+1,'<button class="play" data-sp="'+it.id+'">▶ 播放（兩次）</button>',p,it)});
-    if(p.part===2){h+='<div class="q" id="'+'S2'+'"><div class="row"><button class="btn" data-prep="1">開始 1 分鐘準備</button><span class="big" id="prepClock"></span></div><ol class="read">'+p.sentences.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol><div class="ptext">'+esc(p.passage)+'</div>'+recUI('S2-ALL',p.speak)+'<details class="ptr"><summary>看示範朗讀、中譯和朗讀重點</summary><div class="row">'+p.sentences.map(function(s,i){return'<button class="mini-play" data-say="'+esc(s)+'">▶ 句 '+(i+1)+'</button>'}).join('')+'<button class="mini-play" data-say="'+esc(p.passage)+'">▶ 短文</button></div><p><span class="tag zh">短文中譯</span>'+esc(p.passageZh)+'</p><ul>'+p.tips.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul></details>'+selfRate('S2-ALL')+'</div>'}
+    if(p.part===2){h+='<div class="q" id="'+'S2'+'"><div class="row"><button class="btn" data-prep="1">開始 1 分鐘準備</button><span class="big" id="prepClock"></span></div><ol class="read">'+p.sentences.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol><div class="ptext">'+esc(p.passage)+'</div>'+recUI('S2-ALL',p.speak)+'<details class="ptr"><summary>看示範朗讀、中譯和朗讀重點</summary><div class="row">'+p.sentences.map(function(s,i){return'<button class="mini-play" data-key="S2-s'+(i+1)+'" data-say="'+esc(s)+'">▶ 句 '+(i+1)+'</button>'}).join('')+'<button class="mini-play" data-key="S2-p" data-say="'+esc(p.passage)+'">▶ 短文</button></div><p><span class="tag zh">短文中譯</span>'+esc(p.passageZh)+'</p><ul>'+p.tips.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul></details>'+selfRate('S2-ALL')+'</div>'}
     if(p.part===3)p.items.forEach(function(it,i){h+=sItem(it.id,i+1,'<button class="play" data-sp="'+it.id+'">▶ 播放問題（兩次）</button>',p,it)});
   });
   h+='<h3>口說評分要點（模擬，非官方）</h3><table class="mini"><tbody>'+S.rubric.map(function(r){return'<tr><td><b>'+r[0]+' 級</b></td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</tbody></table><p class="muted">正式口說測驗 0–5 級分，4 級分通過。</p><div class="row"><button class="btn" id="ssave">儲存口說紀錄</button><button class="btn ghost" id="scsv">下載口說紀錄 CSV</button></div>'+mailLink('全民英檢初級模擬考 Test 1 口說','Gary 教練您好，我練習了全民英檢初級模擬考 Test 1 的口說，想請您聽我的錄音（我會另外附上檔案）。\n','✉️ 寫信請 Gary 教練聽錄音');
@@ -249,13 +262,13 @@ function startSpeaking(){stopSpeak();sr={self:{},t0:Date.now()};
 }
 function recUI(id,sec){return '<div class="rec" data-rec="'+id+'"><button class="btn rbtn" data-start="'+id+'" data-sec="'+sec+'">🎙️ 開始錄音（'+sec+' 秒）</button><span class="rclock" id="rc-'+id+'"></span><span id="rp-'+id+'"></span></div>'}
 function selfRate(id){return '<div class="self s" data-s="'+id+'">自評：'+[5,4,3,2,1,0].map(function(v){return'<button data-ss="'+v+'">'+v+'</button>'}).join('')+'</div>'}
-function sItem(id,n,btn,p,it){var model=it.model?'<p><span class="tag en">Sample answer</span>'+esc(it.model)+' <button class="mini-play" data-say="'+esc(it.model)+'">▶</button></p><p><span class="tag zh">中譯</span>'+esc(it.modelZh)+'</p>':'';
+function sItem(id,n,btn,p,it){var model=it.model?'<p><span class="tag en">Sample answer</span>'+esc(it.model)+' <button class="mini-play" data-key="'+it.id+'m" data-say="'+esc(it.model)+'">▶</button></p><p><span class="tag zh">中譯</span>'+esc(it.modelZh)+'</p>':'';
   var body=p.part===1?'<p><span class="tag en">Sentence</span>'+esc(it.t)+'</p><p><span class="tag zh">中譯</span>'+esc(it.zh)+'</p>':'<p><span class="tag en">Question</span>'+esc(it.q)+'</p><p><span class="tag zh">中譯</span>'+esc(it.zh)+'</p>'+model;
   return '<div class="q" id="'+id+'"><div class="qn">'+n+'.</div>'+btn+recUI(id,p.part===1?15:p.answer)+'<details class="ptr"><summary>看原文、中譯和高分策略</summary>'+body+'<p class="tip"><span class="tag tp">高分策略</span>'+esc(it.tip)+'</p></details>'+selfRate(id)+'</div>'}
 function findS(id){var r=null;S.parts.forEach(function(p){(p.items||[]).forEach(function(it){if(it.id===id)r={p:p,it:it}})});return r}
 document.addEventListener('click',function(e){
   var sp=e.target.closest('[data-sp]');
-  if(sp){var f=findS(sp.dataset.sp),t=f.p.part===1?f.it.t:f.it.q;speak([{s:'N',t:t},{s:'N',t:t}]);return}
+  if(sp){var f=findS(sp.dataset.sp),t=f.p.part===1?f.it.t:f.it.q;playKey(f.it.id,[{s:'N',t:t},{s:'N',t:t}]);return}
   var pr=e.target.closest('[data-prep]');
   if(pr){clearInterval(stimer);var left=60;$('prepClock').textContent=fmt(left);stimer=setInterval(function(){left--;$('prepClock').textContent=left>0?fmt(left):'準備時間到，開始錄音朗讀！';if(left<=0){clearInterval(stimer);toast('準備時間到，請按「開始錄音」朗讀')}},1000);return}
   var st=e.target.closest('[data-start]');

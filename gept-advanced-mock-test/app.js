@@ -15,7 +15,7 @@ var tT;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show'
 function ask(msg,yes){var m=$('modal');$('modalMsg').textContent=msg;m.hidden=false;
   $('modalYes').onclick=function(){m.hidden=true;yes()};$('modalNo').onclick=function(){m.hidden=true};$('modalYes').focus()}
 
-/* ---------- TTS：長篇切句，避免瀏覽器中途停止 ---------- */
+/* ---------- 備用：裝置語音朗讀（音檔載入失敗時才用） ---------- */
 var VF=null,VM=null,ttsWarned=false;
 function loadVoices(){try{var v=speechSynthesis.getVoices()||[];var en=v.filter(function(x){return/^en[-_](US|GB|AU|CA)/i.test(x.lang)});if(!en.length)en=v.filter(function(x){return/^en/i.test(x.lang)});
   VF=en.find(function(x){return/Samantha|Jenny|Aria|Zira|Karen|Moira|Female|Google US English|Ava|Allison|Susan|Serena/i.test(x.name)})||en[0]||null;
@@ -24,22 +24,36 @@ if('speechSynthesis' in window){loadVoices();try{speechSynthesis.onvoiceschanged
 function ttsHelp(){if(ttsWarned)return;ttsWarned=true;toast('🔇 沒聽到聲音？請關掉手機靜音、把音量調大；若在 LINE 裡，請改用 Safari 或 Chrome 開啟。')}
 function chunks(t){var out=[],buf='';String(t).split(/(?<=[.!?])\s+/).forEach(function(s){if((buf+' '+s).length>220&&buf){out.push(buf);buf=s}else buf=buf?buf+' '+s:s});if(buf)out.push(buf);return out}
 var speakId=0;
-function speak(lines,done,rate){
-  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){ttsHelp();if(done)done();return}
+function speak(lines,done,onfail){
+  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){ttsHelp();if(done)done();if(onfail)onfail();return}
   var s=speechSynthesis,my=++speakId,seq=[];
   lines.forEach(function(l,i){chunks(l.t).forEach(function(c){seq.push({s:l.s,t:c})});if(i<lines.length-1)seq.push({gap:1})});
   var go=function(){try{var started=false,left=seq.length;
-    seq.forEach(function(l){var u=new SpeechSynthesisUtterance(l.gap?' ':l.t);u.lang='en-US';u.rate=l.gap?1:(rate||0.95);u.volume=l.gap?0:1;
+    seq.forEach(function(l){var u=new SpeechSynthesisUtterance(l.gap?' ':l.t);u.lang='en-US';u.rate=l.gap?1:0.95;u.volume=l.gap?0:1;
       if(l.s==='M'){if(VM){u.voice=VM;u.pitch=1}else{if(VF)u.voice=VF;u.pitch=0.7}}
       else if(l.s==='W'){if(VF)u.voice=VF;u.pitch=1.1}else if(!l.gap){if(VF)u.voice=VF;u.pitch=1}
       u.onstart=function(){started=true};
       u.onend=function(){left--;if(!left&&my===speakId&&done)done()};
       u.onerror=function(e){left--;if(e&&e.error!=='interrupted'&&e.error!=='canceled')ttsHelp();if(!left&&my===speakId&&done)done()};
       s.speak(u)});s.resume();
-    setTimeout(function(){if(!started&&!s.speaking)ttsHelp()},2500);}catch(e){ttsHelp();if(done)done()}};
+    setTimeout(function(){if(!started&&!s.speaking&&my===speakId){ttsHelp();if(onfail)onfail()}},2500);}catch(e){ttsHelp();if(done)done()}};
   if(s.speaking||s.pending){s.cancel();setTimeout(go,150)}else go();
 }
-function stopSpeak(){speakId++;try{speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){stopAudio();speakId++;try{speechSynthesis.cancel()}catch(e){}}
+/* ---------- 錄製音檔：a/<題號>.mp3；載入失敗才改用裝置語音 ---------- */
+var au=null,auId=0,badAudio={};
+function stopAudio(){auId++;if(au){au.onended=au.onerror=au.onplaying=null;try{au.pause()}catch(e){}}}
+function playKey(key,lines,onfail){
+  stopSpeak();var my=auId;
+  if(badAudio[key]||!window.Audio){speak(lines,null,onfail);return}
+  if(!au){au=new Audio();au.preload='auto'}
+  var t,fell=false,fall=function(){if(fell||my!==auId)return;fell=true;clearTimeout(t);badAudio[key]=1;stopAudio();speak(lines,null,onfail)};
+  au.onplaying=function(){clearTimeout(t)};au.onerror=fall;
+  au.src='a/'+key+'.mp3';t=setTimeout(function(){if(my===auId&&au.currentTime===0)fall()},12000);
+  var p=au.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='AbortError')return;fall()});
+}
+/* 兩種聲音都放不出來時，把模考的播放次數還給考生 */
+function refund(r,k,again){return function(){if(r!==run||r.done||!(r.plays[k]>0))return;r.plays[k]--;again();toast('音檔沒有播出來，這次不算，請再按一次播放。')}}
 
 /* ---------- 共用 ---------- */
 function show(id){['home','test','result','writing','speaking','history'].forEach(function(p){$(p).hidden=(p!==id)});window.scrollTo({top:0,behavior:'smooth'})}
@@ -143,12 +157,12 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-stop]')){stopSpeak();return}
   var b=e.target.closest('[data-play]');
   if(b&&run){var id=b.dataset.play,st=findSet(id);if(!st)return;if(run.mode==='exam'&&!run.done&&(run.plays[id]||0)>=1)return;
-    run.plays[id]=(run.plays[id]||0)+1;speak(st.say);renderSet(st);return}
+    run.plays[id]=(run.plays[id]||0)+1;playKey(id,st.say,refund(run,id,function(){renderSet(st)}));renderSet(st);return}
   var a=e.target.closest('[data-ans]');
   if(a&&run&&!run.done){var n2=+a.dataset.ans,i=+a.dataset.i,x2=run.list[n2-1];
     if(run.mode==='practice'&&run.checked[n2])return;
     run.ans[n2]=i;if(run.mode==='practice')run.checked[n2]=true;renderQ(x2);if(x2.set)renderSet(x2.set);tick();return}
-  var s=e.target.closest('[data-say]');if(s){speak([{s:'N',t:s.dataset.say}]);return}
+  var s=e.target.closest('[data-say]');if(s){playKey(s.dataset.key,[{s:'N',t:s.dataset.say}]);return}
 });
 
 function finishLR(force){
@@ -250,7 +264,7 @@ function finishWriting(force){
   W.tasks.forEach(function(t){var ta=$('ta-'+t.id),v=ta.value,c=words(v);ta.readOnly=true;
     var h='<p class="verdict '+(c>=230?'ok':c>=80?'mid':'bad')+'">你寫了 '+c+' 字'+(c<80?'：少於 80 字，正式考試會被視為不可評分。':c<230?'：比目標約 '+t.words+' 字少，內容可能不夠完整。':'，字數足夠。')+'</p>';
     var cp=copied(t,v);if(cp.length)h+='<p class="copywarn">⚠️ 有 '+cp.length+' 處連續 6 個字以上和原文一樣，例如「'+esc(cp[0])+'」。正式考試照抄原文超過連續五個字又沒標示引用，可能不通過，請改寫成自己的說法。</p>';
-    h+='<div class="exp"><p><span class="tag en">Model answer</span></p><div>'+paras(t.model)+'</div><p><button class="mini-play" data-say="'+esc(t.model)+'">▶ 聽範文</button> <button class="mini-play" data-stop="1">■ 停止</button></p><p><span class="tag zh">範文中譯</span></p><div>'+paras(t.modelZh)+'</div>'+
+    h+='<div class="exp"><p><span class="tag en">Model answer</span></p><div>'+paras(t.model)+'</div><p><button class="mini-play" data-key="'+t.id+'m" data-say="'+esc(t.model)+'">▶ 聽範文</button> <button class="mini-play" data-stop="1">■ 停止</button></p><p><span class="tag zh">範文中譯</span></p><div>'+paras(t.modelZh)+'</div>'+
       '<p><span class="tag tp">實用句型</span></p><ul>'+t.phrases.map(function(p){return'<li><b>'+esc(p[0])+'</b>：'+esc(p[1])+'</li>'}).join('')+'</ul>'+
       '<p class="tip"><span class="tag tp">高分策略</span></p><ul class="tip">'+t.tips.map(function(p){return'<li>'+esc(p)+'</li>'}).join('')+'</ul></div>';
     if(t.texts)h+='<details class="ptr"><summary>看兩篇文章中譯</summary>'+t.texts.map(function(x,i){return'<h4>Article '+(i+1)+'</h4>'+paras(x.tr)}).join('')+'</details>';
@@ -290,12 +304,12 @@ function sItem(it,n,p){
     '<div class="stem">'+esc(it.q)+'</div><p class="muted">'+esc(it.zh)+'</p>'+
     '<div class="row"><button class="play" data-sp="'+it.id+'">▶ 聽主考老師問題</button>'+(it.prep?'<button class="btn ghost" data-prep="'+it.id+'" data-sec="'+it.prep+'">⏱ 開始準備 '+it.prep+' 秒</button><span class="big" id="pc-'+it.id+'" style="font-size:22px"></span>':'')+'</div>'+
     recUI(it.id,it.answer)+
-    '<details class="ptr"><summary>看範例回答、中譯和高分策略</summary><p><span class="tag en">Sample answer</span>'+esc(it.model)+'</p><p><button class="mini-play" data-say="'+esc(it.model)+'">▶ 聽範例</button> <button class="mini-play" data-stop="1">■ 停止</button></p><p><span class="tag zh">中譯</span>'+esc(it.modelZh)+'</p><p class="tip"><span class="tag tp">高分策略</span>'+esc(it.tip)+'</p></details>'+selfRate(it.id)+'</div>';
+    '<details class="ptr"><summary>看範例回答、中譯和高分策略</summary><p><span class="tag en">Sample answer</span>'+esc(it.model)+'</p><p><button class="mini-play" data-key="'+it.id+'m" data-say="'+esc(it.model)+'">▶ 聽範例</button> <button class="mini-play" data-stop="1">■ 停止</button></p><p><span class="tag zh">中譯</span>'+esc(it.modelZh)+'</p><p class="tip"><span class="tag tp">高分策略</span>'+esc(it.tip)+'</p></details>'+selfRate(it.id)+'</div>';
   return h}
 function findS(id){var r=null;S.parts.forEach(function(p){p.items.forEach(function(it){if(it.id===id)r={p:p,it:it}})});return r}
 document.addEventListener('click',function(e){
   var sp=e.target.closest('[data-sp]');
-  if(sp){var f=findS(sp.dataset.sp);if(f)speak([{s:'N',t:f.it.q}]);return}
+  if(sp){var f=findS(sp.dataset.sp);if(f)playKey(f.it.id,[{s:'N',t:f.it.q}]);return}
   var pr=e.target.closest('[data-prep]');
   if(pr){clearInterval(ptimer);var id=pr.dataset.prep,left=+pr.dataset.sec;$('pc-'+id).textContent=fmt(left);ptimer=setInterval(function(){left--;$('pc-'+id).textContent=left>0?fmt(left):'開始回答！';if(left<=0){clearInterval(ptimer);toast('準備時間到，請按「開始錄音」回答')}},1000);return}
   var st=e.target.closest('[data-start]');

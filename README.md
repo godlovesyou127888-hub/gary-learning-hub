@@ -125,7 +125,7 @@ Item-level data must be included in local result persistence and in coach/result
 ## 全民英檢初級模擬考（2026-12）
 
 - `/gept-elementary-mock-test/`：原創 Test 1，聽力 30、閱讀 30、寫作 16、口說 18。題庫在 `bank-listening.js`、`bank-reading.js`、`bank-ws.js`，作答程式在 `app.js`。
-- 聽力用瀏覽器內建語音（speechSynthesis）朗讀，附逐字稿與中譯；每題詳解格式固定為 English／中文詳解／高分策略。
+- 聽力、口說題目與示範的音檔在 `a/<題號>.mp3`（kokoro 美式語音合成；`m` 結尾是範例回答，`S2-s1`–`s5`、`S2-p` 是朗讀示範），載入失敗才改用瀏覽器語音；附逐字稿與中譯。改聽力或口說原文後要重新產生音檔。每題詳解格式固定為 English／中文詳解／高分策略。
 - 成績逐題存在 localStorage（`gept-elem-t1-history`），可下載 CSV。
 
 ## 全民英檢中級模擬考（2026-12）
@@ -143,7 +143,7 @@ Item-level data must be included in local result persistence and in coach/result
 ## 全民英檢高級模擬考（2026-12）
 
 - `/gept-advanced-mock-test/`：原創 Test 1，聽力 40（短篇 15、長篇對話及談話 25）、閱讀 40（略讀 20、精讀 20）、寫作 2 題（摘要寫作、圖表寫作）、口說 3 部分。題庫在 `bank-l1.js`、`bank-l2.js`、`bank-r1.js`、`bank-r2.js`、`bank-ws.js`，作答程式在 `app.js`。
-- 聽力用瀏覽器內建語音（speechSynthesis）朗讀，長篇自動切句；每題詳解格式固定為 English／中文詳解／高分策略。圖表寫作的數據是虛構練習資料。
+- 聽力、口說提問、口說與寫作範文的音檔在 `a/<題組或題號>.mp3`（kokoro 美式語音合成；`m` 結尾是範文或範例回答），載入失敗才改用瀏覽器語音。改原文後要重新產生音檔。每題詳解格式固定為 English／中文詳解／高分策略。圖表寫作的數據是虛構練習資料。
 - 成績逐題存在 localStorage（`gept-adv-t1-history`），可下載 CSV。
 
 ## 劍橋 B2 First（FCE）模擬考（2026-12）
