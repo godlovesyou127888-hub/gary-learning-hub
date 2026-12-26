@@ -74,6 +74,7 @@ Gary 提出新增或修改需求 → ChatGPT 修改 repository → 自動部署�
 - Gary's Official Guide Test 2（`/toeic-official-guide-test2/`）→ Step 5 模考驗證（做完到 #31 記錄分數）
 - Gary's Official Guide Test 2 每 Part 訂正版（`/toeic-official-guide-test2-by-part/`，題庫與音檔共用 Test 2 資料夾）→ Step 5 模考驗證（做完到 #31 記錄分數）
 - Free TOEIC Practice Test Online 英文版（`/toeic-free-practice-test/`，題庫與音檔共用 Test 1、Test 2 資料夾）→ Step 5 模考驗證（做完到 #31 記錄分數）
+- 多益 500／700／900 陪跑（`/toeic-500-coach/`、`/toeic-700-coach/`、`/toeic-900-coach/`）→ Step 4 專項訓練（跑完接 Step 5 模考）
 
 Step 2「教練解讀」與 Step 6「教練校準」回到 Command Center 的付費教練申請入口。
 
@@ -194,3 +195,11 @@ Item-level data must be included in local result persistence and in coach/result
 - `/gept-high-intermediate-mock-test/`：原創 Test 1，依現行中高級題型：聽力 40（問答 10、對話 15、談話 15；官網只寫後兩部分合計 30 題，各 15 題為推估）、閱讀 40（詞彙 10、段落填空 10、閱讀理解 20）、寫作 2（中譯英、引導寫作 150–180 字）、口說 10（回答問題 8、看圖敘述、申述）。
 - 題庫、圖表與插圖在 `data.json`，作答程式在 `app.js`；聽力與口說題目音檔在 `a/`（kokoro 語音合成 mp3）。改聽力原文後要重新產生音檔。
 - 成績與逐題紀錄存在 localStorage（`gept-hi-v1:*`），可下載 CSV、寄信給 Gary 教練。
+
+## 陪跑網站（2026-12）
+
+- 六站：`/toeic-500-coach/`、`/toeic-700-coach/`、`/toeic-900-coach/`、`/ielts-5-coach/`、`/ielts-6-coach/`、`/ielts-7-coach/`。每站有起點測驗 12 題、24 課（8 個單字、教學、6 題；雅思寫作課與口說課另有一項產出練習）、4 關檢核各 10 題，全部原創。
+- 六站共用 `assets/coach/coach.js`、`assets/coach/coach.css`；每站只有 `site.js`（設定）、`data.js`（題庫與音檔時間點）、`index.html` 和 `a/`（Kokoro 語音合成 mp3）。改共用檔會同時影響六站，改完把各站 `index.html` 和 `site.js` 的 `?v=` 版本號一起加一。
+- 改預設計畫：改 `site.js` 的 `def`（`weeks` 週數、`days` 每週天數、`min` 每天分鐘數）。學員可以自己調整，未完成的項目會重新分配到剩下的日子。
+- 詳解不提選項代號，因為選項順序由程式平均分配。改了聽力、單字或口說範例的英文，要重新產生音檔並更新 `data.js` 的 `marks`。
+- 進度與逐題紀錄存在 localStorage（`gary-coach:<站名>`），可下載備份、匯入和下載 CSV；每週回報用 mailto 寄給 Gary 教練，不會自動寄出。
