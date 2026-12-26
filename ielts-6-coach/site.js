@@ -5,7 +5,7 @@ window.COACH_SITE={
  "exam": "IELTS",
  "target": "6 分",
  "pass": 65,
- "av": "2",
+ "av": "3",
  "def": {
   "weeks": 12,
   "days": 5,

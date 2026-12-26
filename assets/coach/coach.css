@@ -172,3 +172,6 @@ footer a{color:#fff}
 @media(max-width:480px){body{font-size:16.5px}.card{padding:15px 14px}.task{grid-template-columns:30px 1fr;gap:4px 10px}.task .btn{grid-column:2;justify-self:start}.sk{grid-template-columns:78px 1fr 84px}.legn{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{nav.tabs,.crumb,.btn{display:none}}
+select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:17px}
+.lst div{padding:3px 0}
+.lst b{display:inline-block;min-width:22px}

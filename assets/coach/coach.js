@@ -14,7 +14,7 @@ var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on')
 var LES={},CHK={},Q={},W={};
 D.lessons.forEach(function(l,i){l.n=i+1;l.st=Math.floor(i/6);LES[l.id]=l;l.vocab.forEach(function(v,k){W[l.id+'.'+k]={v:v,l:l,k:k}});idx(l.sets,l.id)});
 D.checks.forEach(function(c,i){c.st=i;CHK[c.id]=c;idx(c.sets,c.id)});idx(D.start.sets,'P');
-function idx(sets,src){sets.forEach(function(s){s.qs.forEach(function(q){Q[q.id]={q:q,s:s,src:src}})})}
+function idx(sets,src){sets.forEach(function(s){var c={};s.qs.forEach(function(q){if(q.o&&q.o.length>=5){var k=q.o.join('|');c[k]=(c[k]||0)+1;if(c[k]===2)s.list=q.o}});if(s.list)s.qs.forEach(function(q){if(q.o&&q.o.join('|')===s.list.join('|'))q.sel=1});s.qs.forEach(function(q){Q[q.id]={q:q,s:s,src:src}})})}
 function pmin(p){return p.kind==='speak'?Math.max(8,p.minutes*2+6):p.min<=100?15:p.min<200?25:45}
 /* 整份計畫的項目，依序 */
 var BL=[{id:'P',t:'start',min:12,name:'起點測驗',sub:'12 題，看你現在在哪裡'}],BB={};
@@ -109,7 +109,10 @@ function material(s){var h='';
   if(s.pic)h+='<div class="pic" role="img" aria-label="題目照片">'+s.pic+'</div>';
   if(s.text)[].concat(s.text).forEach(function(t){var o=typeof t==='string'?{title:s.title,text:t}:t;h+='<div class="pass" lang="en">'+(o.title?'<h4>'+esc(o.title)+'</h4>':'')+paras(o.text)+'</div>'});
   if(s.table)h+=table(s.table);
+  if(s.list)h+='<div class="pass lst" lang="en"><h4>選項清單</h4>'+s.list.map(function(o,i){return'<div>'+lab(o,i)+esc(o)+'</div>'}).join('')+'</div>';
   return h}
+function own(o){return/^([A-J]|[ivx]+)([.)]\s|$)/.test(o)}
+function lab(o,i){return own(o)?'':'<b>'+ABC[i]+'</b> '}
 function after(s){var h='';
   if(s.say&&s.say.length){var mk=(D.marks||{})[s.id];h+='<details><summary>逐字稿與中譯（點一句可以重聽）</summary>'+s.say.map(function(l,i){return'<button type="button" class="ln" data-i="'+i+'" lang="en"><b>'+({M:'男',W:'女',M2:'男 2',W2:'女 2',N:'旁白'}[l.s])+'</b>'+esc(l.t)+'</button>'}).join('')+'<div class="pass">'+paras(s.zh||'')+'</div></details>'}
   else if(s.text&&s.zh)h+='<details><summary>文章中譯</summary>'+[].concat(s.zh).map(function(z){return'<div class="pass">'+paras(z)+'</div>'}).join('')+'</details>';
@@ -117,7 +120,8 @@ function after(s){var h='';
 function bindAfter(el,s){$$('.ln',el).forEach(function(b){b.onclick=function(){var i=+b.dataset.i,mk=(D.marks||{})[s.id]||[],a=-1,z=-1;mk.forEach(function(m,k){if(m[2]===i){if(a<0)a=k;z=k}});$$('.ln',el).forEach(function(x){x.classList.remove('on')});b.classList.add('on');play(s.id,{seg:a<0?null:[a,z],rate:slow?.8:1,lines:[s.say[i].t],end:function(){b.classList.remove('on')}})}})}
 function qHTML(q,no,a,shown,exam){var h='<div class="q" data-q="'+q.id+'">'+(q.q?'<p class="stem">'+(no?no+'. ':'')+md(q.q)+'</p>':'<p class="stem">'+(no?no+'. ':'')+(q.sk==='P1'?'看圖，選出最符合的敘述。':'聽完題目，選出最適合的回答。')+'</p>');
   if(q.ans)h+='<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="填入答案" placeholder="在這裡打字" value="'+esc(a===undefined?'':a)+'"'+(shown?' disabled':'')+'>';
-  else h+='<div class="ops">'+q.o.map(function(o,i){var c=shown?(i===q.a?' ok':i===a?' no':''):(i===a?' sel':'');return'<button type="button" class="op'+c+'" data-i="'+i+'"'+(shown?' disabled':' aria-pressed="'+(i===a)+'"')+'><b>'+ABC[i]+'</b><span'+(q.oa&&!shown?'':' lang="en"')+'>'+(q.oa&&!shown?'（聽錄音）':esc(o))+'</span></button>'}).join('')+'</div>';
+  else if(q.sel)h+=shown?'<p>你的答案：'+esc(ansText(q,a))+'</p>':'<select aria-label="選擇答案"><option value="">選一個答案</option>'+q.o.map(function(o,i){return'<option value="'+i+'"'+(i===a?' selected':'')+'>'+(own(o)?'':ABC[i]+'　')+esc(o)+'</option>'}).join('')+'</select>';
+  else h+='<div class="ops">'+q.o.map(function(o,i){var c=shown?(i===q.a?' ok':i===a?' no':''):(i===a?' sel':'');return'<button type="button" class="op'+c+'" data-i="'+i+'"'+(shown?' disabled':' aria-pressed="'+(i===a)+'"')+'><b>'+(own(o)?'':ABC[i])+'</b><span'+(q.oa&&!shown?'':' lang="en"')+'>'+(q.oa&&!shown?'（聽錄音）':esc(o))+'</span></button>'}).join('')+'</div>';
   if(shown){var ok=right(q,a);h+='<div class="fb'+(ok?'':' no')+'"><p class="v">'+(ok?'答對了':'再看一次：正確答案是 '+esc(q.ans?q.ans.slice(0,3).join(' ／ '):keyText(q)))+'</p><p><span class="tg">中譯</span>'+md(q.tr)+'</p><p><span class="tg">中文詳解</span>'+md(q.zh)+'</p><p lang="en"><span class="tg">English</span>'+md(q.en)+'</p><p class="tip"><span class="tg">高分策略</span>'+md(q.tip)+'</p><p><a href="'+mailto('我想問題目 '+q.id,'題目：'+(q.q||'（聽力題）')+'\n我的答案：'+ansText(q,a)+'\n正確答案：'+keyText(q)+'\n\n我的問題：')+'">這題還是不懂？寫信問 Gary 教練</a></p></div>'}
   return h+'</div>'}
 function mailto(sub,body){return'mailto:'+MAIL+'?subject='+encodeURIComponent('['+S.name+'] '+sub)+(body?'&body='+encodeURIComponent(body):'')}
@@ -129,7 +133,7 @@ function sess(o){
   function step(){
     if(r.i>=o.sets.length){end();return}
     var x=o.sets[r.i],s=x.s,sh=!!r.sh[r.i],no=1;for(var k=0;k<r.i;k++)no+=o.sets[k].qs.length;
-    var hasA=s.au,single=x.qs.length===1&&!x.qs[0].ans&&!o.exam;
+    var hasA=s.au,single=x.qs.length===1&&!x.qs[0].ans&&!x.qs[0].sel&&!o.exam;
     app.innerHTML='<div class="w"><div class="bar"><span>'+esc(o.title)+'</span><span class="m"><i style="width:'+(no-1)/tot*100+'%"></i></span><span>'+no+(x.qs.length>1?'–'+(no+x.qs.length-1):'')+' / '+tot+'</span></div><div class="card"><span class="kind">'+esc(s.kind)+'</span>'+(hasA?audBox(s.id):'')+material(s)+'<div class="after"></div><div class="qs">'+x.qs.map(function(q,i){return qHTML(q,no+i,r.a[q.id],sh)}).join('')+'</div><div class="row"></div></div></div>';
     if(hasA)bindAud($('.aud',app),setLines(s),o.exam,function(v){if(v===undefined)return r.pl[s.id];r.pl[s.id]=v;save()});
     var row=$('.row',app.querySelector('.card')),af=$('.after',app);row=app.querySelector('.card').lastElementChild;
@@ -141,6 +145,7 @@ function sess(o){
     function upd(){if(b)b.disabled=!o.exam&&!ready()}upd();
     if(b)b.onclick=function(){if(o.exam){if(!ready()&&!b.dataset.w){b.dataset.w=1;toast(toeic?'還有題目沒作答。答錯不倒扣，先猜一個；再按一次就繼續。':'還有空格沒填。答錯不扣分，先寫一個；再按一次就繼續。');return}r.i++;save();stop();step();top0()}else reveal()};
     x.qs.forEach(function(q){var e=$('[data-q="'+q.id+'"]',app);if(q.ans){var inp=$('input',e);inp.oninput=function(){r.a[q.id]=inp.value.trim();save();upd()}}
+      else if(q.sel){var sl=$('select',e);sl.onchange=function(){if(sl.value==='')delete r.a[q.id];else r.a[q.id]=+sl.value;save();upd()}}
       else $$('.op',e).forEach(function(p){p.onclick=function(){r.a[q.id]=+p.dataset.i;save();if(single){reveal();return}$$('.op',e).forEach(function(z){var on=z===p;z.classList.toggle('sel',on);z.setAttribute('aria-pressed',on)});upd()}})})}
   function end(){var res={n:0,ok:0,by:{},bad:[]};o.sets.forEach(function(x){x.qs.forEach(function(q){var a=r.a[q.id],ok=o.exam?logq(q,a,o.src):right(q,a),b=res.by[q.sk]=res.by[q.sk]||[0,0];res.n++;b[1]++;if(ok){res.ok++;b[0]++}else res.bad.push(q)})});
     res.a=r.a;res.pct=Math.round(res.ok/res.n*100);st.run=null;save();stop();o.done(res);top0()}

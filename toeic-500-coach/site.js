@@ -5,7 +5,7 @@ window.COACH_SITE={
  "exam": "TOEIC",
  "target": "500 分",
  "pass": 60,
- "av": "2",
+ "av": "3",
  "def": {
   "weeks": 12,
   "days": 5,
