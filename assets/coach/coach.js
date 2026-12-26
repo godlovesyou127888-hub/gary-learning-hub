@@ -30,7 +30,7 @@ var CORE=BL.reduce(function(a,b){return a+b.min},0);
 
 /* ---------- 存檔 ---------- */
 var st,mem=false;
-function blank(){return{v:1,plan:null,done:{},log:[],srs:{},wrong:{},mocks:[],days:{},today:null,run:null,text:{},name:''}}
+function blank(){return{v:1,plan:null,done:{},log:[],srs:{},wrong:{},mocks:[],days:{},today:null,run:null,text:{},name:'',rep:{q:'',ask:0,ai:0,sent:''}}}
 function read(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===1){var b=blank();for(var k in b)if(o[k]===undefined)o[k]=b[k];return o}}catch(e){}return blank()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){if(!mem){mem=true;toast('這個瀏覽器不能存進度，關掉頁面後紀錄會不見。請改用 Safari 或 Chrome。')}}}
 st=read();
@@ -168,7 +168,7 @@ function setup(edit){var p=st.plan||{weeks:S.def.weeks,days:S.def.days,min:S.def
   function upd(){var o=v(),rem=edit?left().reduce(function(a,b){return a+b.min},0):CORE,n=Math.ceil(rem/(o.w*o.d))+5,hot=n>o.m+3;e.className='est'+(hot?' hot':'');
     e.textContent=(edit?'剩下的內容':'整份計畫')+'平均每天約 '+n+' 分鐘。'+(hot?'比你能給的 '+o.m+' 分鐘多，建議拉長週數或多讀一天。':n+7<o.m?'多出來的時間會安排混合複習、跟讀和加練。':'和你的時間剛好。')+(o.x&&gap(iso(),o.x)<o.w*7?' 你的考試在 '+gap(iso(),o.x)+' 天後，比計畫早，建議選短一點的週數。':'')}
   f.oninput=upd;upd();
-  f.onsubmit=function(ev){ev.preventDefault();var o=v();st.plan={start:iso(),weeks:o.w,days:o.d,min:o.m,exam:o.x};st.today=null;save();mark();if(edit)toast('計畫更新好了');location.hash=='#/today'?route():location.hash='#/today'}}
+  f.onsubmit=function(ev){ev.preventDefault();var o=v();st.plan={start:iso(),first:p.first||p.start||iso(),weeks:o.w,days:o.d,min:o.m,exam:o.x};st.today=null;save();mark();if(edit)toast('計畫更新好了');location.hash=='#/today'?route():location.hash='#/today'}}
 function mark(){document.body.classList.toggle('has-plan',!!st.plan);$('nav.tabs').hidden=!st.plan}
 function coachLine(){var p=pace(),n=Object.keys(st.done).length,k=weakest();
   if(!n)return'先做起點測驗，不用準備。看到不會的題目很正常，這 12 題是用來知道從哪裡開始幫你。';
@@ -189,6 +189,7 @@ function today(){if(!st.plan){setup();return}
       if(!d){cta=b.url?'<a class="btn s g" target="_blank" rel="noopener" data-x="'+i+'" href="'+b.url+'">打開</a>':'<a class="btn s'+(first?'':' g')+'" href="'+href(b)+'">'+(first?'開始':'做這項')+'</a>';first=false}
       return'<div class="task'+(d?' ok':'')+'"><span class="ck" aria-hidden="true">'+(d?'✓':'')+'</span><div><b>'+esc(b.name)+'</b><small>'+esc(b.sub)+'・約 '+b.min+' 分鐘</small></div>'+(cta||'<span class="sub">完成</span>')+(b.url&&!d?'':'')+'</div>'}).join('')+'</div>'+
     (ok===ids.length?'<div class="row"><button type="button" class="btn g" id="more">我還有時間，再給我一項</button></div>':'')+
+    (toeic&&repDue()?'<div class="card wkc"><h2>第 '+weekNo().n+' 週的週報整理好了</h2><p>看一眼這週哪裡卡住。想讓 Gary 教練知道你的進度，再自己寄給他。</p><div class="row"><a class="btn s g" href="#/week">看這週的週報</a></div></div>':'')+
     '<div class="card"><h2>離 '+esc(S.target)+'還有多遠</h2>'+track()+'<div class="nums"><div><b>'+p.pct+'%</b>整份計畫</div><div><b>'+weekDays()+' / '+st.plan.days+'</b>最近 7 天讀了幾天</div><div><b>'+(ex!==null?ex:total())+'</b>'+(ex!==null?'天後考試':'累計讀了幾天')+'</div></div><p class="sub">'+(over()?'計畫期間已到。':'計畫到 '+md2(endDate())+' 完成，')+'一週 '+st.plan.days+' 天、一天 '+st.plan.min+' 分鐘。<a href="#/plan">調整計畫</a></p></div>');
   $$('[data-x]',app).forEach(function(a){a.onclick=function(){var i=a.dataset.x;setTimeout(function(){okx(i);today()},400)}});
   var mo=$('#more',app);if(mo)mo.onclick=function(){var n=left().filter(function(b){return ids.indexOf(b.id)<0})[0];st.today.ids.push(n?n.id:'X:mix');if(!n)delete st.today.ok['X:mix'];save();today()}}
@@ -289,22 +290,84 @@ function mock(){var F=S.fields;
   $('form',app).onsubmit=function(e){e.preventDefault();var o={d:iso()},n=0,s=0;F.forEach(function(f){var v=$('[name='+f.k+']',e.target).value;if(v!==''){o[f.k]=+v;n++;s+=+v}});if(!n){toast('先填至少一科。');return}o.tot=n===F.length?(toeic?s:r5(s/n)):null;st.mocks.push(o);save();toast('存好了');mock()}}
 function report(){var a=acc(),ks=Object.keys(S.skills).filter(function(k){return a[k]}),n=st.log.length,ok=st.log.reduce(function(x,l){return x+l.ok},0),wk=0;for(var i=0;i<7;i++)wk+=st.days[add(iso(),-i)]||0;
   var sum='我的進度：'+(st.plan?pace().pct:0)+'%\n最近 7 天：讀了 '+weekDays()+' 天、約 '+wk+' 分鐘\n累計作答：'+n+' 題，答對 '+(n?Math.round(ok/n*100):0)+'%\n各項答對率：'+ks.map(function(k){return S.skills[k]+' '+Math.round(a[k][0]/a[k][1]*100)+'%'}).join('、')+'\n檢核：'+['C1','C2','C3','C4'].map(function(c,i){return'第 '+(i+1)+' 關 '+(st.done[c]?st.done[c].s+'%':'未做')}).join('、')+'\n錯題本：'+Object.keys(st.wrong).length+' 題\n\n我想問：';
-  page('<h2 class="vt">學習紀錄</h2><div class="card"><div class="nums" style="margin-top:0"><div><b>'+n+'</b>累計作答題數</div><div><b>'+(n?Math.round(ok/n*100)+'%':'－')+'</b>整體答對率</div><div><b>'+wk+'</b>最近 7 天分鐘數</div></div></div><div class="card"><h2>各項答對率</h2>'+(ks.length?ks.map(function(k){var b=a[k],p=Math.round(b[0]/b[1]*100);return'<div class="sk"><span>'+esc(S.skills[k])+'</span><span class="m"><i style="width:'+p+'%"></i></span><span>'+p+'%（'+b[1]+' 題）</span></div>'}).join('')+'<p class="sub">以每項最近 40 題計算。</p>':'<p>做完第一課練習就會出現。</p>')+'</div><div class="card"><h2>每週回報給 Gary 教練</h2><p>一週寄一次就好。按下去會打開你的信箱，內容已經整理好，補上想問的問題再寄出。</p><div class="row"><a class="btn" href="'+mailto('本週進度回報',sum)+'">寄本週進度</a></div></div><div class="card"><h2>複習與錯題</h2><div class="row"><a class="btn g s" href="#/cards">單字卡（到期 '+due().length+'）</a><a class="btn g s" href="#/wrong">錯題本（'+Object.keys(st.wrong).length+'）</a><a class="btn g s" href="#/mix">混合複習</a><a class="btn g s" href="#/shadow">跟讀</a></div></div><div class="card"><h2>備份與換手機</h2><p>紀錄只存在這台裝置的瀏覽器。換手機前先下載備份，到新手機再匯入。</p><div class="row"><button type="button" class="btn g s" id="bk">下載備份</button><label class="btn g s">匯入備份<input type="file" id="im" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label><button type="button" class="btn g s" id="cs">下載作答明細 CSV</button></div><div class="row"><button type="button" class="link" id="rs">清除這一站的全部紀錄</button></div></div>');
+  page('<h2 class="vt">學習紀錄</h2><div class="card"><div class="nums" style="margin-top:0"><div><b>'+n+'</b>累計作答題數</div><div><b>'+(n?Math.round(ok/n*100)+'%':'－')+'</b>整體答對率</div><div><b>'+wk+'</b>最近 7 天分鐘數</div></div></div><div class="card"><h2>各項答對率</h2>'+(ks.length?ks.map(function(k){var b=a[k],p=Math.round(b[0]/b[1]*100);return'<div class="sk"><span>'+esc(S.skills[k])+'</span><span class="m"><i style="width:'+p+'%"></i></span><span>'+p+'%（'+b[1]+' 題）</span></div>'}).join('')+'<p class="sub">以每項最近 40 題計算。</p>':'<p>做完第一課練習就會出現。</p>')+'</div>'+(toeic?'<div class="card"><h2>週報</h2><p>這週讀了多少、哪一種題型卡住，都整理在一頁。要不要寄給 Gary 教練，由你決定。</p><div class="row"><a class="btn" href="#/week">看這週的週報</a></div></div>':'<div class="card"><h2>每週回報給 Gary 教練</h2><p>一週寄一次就好。按下去會打開你的信箱，內容已經整理好，補上想問的問題再寄出。</p><div class="row"><a class="btn" href="'+mailto('本週進度回報',sum)+'">寄本週進度</a></div></div>')+'<div class="card"><h2>複習與錯題</h2><div class="row"><a class="btn g s" href="#/cards">單字卡（到期 '+due().length+'）</a><a class="btn g s" href="#/wrong">錯題本（'+Object.keys(st.wrong).length+'）</a><a class="btn g s" href="#/mix">混合複習</a><a class="btn g s" href="#/shadow">跟讀</a></div></div><div class="card"><h2>備份與換手機</h2><p>紀錄只存在這台裝置的瀏覽器。換手機前先下載備份，到新手機再匯入。</p><div class="row"><button type="button" class="btn g s" id="bk">下載備份</button><label class="btn g s">匯入備份<input type="file" id="im" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label><button type="button" class="btn g s" id="cs">下載作答明細 CSV</button></div><div class="row"><button type="button" class="link" id="rs">清除這一站的全部紀錄</button></div></div>');
   $('#bk',app).onclick=function(){dl(S.id+'-備份-'+iso()+'.json',JSON.stringify({site:S.id,data:st}),'application/json')};
   $('#cs',app).onclick=function(){if(!n){toast('還沒有作答紀錄。');return}var q=function(x){x=String(x==null?'':x);if(/^[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};dl(S.id+'-作答明細-'+iso()+'.csv','\ufeff'+[['時間','來源','question_id','題目','技能','student_answer','correct_answer','is_correct']].concat(st.log.map(function(l){return[l.t,l.src,l.id,Q[l.id]?Q[l.id].q.q||Q[l.id].s.kind:'',S.skills[l.sk],l.a,l.c,l.ok?'TRUE':'FALSE']})).map(function(r){return r.map(q).join(',')}).join('\r\n'),'text/csv')};
   $('#im',app).onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.site!==S.id||!o.data||o.data.v!==1)throw 0;var b=blank();for(var k in b)if(o.data[k]!==undefined)b[k]=o.data[k];st=b;save();mark();toast('匯入完成');report()}catch(e){toast('這不是「'+S.name+'」的備份檔。')}};r.readAsText(f)};
   $('#rs',app).onclick=function(){if(!this.dataset.w){this.dataset.w=1;this.textContent='確定要清除嗎？再按一次就會全部刪除，不能復原';return}st=blank();save();mark();toast('已清除');location.hash='#/today'}}
+/* ---------- 週報（多益三站）：只在這台裝置計算，學員按分享、複製或寄信才會離開裝置 ---------- */
+/* 燈號規則集中在這裡。改了要同步更新 /toeic-coach-plan/ 和 Gary 的 Muse 指令包 */
+var RULE={stuckN:20,stuckPct:50,stuckDays:7,weakN:12,weakGap:10,late1:1.5,late2:2.5,idleDays:2,examDays:14};
+function weekNo(){var f=st.plan.first||st.plan.start,n=Math.max(1,Math.floor(gap(f,iso())/7)+1),t=Math.max(1,Math.ceil((gap(f,endDate())+1)/7));return{n:n,t:t,f:f}}
+function repDue(){return st.plan&&!over()&&gap(st.rep.sent||st.plan.first||st.plan.start,iso())>=6}
+function skillLog(k){return st.log.filter(function(l){return l.sk===k&&l.src!=='P'})}
+function pc(a){return a.length?Math.round(a.reduce(function(x,l){return x+l.ok},0)/a.length*100):0}
+function lesOf(id){var x=Q[id];return x?LES[x.src]||LES[x.q.ls]:null}
+function wkData(){
+  var w=weekNo(),p=pace(),t=iso(),m=0,m0=0,i,wkMin=CORE/st.plan.weeks;for(i=0;i<7;i++){m+=st.days[add(t,-i)]||0;m0+=st.days[add(t,-i-7)]||0}
+  var ks=Object.keys(S.skills),acc=[],red=[],yel=[],ms=[];
+  ks.forEach(function(k){var a=skillLog(k),l=a.slice(-RULE.stuckN);if(!a.length)return;var v=pc(l);acc.push({k:k,p:v,n:l.length});
+    if(l.length>=RULE.stuckN&&v<RULE.stuckPct&&pc(l.slice(-10))<=RULE.stuckPct&&gap(iso(new Date(l[0].t)),t)>=RULE.stuckDays)red.push({c:'stuck:'+k,t:S.skills[k]+' 最近 '+l.length+' 題只答對 '+v+'%，一直沒有上來'});
+    else if(l.length>=RULE.weakN&&v<S.pass-RULE.weakGap)yel.push({c:'weak:'+k,t:S.skills[k]+' 最近 '+l.length+' 題答對 '+v+'%，還不穩',d:'混合複習會多出這一類，這週多做一次。'})});
+  var chk=['C1','C2','C3','C4'].map(function(c,x){var n=Math.floor(st.log.filter(function(l){return l.src===c}).length/10),d=st.done[c];return d?{c:c,x:x+1,s:d.s,n:Math.max(1,n)}:null}).filter(Boolean);
+  chk.slice(-1).forEach(function(c){if(c.s>=S.pass)return;if(c.n>=2)red.push({c:'check2:'+c.c,t:'第 '+c.x+' 關檢核做了 '+c.n+' 次，還沒到 '+S.pass+'%'});else yel.push({c:'check1:'+c.c,t:'第 '+c.x+' 關檢核 '+c.s+'%，還沒到 '+S.pass+'%',d:'先補檢核結果列出的那幾課，再做一次檢核。'})});
+  if(left().length){if(p.diff<-RULE.late2*wkMin)red.push({c:'late2',t:'進度落後超過兩週'});else if(p.diff<-RULE.late1*wkMin)yel.push({c:'late1',t:'進度落後超過一週',d:'到「調整計畫」重選週數或天數，剩下的會重新分配。'})}
+  if(w.n>1&&weekDays()<RULE.idleDays)yel.push({c:'idle',t:'這 7 天只讀了 '+weekDays()+' 天',d:'明天只做第一項就好，先把節奏接回來。'});
+  if(st.rep.ask)red.push({c:'ask',t:'你勾了想和 Gary 教練談'});
+  var ex=st.plan.exam?gap(t,st.plan.exam):-1;
+  if(st.done.P&&w.n<=2&&!chk.length)ms.push('kick');if(st.done.M1&&st.done.M2&&!st.done.C4)ms.push('mid');if((ex>=0&&ex<=RULE.examDays)||(st.done.C4&&!(st.done.M3&&st.done.M4)))ms.push('sprint');
+  var by={},cnt={};Object.keys(st.wrong).forEach(function(id){var l=lesOf(id);if(l)by[l.id]=(by[l.id]||0)+1});
+  st.log.forEach(function(l){if(l.ok||!Q[l.id])return;var c=cnt[l.id]=cnt[l.id]||{id:l.id,n:0};c.n++;c.a=l.a;c.k=l.c});
+  return{w:w,p:p,exp:Math.max(0,Math.min(100,Math.round(p.pct-p.diff/CORE*100))),days:weekDays(),min:m,min0:m0,acc:acc,chk:chk,mock:st.mocks[st.mocks.length-1]||null,red:red,yel:yel,light:red.length?'RED':yel.length?'YELLOW':'GREEN',ms:ms,exam:ex,wrong:Object.keys(st.wrong).length,
+    les:Object.keys(by).sort(function(a,b){return by[b]-by[a]||(a<b?-1:1)}).slice(0,3).map(function(k){return{l:LES[k],n:by[k]}}),
+    rep:Object.keys(cnt).map(function(k){return cnt[k]}).filter(function(c){return c.n>=2&&st.wrong[c.id]}).sort(function(a,b){return b.n-a.n}).slice(0,3)}}
+function nick(){return(st.name||'').trim()||'沒填代號'}
+function wkCode(d){return'#TOEICWEEK v1 | site='+S.id.replace(/\D/g,'')+' | date='+iso()+' | wk='+d.w.n+'/'+d.w.t+' | light='+d.light+' | why='+(d.red.concat(d.yel).map(function(x){return x.c}).join(',')||'none')+' | ms='+(d.ms.join(',')||'none')+' | done='+d.p.pct+'% | plan='+d.exp+'% | days='+d.days+'/'+st.plan.days+' | min='+d.min+' | acc='+(d.acc.map(function(a){return a.k+':'+a.p+'/'+a.n}).join(',')||'none')+' | chk='+(d.chk.map(function(c){return c.c+':'+c.s+'x'+c.n}).join(',')||'none')+' | mock='+(d.mock?S.fields.map(function(f){return f.k+(d.mock[f.k]===undefined?'-':d.mock[f.k])}).join(','):'none')+' | wrong='+d.wrong+' | redo='+(d.les.map(function(x){return'L'+x.l.n}).join(',')||'none')+' | exam='+(d.exam>=0?d.exam+'d':'none')+' | ai='+(st.rep.ai?'yes':'no')}
+function lampT(d){return{RED:'紅燈：網站的練習幫不上這一塊，適合請 Gary 教練看',YELLOW:'黃燈：有一兩件事要調整，先照下面的建議做',GREEN:'綠燈：照計畫走就好'}[d.light]}
+function wkText(d){var L=[];
+  L.push('【'+S.name+'・週報】'+nick()+'｜第 '+d.w.n+' 週（共 '+d.w.t+' 週）｜'+iso());
+  L.push(lampT(d).split('：')[0]+(d.red.length+d.yel.length?'：'+d.red.concat(d.yel).map(function(x){return x.t.replace('你勾了想','想')}).join('；'):'：照計畫走'));
+  L.push('最近 7 天：讀了 '+d.days+' 天、約 '+d.min+' 分鐘（計畫一週 '+st.plan.days+' 天）');
+  L.push('整份計畫：完成 '+d.p.pct+'%（照計畫今天約 '+d.exp+'%）');
+  if(d.acc.length)L.push('題型答對率（最近 20 題內）：'+d.acc.map(function(a){return S.skills[a.k]+' '+a.p+'%'}).join('、'));
+  if(d.chk.length)L.push('檢核：'+d.chk.map(function(c){return'第 '+c.x+' 關 '+c.s+'%（做了 '+c.n+' 次）'}).join('、'));
+  if(d.mock)L.push('最近一次模考（'+md2(d.mock.d)+'）：'+S.fields.map(function(f){return(f.k==='L'?'聽力':'閱讀')+'答對 '+(d.mock[f.k]===undefined?'－':d.mock[f.k])+' 題'}).join('、'));
+  if(d.les.length)L.push('錯題最多的課：'+d.les.map(function(x){return'第 '+x.l.n+' 課 '+x.l.title+'（'+x.n+' 題）'}).join('、'));
+  d.rep.forEach(function(r,i){var q=Q[r.id].q,z=(q.q||S.skills[q.sk]+'（聽力題）').split('\n')[0];L.push('一直錯的題目 '+(i+1)+'：'+z+'｜我選 '+r.a+'｜正解 '+r.k)});
+  if(d.exam>=0)L.push('離考試：'+d.exam+' 天');
+  L.push('我想問：'+(st.rep.q.trim()||'（沒有）'));
+  L.push('用 AI 助理整理：'+(st.rep.ai?'可以':'不要，請 Gary 教練自己看'));
+  L.push('',wkCode(d));return L.join('\n')}
+function wkMail(d){var sub='週報 第 '+d.w.n+' 週｜'+nick()+'｜'+(st.rep.ai?'MUSEOK':'GARYONLY'),c='\n\n（下面這行是給 Gary 教練看的整理，請不要刪）\n'+wkCode(d),u=mailto(sub,'我想問：'+(st.rep.q.trim()||'（沒有）')+c);
+  return u.length<=1950?u:mailto(sub,'（完整週報已經複製好，請長按這裡貼上）'+c)}
+function copyT(t,ok){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0';document.body.appendChild(a);a.focus();a.select();var y=false;try{y=document.execCommand('copy')}catch(e){}a.remove();
+  if(y){ok(true);return}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){ok(true)},function(){ok(false)});else ok(false)}
+function weekly(){if(st.rep.sent&&gap(st.rep.sent,iso())>=5&&(st.rep.q||st.rep.ask)){st.rep.q='';st.rep.ask=0;save()}
+  var d=wkData(),n=Object.keys(st.done).length;
+  if(!n){page('<h2 class="vt">週報</h2><div class="card"><p>先做起點測驗和第一課，這裡就會整理出你的第一份週報。</p><div class="row"><a class="btn" href="#/today">回到今天的任務</a></div></div>');return}
+  page('<h2 class="vt">第 '+d.w.n+' 週週報</h2><p class="sub">這一頁只在你的裝置上計算，沒有傳給任何人。</p><div class="card"><div id="lamp"></div><div class="nums"><div><b>'+d.days+' / '+st.plan.days+'</b>最近 7 天讀了幾天</div><div><b>'+d.min+'</b>最近 7 天分鐘數（前 7 天 '+d.min0+'）</div><div><b>'+d.p.pct+'%</b>整份計畫，照計畫約 '+d.exp+'%</div></div></div>'+
+  (d.acc.length?'<div class="card"><h2>各題型答對率</h2>'+d.acc.map(function(a){return'<div class="sk"><span>'+esc(S.skills[a.k])+'</span><span class="m"><i style="width:'+a.p+'%"></i></span><span>'+a.p+'%（'+a.n+' 題）</span></div>'}).join('')+'<p class="sub">每一種最多看最近 20 題，不含起點測驗。題數少的時候，數字會跳得比較大。</p></div>':'')+
+  '<div class="card wkf"><h2>要寄給 Gary 教練嗎？</h2><label><b>怎麼稱呼你</b><br><input type="text" id="nk" maxlength="12" autocomplete="off" placeholder="暱稱或代號，不要寫全名" value="'+esc(st.name)+'"></label><label><b>這週想問什麼（可以空白）</b><br><textarea id="qq" maxlength="300" placeholder="例如：Part 2 聽到 Why 開頭就慌">'+esc(st.rep.q)+'</textarea></label><div class="chk"><label><input type="checkbox" id="ask"'+(st.rep.ask?' checked':'')+'><span>這週我卡住了，想和 Gary 教練談。</span></label><label><input type="checkbox" id="ai"'+(st.rep.ai?' checked':'')+'><span>可以用 AI 助理整理我的週報。Gary 教練用的是 Meta 的 Muse，它會讀到週報內容。不勾，就由教練自己看。</span></label></div><div class="row"><a class="btn" id="ml" href="#">用 Email 寄給 Gary 教練</a>'+(navigator.share?'<button type="button" class="btn g" id="sr">分享到其他 App</button>':'')+'<button type="button" class="btn g" id="cp">複製週報</button></div><p class="sub">Email 會打開你的信箱，由你自己按寄出。沒有跳出信箱時，先按「複製週報」，再貼到信裡寄到 '+MAIL+'。</p></div>'+
+  '<div class="card"><details><summary>寄出去的內容長這樣</summary><div class="wkt" id="pv"></div></details><p class="sub">週報裡沒有你的 Email、電話或帳號。最後一行英文代碼和上面的內容相同，方便整理。<a href="/toeic-coach-plan/">陪跑計畫怎麼進行</a>｜<a href="/privacy/">資料使用說明</a></p></div>');
+  function lamp(){var a=d.red.concat(d.yel);$('#lamp',app).innerHTML='<div class="lamp '+{RED:'r',YELLOW:'y',GREEN:''}[d.light]+'"><i aria-hidden="true"></i><div><b>'+esc(lampT(d))+'</b>'+(a.length?'<ul>'+a.map(function(x){return'<li>'+esc(x.t)+(x.d?'。'+esc(x.d):'')+'</li>'}).join('')+'</ul>':'')+'</div></div>'+(d.les.length?'<p class="sub">先補這幾課：'+d.les.map(function(x){return'<a href="#/learn/'+x.l.id+'">第 '+x.l.n+' 課 '+esc(x.l.title)+'</a>'}).join('、')+'</p>':'')}
+  function upd(){st.name=$('#nk',app).value;st.rep.q=$('#qq',app).value;st.rep.ask=$('#ask',app).checked?1:0;st.rep.ai=$('#ai',app).checked?1:0;save();d=wkData();lamp();$('#pv',app).textContent=wkText(d);$('#ml',app).href=wkMail(d)}
+  ['nk','qq'].forEach(function(i){$('#'+i,app).oninput=upd});['ask','ai'].forEach(function(i){$('#'+i,app).onchange=upd});upd();
+  function sent(){st.rep.sent=iso();save()}
+  $('#ml',app).onclick=function(){copyT(wkText(d),function(){});sent()};
+  $('#cp',app).onclick=function(){copyT(wkText(d),function(ok){if(ok)sent();else $('details',app).open=true;toast(ok?'複製好了，貼到信裡就能寄。':'請打開下面的內容，長按自行複製。')})};
+  var sr=$('#sr',app);if(sr)sr.onclick=function(){navigator.share({text:wkText(d)}).then(sent,function(){})}}
+
 function dl(n,t,m){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m+';charset=utf-8'}));a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
 
 /* ---------- 路由 ---------- */
 function route(){clr();stop();var h=location.hash.replace(/^#\/?/,'').split('/'),v=h[0]||'today',a=h[1];
   if(!st.plan&&v!=='today'){location.replace('#/today');if(v)setup();return}
   mark();$$('nav.tabs a').forEach(function(x){var on=x.getAttribute('href')==='#/'+({today:'today',plan:'today',start:'today',map:'map',learn:'map',drill:'map',produce:'map',check:'map',mock:'mock'}[v]||'log');x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-  ({today:today,plan:function(){setup(true)},map:map,learn:learn,drill:drill,produce:produce,check:check,start:start,cards:cards,wrong:function(){wrong()},mix:mix,shadow:shadow,mock:mock,log:report}[v]||today)(a);
+  ({today:today,plan:function(){setup(true)},map:map,learn:learn,drill:drill,produce:produce,check:check,start:start,cards:cards,wrong:function(){wrong()},mix:mix,shadow:shadow,mock:mock,log:report,week:toeic?weekly:report}[v]||today)(a);
   document.body.classList.toggle('sub',v!=='today');if(st.plan)top0()}
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',function(e){if(e.key===KEY&&!st.run)st=read()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&st.plan&&st.today&&st.today.d!==iso()&&/^(#\/today)?$/.test(location.hash))route()});
 mark();if(location.hash||st.plan)route();else today();
-window.__coach={get st(){return st},BL:BL,CORE:CORE,Q:Q,norm:norm,right:right,est:est};
+window.__coach={get st(){return st},BL:BL,CORE:CORE,Q:Q,norm:norm,right:right,est:est,week:function(){return wkData()},weekText:function(){return wkText(wkData())},weekCode:function(){return wkCode(wkData())}};
 })();

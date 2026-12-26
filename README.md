@@ -203,3 +203,9 @@ Item-level data must be included in local result persistence and in coach/result
 - 改預設計畫：改 `site.js` 的 `def`（`weeks` 週數、`days` 每週天數、`min` 每天分鐘數）。學員可以自己調整，未完成的項目會重新分配到剩下的日子。
 - 詳解不提選項代號，因為選項順序由程式平均分配。改了聽力、單字或口說範例的英文，要重新產生音檔並更新 `data.js` 的 `marks`。
 - 進度與逐題紀錄存在 localStorage（`gary-coach:<站名>`），可下載備份、匯入和下載 CSV；每週回報用 mailto 寄給 Gary 教練，不會自動寄出。
+
+## 多益陪跑計畫頁與週報（2026-12）
+
+- `/toeic-coach-plan/`：說明網站、AI 助理和 Gary 教練的分工、12 週時程、燈號和寄送方式。一對一的名額、收費和聯絡方式還沒公布；決定後改這一頁的「常見問題」第 4 題。
+- 週報在 `assets/coach/coach.js` 的「週報」區塊，只在三個多益站出現（`#/week`）。燈號門檻集中在 `RULE`；改了要同步改計畫頁和 Gary 的 Muse 指令包。
+- 週報不會自動寄出。Email 標題結尾是 `MUSEOK`（學員同意用 AI 整理）或 `GARYONLY`（不同意），內文最後一行是 `#TOEICWEEK v1` 代碼。改欄位要改版本號。

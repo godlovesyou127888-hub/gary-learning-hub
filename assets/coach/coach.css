@@ -176,3 +176,14 @@ footer a{color:#fff}
 select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:17px}
 .lst div{padding:3px 0}
 .lst b{display:inline-block;min-width:22px}
+/* 週報 */
+.lamp{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--goodbg)}
+.lamp i{flex:none;width:18px;height:18px;border-radius:50%;margin-top:6px;background:var(--good)}
+.lamp b{display:block}
+.lamp ul{margin:4px 0 0;padding-left:20px}
+.lamp.y{background:var(--warnbg)}.lamp.y i{background:#d99a00}
+.lamp.r{background:var(--badbg)}.lamp.r i{background:var(--bad)}
+.wkt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.wkf{display:grid;gap:12px}
+.wkf textarea{min-height:96px}
+.wkc{border-color:var(--ac)}
