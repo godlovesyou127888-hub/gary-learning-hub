@@ -319,7 +319,7 @@ function wkData(){
   var by={},cnt={};Object.keys(st.wrong).forEach(function(id){var l=lesOf(id);if(l)by[l.id]=(by[l.id]||0)+1});
   st.log.forEach(function(l){if(l.ok||!Q[l.id])return;var c=cnt[l.id]=cnt[l.id]||{id:l.id,n:0};c.n++;c.a=l.a;c.k=l.c});
   return{w:w,p:p,exp:Math.max(0,Math.min(100,Math.round(p.pct-p.diff/CORE*100))),days:weekDays(),min:m,min0:m0,acc:acc,chk:chk,mock:st.mocks[st.mocks.length-1]||null,red:red,yel:yel,light:red.length?'RED':yel.length?'YELLOW':'GREEN',ms:ms,exam:ex,wrong:Object.keys(st.wrong).length,
-    les:Object.keys(by).sort(function(a,b){return by[b]-by[a]||(a<b?-1:1)}).slice(0,3).map(function(k){return{l:LES[k],n:by[k]}}),
+    les:Object.keys(by).filter(function(k){return by[k]>=2}).sort(function(a,b){return by[b]-by[a]||(a<b?-1:1)}).slice(0,3).map(function(k){return{l:LES[k],n:by[k]}}),
     rep:Object.keys(cnt).map(function(k){return cnt[k]}).filter(function(c){return c.n>=2&&st.wrong[c.id]}).sort(function(a,b){return b.n-a.n}).slice(0,3)}}
 function nick(){return(st.name||'').trim()||'沒填代號'}
 function wkCode(d){return'#TOEICWEEK v1 | site='+S.id.replace(/\D/g,'')+' | date='+iso()+' | wk='+d.w.n+'/'+d.w.t+' | light='+d.light+' | why='+(d.red.concat(d.yel).map(function(x){return x.c}).join(',')||'none')+' | ms='+(d.ms.join(',')||'none')+' | done='+d.p.pct+'% | plan='+d.exp+'% | days='+d.days+'/'+st.plan.days+' | min='+d.min+' | acc='+(d.acc.map(function(a){return a.k+':'+a.p+'/'+a.n}).join(',')||'none')+' | chk='+(d.chk.map(function(c){return c.c+':'+c.s+'x'+c.n}).join(',')||'none')+' | mock='+(d.mock?S.fields.map(function(f){return f.k+(d.mock[f.k]===undefined?'-':d.mock[f.k])}).join(','):'none')+' | wrong='+d.wrong+' | redo='+(d.les.map(function(x){return'L'+x.l.n}).join(',')||'none')+' | exam='+(d.exam>=0?d.exam+'d':'none')+' | ai='+(st.rep.ai?'yes':'no')}
@@ -333,13 +333,16 @@ function wkText(d){var L=[];
   if(d.chk.length)L.push('檢核：'+d.chk.map(function(c){return'第 '+c.x+' 關 '+c.s+'%（做了 '+c.n+' 次）'}).join('、'));
   if(d.mock)L.push('最近一次模考（'+md2(d.mock.d)+'）：'+S.fields.map(function(f){return(f.k==='L'?'聽力':'閱讀')+'答對 '+(d.mock[f.k]===undefined?'－':d.mock[f.k])+' 題'}).join('、'));
   if(d.les.length)L.push('錯題最多的課：'+d.les.map(function(x){return'第 '+x.l.n+' 課 '+x.l.title+'（'+x.n+' 題）'}).join('、'));
-  d.rep.forEach(function(r,i){var q=Q[r.id].q,z=(q.q||S.skills[q.sk]+'（聽力題）').split('\n')[0];L.push('一直錯的題目 '+(i+1)+'：'+z+'｜我選 '+r.a+'｜正解 '+r.k)});
+  d.rep.forEach(function(r,i){L.push('一直錯的題目 '+(i+1)+'：'+repT(r))});
   if(d.exam>=0)L.push('離考試：'+d.exam+' 天');
   L.push('我想問：'+(st.rep.q.trim()||'（沒有）'));
   L.push('用 AI 助理整理：'+(st.rep.ai?'可以':'不要，請 Gary 教練自己看'));
   L.push('',wkCode(d));return L.join('\n')}
-function wkMail(d){var sub='週報 第 '+d.w.n+' 週｜'+nick()+'｜'+(st.rep.ai?'MUSEOK':'GARYONLY'),c='\n\n（下面這行是給 Gary 教練看的整理，請不要刪）\n'+wkCode(d),u=mailto(sub,'我想問：'+(st.rep.q.trim()||'（沒有）')+c);
-  return u.length<=1950?u:mailto(sub,'（完整週報已經複製好，請長按這裡貼上）'+c)}
+function repT(r){var q=Q[r.id].q;return(q.q||S.skills[q.sk]+'（聽力題）').split('\n')[0]+(lesOf(r.id)?'（第 '+lesOf(r.id).n+' 課）':'')+'｜我選 '+r.a+'｜正解 '+r.k}
+/* 信件網址太長，有些電腦會打不開信箱，所以控制在 1,950 字元內；放不下就請學員貼上已複製的完整週報 */
+function wkMail(d){var sub='週報 第 '+d.w.n+' 週｜'+nick()+'｜'+(st.rep.ai?'MUSEOK':'GARYONLY'),q='我想問：'+(st.rep.q.trim()||'（沒有）'),c='\n\n（下面這行是給 Gary 教練看的整理，請不要刪）\n'+wkCode(d),u;
+  for(var n=Math.min(2,d.rep.length);n>=0;n--){u=mailto(sub,q+d.rep.slice(0,n).map(function(r){return'\n一直錯：'+repT(r)}).join('')+c);if(u.length<=1950)return u}
+  return mailto(sub,'（完整週報已經複製好，請長按這裡貼上）'+c)}
 function copyT(t,ok){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0';document.body.appendChild(a);a.focus();a.select();var y=false;try{y=document.execCommand('copy')}catch(e){}a.remove();
   if(y){ok(true);return}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){ok(true)},function(){ok(false)});else ok(false)}
 function weekly(){if(st.rep.sent&&gap(st.rep.sent,iso())>=5&&(st.rep.q||st.rep.ask)){st.rep.q='';st.rep.ask=0;save()}
@@ -349,7 +352,7 @@ function weekly(){if(st.rep.sent&&gap(st.rep.sent,iso())>=5&&(st.rep.q||st.rep.a
   (d.acc.length?'<div class="card"><h2>各題型答對率</h2>'+d.acc.map(function(a){return'<div class="sk"><span>'+esc(S.skills[a.k])+'</span><span class="m"><i style="width:'+a.p+'%"></i></span><span>'+a.p+'%（'+a.n+' 題）</span></div>'}).join('')+'<p class="sub">每一種最多看最近 20 題，不含起點測驗。題數少的時候，數字會跳得比較大。</p></div>':'')+
   '<div class="card wkf"><h2>要寄給 Gary 教練嗎？</h2><label><b>怎麼稱呼你</b><br><input type="text" id="nk" maxlength="12" autocomplete="off" placeholder="暱稱或代號，不要寫全名" value="'+esc(st.name)+'"></label><label><b>這週想問什麼（可以空白）</b><br><textarea id="qq" maxlength="300" placeholder="例如：Part 2 聽到 Why 開頭就慌">'+esc(st.rep.q)+'</textarea></label><div class="chk"><label><input type="checkbox" id="ask"'+(st.rep.ask?' checked':'')+'><span>這週我卡住了，想和 Gary 教練談。</span></label><label><input type="checkbox" id="ai"'+(st.rep.ai?' checked':'')+'><span>可以用 AI 助理整理我的週報。Gary 教練用的是 Meta 的 Muse，它會讀到週報內容。不勾，就由教練自己看。</span></label></div><div class="row"><a class="btn" id="ml" href="#">用 Email 寄給 Gary 教練</a>'+(navigator.share?'<button type="button" class="btn g" id="sr">分享到其他 App</button>':'')+'<button type="button" class="btn g" id="cp">複製週報</button></div><p class="sub">Email 會打開你的信箱，由你自己按寄出。沒有跳出信箱時，先按「複製週報」，再貼到信裡寄到 '+MAIL+'。</p></div>'+
   '<div class="card"><details><summary>寄出去的內容長這樣</summary><div class="wkt" id="pv"></div></details><p class="sub">週報裡沒有你的 Email、電話或帳號。最後一行英文代碼和上面的內容相同，方便整理。<a href="/toeic-coach-plan/">陪跑計畫怎麼進行</a>｜<a href="/privacy/">資料使用說明</a></p></div>');
-  function lamp(){var a=d.red.concat(d.yel);$('#lamp',app).innerHTML='<div class="lamp '+{RED:'r',YELLOW:'y',GREEN:''}[d.light]+'"><i aria-hidden="true"></i><div><b>'+esc(lampT(d))+'</b>'+(a.length?'<ul>'+a.map(function(x){return'<li>'+esc(x.t)+(x.d?'。'+esc(x.d):'')+'</li>'}).join('')+'</ul>':'')+'</div></div>'+(d.les.length?'<p class="sub">先補這幾課：'+d.les.map(function(x){return'<a href="#/learn/'+x.l.id+'">第 '+x.l.n+' 課 '+esc(x.l.title)+'</a>'}).join('、')+'</p>':'')}
+  function lamp(){var a=d.red.concat(d.yel);$('#lamp',app).innerHTML='<div class="lamp '+{RED:'r',YELLOW:'y',GREEN:''}[d.light]+'"><i aria-hidden="true"></i><div><b>'+esc(lampT(d))+'</b>'+(a.length?'<ul>'+a.map(function(x){return'<li>'+esc(x.t)+(x.d?'。'+esc(x.d):'')+'</li>'}).join('')+'</ul>':'')+'</div></div>'+(d.les.length?'<p class="sub">錯題比較多的課：'+d.les.map(function(x){return'<a href="#/learn/'+x.l.id+'">第 '+x.l.n+' 課 '+esc(x.l.title)+'</a>'}).join('、')+'</p>':'')}
   function upd(){st.name=$('#nk',app).value;st.rep.q=$('#qq',app).value;st.rep.ask=$('#ask',app).checked?1:0;st.rep.ai=$('#ai',app).checked?1:0;save();d=wkData();lamp();$('#pv',app).textContent=wkText(d);$('#ml',app).href=wkMail(d)}
   ['nk','qq'].forEach(function(i){$('#'+i,app).oninput=upd});['ask','ai'].forEach(function(i){$('#'+i,app).onchange=upd});upd();
   function sent(){st.rep.sent=iso();save()}
