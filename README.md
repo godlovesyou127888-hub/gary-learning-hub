@@ -207,5 +207,12 @@ Item-level data must be included in local result persistence and in coach/result
 ## 多益陪跑計畫頁與週報（2026-12）
 
 - `/toeic-coach-plan/`：說明網站、AI 助理和 Gary 教練的分工、12 週時程、燈號和寄送方式。一對一的名額、收費和聯絡方式還沒公布；決定後改這一頁的「常見問題」第 4 題。
-- 週報在 `assets/coach/coach.js` 的「週報」區塊，只在三個多益站出現（`#/week`）。燈號門檻集中在 `RULE`；改了要同步改計畫頁和 Gary 的 Muse 指令包。
+- 週報在 `assets/coach/coach.js` 的「週報」區塊，六站都有（`#/week`），雅思的差異見下一節。燈號門檻集中在 `RULE`；改了要同步改計畫頁和 Gary 的 Muse 指令包。
 - 週報不會自動寄出。Email 標題結尾是 `MUSEOK`（學員同意用 AI 整理）或 `GARYONLY`（不同意），內文最後一行是 `#TOEICWEEK v1` 代碼。改欄位要改版本號。
+
+## 雅思自學陪跑計畫頁、週報與作文信（2026-12）
+
+- `/ielts-coach-plan/`：分工、寫作和口說誰來看、12 週時程、燈號。名額、收費和聯絡方式還沒公布；決定後改「常見問題」第 6 題。
+- 週報多記寫作字數、口說秒數和沒打勾的檢查項目（localStorage 的 `self`）。寫作、口說的選擇題只算「觀念題」，最多亮黃燈。
+- 信件標記和多益不同：`IELTSOK`（同意 AI）或 `IELTSGARY`（不同意）；代碼是 `#IELTSWEEK v1` 和 `#IELTSESSAY v1`。不要改成多益的 `MUSEOK`、`GARYONLY`，否則 Gary 的 Muse 會把兩邊混在一起。
+- 作文和週報分開寄、分開同意；換一篇作文，同意會自動取消。太長時 mailto 只放提示，整篇先複製到剪貼簿。
