@@ -297,7 +297,7 @@ function report(){var a=acc(),ks=Object.keys(S.skills).filter(function(k){return
   $('#rs',app).onclick=function(){if(!this.dataset.w){this.dataset.w=1;this.textContent='確定要清除嗎？再按一次就會全部刪除，不能復原';return}st=blank();save();mark();toast('已清除');location.hash='#/today'}}
 /* ---------- 週報（多益三站）：只在這台裝置計算，學員按分享、複製或寄信才會離開裝置 ---------- */
 /* 燈號規則集中在這裡。改了要同步更新 /toeic-coach-plan/ 和 Gary 的 Muse 指令包 */
-var RULE={stuckN:20,stuckPct:50,stuckDays:7,weakN:12,weakGap:10,late1:1.5,late2:2.5,idleDays:2,examDays:14};
+var RULE={stuckN:20,stuckPct:50,stuckDays:7,stuckOld:6,weakN:12,weakGap:10,late1:1.5,late2:2.5,idleDays:2,examDays:14};
 function weekNo(){var f=st.plan.first||st.plan.start,n=Math.max(1,Math.floor(gap(f,iso())/7)+1),t=Math.max(1,Math.ceil((gap(f,endDate())+1)/7));return{n:n,t:t,f:f}}
 function repDue(){return st.plan&&!over()&&gap(st.rep.sent||st.plan.first||st.plan.start,iso())>=6}
 function skillLog(k){return st.log.filter(function(l){return l.sk===k&&l.src!=='P'})}
@@ -307,7 +307,8 @@ function wkData(){
   var w=weekNo(),p=pace(),t=iso(),m=0,m0=0,i,wkMin=CORE/st.plan.weeks;for(i=0;i<7;i++){m+=st.days[add(t,-i)]||0;m0+=st.days[add(t,-i-7)]||0}
   var ks=Object.keys(S.skills),acc=[],red=[],yel=[],ms=[];
   ks.forEach(function(k){var a=skillLog(k),l=a.slice(-RULE.stuckN);if(!a.length)return;var v=pc(l);acc.push({k:k,p:v,n:l.length});
-    if(l.length>=RULE.stuckN&&v<RULE.stuckPct&&pc(l.slice(-10))<=RULE.stuckPct&&gap(iso(new Date(l[0].t)),t)>=RULE.stuckDays)red.push({c:'stuck:'+k,t:S.skills[k]+' 最近 '+l.length+' 題只答對 '+v+'%，一直沒有上來'});
+    var o=a.filter(function(x){return gap(iso(new Date(x.t)),t)>=RULE.stuckDays}).slice(-RULE.stuckN);
+    if(l.length>=RULE.stuckN&&v<RULE.stuckPct&&o.length>=RULE.stuckOld&&pc(o)<RULE.stuckPct)red.push({c:'stuck:'+k,t:S.skills[k]+' 最近 '+l.length+' 題只答對 '+v+'%，一週前也不到一半'});
     else if(l.length>=RULE.weakN&&v<S.pass-RULE.weakGap)yel.push({c:'weak:'+k,t:S.skills[k]+' 最近 '+l.length+' 題答對 '+v+'%，還不穩',d:'混合複習會多出這一類，這週多做一次。'})});
   var chk=['C1','C2','C3','C4'].map(function(c,x){var n=Math.floor(st.log.filter(function(l){return l.src===c}).length/10),d=st.done[c];return d?{c:c,x:x+1,s:d.s,n:Math.max(1,n)}:null}).filter(Boolean);
   chk.slice(-1).forEach(function(c){if(c.s>=S.pass)return;if(c.n>=2)red.push({c:'check2:'+c.c,t:'第 '+c.x+' 關檢核做了 '+c.n+' 次，還沒到 '+S.pass+'%'});else yel.push({c:'check1:'+c.c,t:'第 '+c.x+' 關檢核 '+c.s+'%，還沒到 '+S.pass+'%',d:'先補檢核結果列出的那幾課，再做一次檢核。'})});
@@ -338,7 +339,7 @@ function wkText(d){var L=[];
   L.push('我想問：'+(st.rep.q.trim()||'（沒有）'));
   L.push('用 AI 助理整理：'+(st.rep.ai?'可以':'不要，請 Gary 教練自己看'));
   L.push('',wkCode(d));return L.join('\n')}
-function repT(r){var q=Q[r.id].q;return(q.q||S.skills[q.sk]+'（聽力題）').split('\n')[0]+(lesOf(r.id)?'（第 '+lesOf(r.id).n+' 課）':'')+'｜我選 '+r.a+'｜正解 '+r.k}
+function repT(r){var x=Q[r.id],q=x.q;return(q.q||(x.s.say&&x.s.say.length?S.skills[q.sk]+' '+x.s.say[0].t:S.skills[q.sk]+'（聽力題）')).split('\n')[0]+(lesOf(r.id)?'（第 '+lesOf(r.id).n+' 課）':'')+'｜我選 '+r.a+'｜正解 '+r.k}
 /* 信件網址太長，有些電腦會打不開信箱，所以控制在 1,950 字元內；放不下就請學員貼上已複製的完整週報 */
 function wkMail(d){var sub='週報 第 '+d.w.n+' 週｜'+nick()+'｜'+(st.rep.ai?'MUSEOK':'GARYONLY'),q='我想問：'+(st.rep.q.trim()||'（沒有）'),c='\n\n（下面這行是給 Gary 教練看的整理，請不要刪）\n'+wkCode(d),u;
   for(var n=Math.min(2,d.rep.length);n>=0;n--){u=mailto(sub,q+d.rep.slice(0,n).map(function(r){return'\n一直錯：'+repT(r)}).join('')+c);if(u.length<=1950)return u}
