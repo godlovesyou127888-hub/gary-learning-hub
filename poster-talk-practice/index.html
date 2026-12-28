@@ -88,7 +88,7 @@ const line=l=>{const r=el('div','l'),box=el('div','cmp'),bar=el('div','bar'),e=e
  r.append(e,pk,el('p','zh',l.zh));if(l.hint)r.append(el('p','hint',(l.id[0]==='w'?'唸法：':'數字唸法：')+l.hint));r.append(bar,box);compare(box,l.id,r);return r};
 const group=(g,i)=>{const s=el('section','g'),h=el('h2','',(i!=null?i+'. ':'')+(g.q?g.zh:g.title));if(!g.q)h.lang='en';s.append(h,el('p','',(g.q?'':g.zh)+(g.target?`・約 ${g.target} 秒`:'')+(g.mine?(g.q?'':'・')+'補充內容，請先確認':'')));
  if(g.cue)s.append(el('div','cue',g.cue));
- if(g.steps){const d=el('div','steps');[[3,'第1–4週'],[2,'第5–8週'],[1,'第9–12週'],[0,'第13–16週\n只有數位支持']].forEach(([n,t])=>{const c=el('div'),b=el('i','',n);b.style.height=(1.9+n*1.1)+'rem';c.append(b,t);d.append(c)});s.append(d,el('p','hint','每週實體指導次數；第0、4、12、16週施測'))}
+ if(g.steps){const d=el('div','steps');[[3,'第1–4週'],[2,'第5–8週'],[1,'第9–12週'],[0,'第13–16週']].forEach(([n,t])=>{const c=el('div'),b=el('i','',n);b.style.height=(1.9+n*1.1)+'rem';c.append(b,t);d.append(c)});s.append(d,el('p','hint','每週實體指導次數。最後四週只有數位支持。'))}
  const rows=g.lines.map(line);
  if(g.q){const q=line(g.q);q.querySelector('.rec').remove();q.querySelector('.cmp').remove();s.append(el('p','hint','評委問'),q,el('p','hint','我回答'))}
  if(g.lines.length>1&&g.id!=='w1'){const lb=g.q?'連播回答':'整段連播',b=btn(lb,()=>{if(b.textContent==='停止'){stop();return}run(async t=>{b.textContent='停止';for(let j=0;j<rows.length&&t===tok;j++){rows[j].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});await one(await url(g.lines[j].id),1,rows[j],t)}if(t===tok)stop()})},'go');b.dataset.all=lb;const w=el('div','bar');w.append(b);s.append(w)}
