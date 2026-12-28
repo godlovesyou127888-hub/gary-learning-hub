@@ -38,19 +38,21 @@ table{border-collapse:collapse;width:100%;margin:12px 0;font-variant-numeric:tab
 #err{position:fixed;left:12px;right:12px;bottom:calc(5rem + env(safe-area-inset-bottom));max-width:720px;margin:auto;background:#12292b;color:#fff;border-radius:12px;padding:14px 16px;font-size:.9rem;z-index:9}#err .b{color:#12292b;background:#fff;margin:10px 8px 0 0}[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);margin-top:34px;padding:18px 0;font-size:.85rem;color:var(--soft)}a{color:var(--link);overflow-wrap:anywhere}
 dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0}
+form{max-width:460px;margin:auto;padding:26px 0 0}form label{display:block;font-weight:700;margin:16px 0 6px}form input:not([type=checkbox]){width:100%;font:inherit;font-size:1.25rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:inherit}form label.c{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin:8px 0 0}.c input{width:28px;height:28px;accent-color:var(--court)}form .b{width:100%;min-height:60px;font-size:1.1rem;margin-top:14px}#msg{color:var(--rect);font-weight:700;min-height:1.6em;margin:12px 0}.ask{display:grid;place-items:center;min-height:60px;border:2px solid var(--link);border-radius:10px;font-weight:700;text-decoration:none}
 </style></head><body>
 <header><div class="w"><h1>英文海報發表練習</h1><p>聽示範、錄自己的聲音，再對照播放。</p><div id="ttl"></div></div></header>
-<main class="w" id="m"><p id="load" style="padding:30px 0">載入中，請稍候…</p></main>
+<main class="w" id="m"><p id="load" style="padding:30px 0">載入中，請稍候…</p>
+<form id="f" hidden><label for="u">帳號</label><input id="u" name="username" inputmode="numeric" autocomplete="username" autocapitalize="none" required><label for="p">密碼</label><input id="p" name="password" type="password" inputmode="numeric" autocomplete="current-password" required><label class="c"><input id="sp" type="checkbox">顯示密碼</label><label class="c"><input id="keep" type="checkbox" checked>記住這支手機</label><button class="b go" id="in">登入</button><p id="msg" role="alert"></p><p><b>不知道密碼？</b></p><a class="ask" href="mailto:godlovesyou127888@gmail.com?subject=%E8%AB%8B%E5%95%8F%E6%B5%B7%E5%A0%B1%E7%B7%B4%E7%BF%92%E7%B6%B2%E7%AB%99%E7%9A%84%E5%AF%86%E7%A2%BC">按這裡問 Gary 教練</a></form></main>
 <nav id="nav" hidden><div role="tablist"></div></nav><div id="err" role="alert" hidden></div>
 <script>{
-const $=i=>document.getElementById(i),E=new TextEncoder(),KEY='poster-key',
+const $=i=>document.getElementById(i),E=new TextEncoder(),KEY='poster-key2',SALT='CqR9DOS3reGdcA7WRTHsfQ==',
 el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},
 get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const btn=(x,f,c='')=>{const b=el('button','b '+c,x);b.type='button';b.onclick=()=>f(b);return b};
 const say=(t,...bs)=>{const e=$('err');e.replaceChildren(el('div','',t),...bs,btn('關閉',()=>e.hidden=true));e.hidden=false};
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let key,D;const urls={},raw={};
-const un=async n=>{const r=await fetch(n+'.bin');if(!r.ok)throw Error('net');const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:E.encode(n)},key,b.slice(12))};
+const un=async n=>{const r=await fetch(n+'.bin?v=2');if(!r.ok)throw Error('net');const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:E.encode(n)},key,b.slice(12))};
 const model=id=>raw[id]??=un(id).catch(e=>{delete raw[id];throw e});
 const url=async id=>urls[id]??=URL.createObjectURL(new Blob([await model(id)],{type:'audio/mpeg'}));
 /* one shared player, unlocked on first tap so phones let it play after a download */
@@ -118,11 +120,14 @@ const show=k=>{if(R){say('請先停止錄音，再換頁。');return}stop();clea
   if(k==='talk'){const s=el('section','g'),d=el('dl');s.append(el('h2','','發表注意事項'));D.notes.forEach(([a,b])=>d.append(el('dt','',a),el('dd','',b)));s.append(d);m.append(s)}
   (async()=>{for(const g of G)for(const l of[...(g.q?[g.q]:[]),...g.lines]){if(get('poster-tab')!==k)return;await url(l.id).catch(()=>{})}})()}
  else mock(m);
- const f=el('footer');f.append('錄音只存在這支手機的瀏覽器裡，不會上傳。有問題請寫信給 Gary 教練：');const a=el('a','','godlovesyou127888@gmail.com');a.href='mailto:godlovesyou127888@gmail.com';f.append(a);m.append(f);scrollTo(0,0)};
+ const f=el('footer');f.append('錄音只存在這支手機的瀏覽器裡，不會上傳。有問題請寫信給 Gary 教練：');const a=el('a','','godlovesyou127888@gmail.com');a.href='mailto:godlovesyou127888@gmail.com';f.append(a);const o=el('div','bar');o.append(btn('登出',()=>{if(R)return;try{localStorage.removeItem(KEY)}catch{}location.reload()}));f.append(o);m.append(f);scrollTo(0,0)};
 const size=()=>document.documentElement.style.setProperty('--fs',get('poster-big')?'25px':'20px');
-(async()=>{size();const h=new URLSearchParams(location.hash.slice(1)).get('k'),k=h||get(KEY);const bad='這個網址不完整。請用 Gary 教練給您的完整網址打開。';if(!k){$('load').textContent=bad;return}
- try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);D=JSON.parse(new TextDecoder().decode(await un('d')))}catch(e){$('load').textContent=e.message==='net'||e instanceof TypeError?'連線有問題，請重新整理再試一次。':bad;return}
- set(KEY,k);if(!h)history.replaceState(null,'','#k='+k);await loadAll();
+const form=$('f');
+const enter=async rawKey=>{key=await crypto.subtle.importKey('raw',rawKey,'AES-GCM',false,['decrypt']);D=JSON.parse(new TextDecoder().decode(await un('d')));await loadAll();
  const t=el('details','t');t.append(el('summary','','論文題目與作者'));const e=el('p','',D.en);e.lang='en';t.append(e,el('p','',D.zh),el('p','',D.by));$('ttl').append(t);
- TABS.forEach(([k,n])=>{const b=el('button','',n);b.setAttribute('role','tab');b.onclick=()=>show(k);$('nav').firstChild.append(b)});$('nav').hidden=false;const s=get('poster-tab');show(TABS.some(x=>x[0]===s)?s:'intro')})();
+ TABS.forEach(([k,n])=>{const b=el('button','',n);b.setAttribute('role','tab');b.onclick=()=>show(k);$('nav').firstChild.append(b)});$('nav').hidden=false;const s=get('poster-tab');show(TABS.some(x=>x[0]===s)?s:'intro')};
+const why=e=>e.name==='OperationError'?'帳號或密碼不正確，請再試一次。':'連線有問題，請檢查網路再試一次。';
+$('sp').onchange=e=>$('p').type=e.target.checked?'text':'password';
+form.onsubmit=async e=>{e.preventDefault();$('in').disabled=true;$('msg').textContent='登入中，請稍候…';try{const c=x=>x.normalize('NFKC').replace(/\s/g,''),m=await crypto.subtle.importKey('raw',E.encode(c($('u').value).toLowerCase()+'\n'+c($('p').value)),'PBKDF2',false,['deriveBits']),k=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(SALT),c=>c.charCodeAt(0)),iterations:600000},m,256)),keep=$('keep').checked;await enter(k);if(keep)set(KEY,btoa(String.fromCharCode(...k)))}catch(x){$('msg').textContent=why(x);$('in').disabled=false}};
+(async()=>{size();if(location.hash)history.replaceState(null,'',location.pathname);const k=get(KEY);if(k)try{await enter(Uint8Array.from(atob(k),c=>c.charCodeAt(0)));return}catch(e){if(e.name==='OperationError')try{localStorage.removeItem(KEY)}catch{}else $('msg').textContent=why(e)}$('load').hidden=true;form.hidden=false})();
 }</script></body></html>
