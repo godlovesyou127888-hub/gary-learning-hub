@@ -33,4 +33,5 @@ function botFor(s,t){
 }
 function add(role,text){turns.push({role,text});$("chat").innerHTML=turns.map(x=>'<div class="phrase"><b>'+x.role+'</b><br>'+x.text+'</div>').join("");}
 $("start").onclick=()=>{turns=[];lastBot=openers[$("scene").value];add("AI Coach",lastBot)};$("send").onclick=()=>{const t=$("input").value.trim();if(!t)return;add("You",t);lastBot=botFor($("scene").value,t);add("AI Coach",lastBot);$("input").value="";let h=JSON.parse(localStorage.getItem("senior-ai-practice-history-v1")||"[]");h.unshift({date:new Date().toISOString(),scene:$("scene").value,turns:turns.length});localStorage.setItem("senior-ai-practice-history-v1",JSON.stringify(h.slice(0,20)));show()};$("listen").onclick=()=>{if(!lastBot)return;const u=new SpeechSynthesisUtterance(lastBot);u.lang="en-US";u.rate=.6;speechSynthesis.cancel();speechSynthesis.speak(u)};function show(){const h=JSON.parse(localStorage.getItem("senior-ai-practice-history-v1")||"[]");$("history").innerHTML=h.length?h.map(x=>'<p>'+new Date(x.date).toLocaleString()+'｜'+x.scene+'｜'+x.turns+' turns</p>').join(""):"尚無紀錄。"}show();
-</script></main></body></html>
+</script></main><script src="/assets/line-friend.js" defer></script>
+</body></html>

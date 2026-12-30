@@ -14,4 +14,5 @@ const keys=[
 ];const $=x=>document.getElementById(x);let snapshot=[];
 function load(){snapshot=keys.map(([name,key])=>{let rows=[];try{rows=JSON.parse(localStorage.getItem(key)||"[]")}catch{}return{name,key,count:rows.length,latest:rows[0]||null,rows}});$("summary").innerHTML=snapshot.map(x=>'<div><b>'+x.count+'</b>'+x.name+'</div>').join("");const acts=snapshot.flatMap(x=>x.rows.map(r=>({...r,site:x.name}))).sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,30);$("activity").innerHTML=acts.length?acts.map(a=>'<p>'+new Date(a.date).toLocaleString()+'｜'+a.site+'｜'+JSON.stringify(a).replace(/[{}"]/g," ")+'</p>').join(""):"此瀏覽器尚無可讀取的學習紀錄。"}
 $("refresh").onclick=load;$("download").onclick=()=>{const b=new Blob([JSON.stringify(snapshot,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="senior-teacher-dashboard.json";a.click();URL.revokeObjectURL(u)};load();
-</script></main></body></html>
+</script></main><script src="/assets/line-friend.js" defer></script>
+</body></html>

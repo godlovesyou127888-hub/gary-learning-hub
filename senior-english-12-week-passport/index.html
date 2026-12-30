@@ -13,4 +13,5 @@ const goals=["打招呼與自我介紹","每日5字","每日一句","旅遊生�
 function render(){ $("weeks").innerHTML=goals.map((g,i)=>'<div class="phrase"><label><input type=checkbox '+(state.done.includes(i)?'checked':'')+' onchange="toggle('+i+',this.checked)"> <b>Week '+(i+1)+'</b>｜'+g+'</label></div>').join("")}
 window.toggle=(i,v)=>{state.done=state.done.filter(x=>x!==i);if(v)state.done.push(i);localStorage.setItem("senior-passport-v1",JSON.stringify(state))};
 $("save").onclick=()=>{state.notes[new Date().toISOString().slice(0,10)]={best:$("best").value,next:$("next").value};localStorage.setItem("senior-passport-v1",JSON.stringify(state));alert("已保存本週反思。")};$("download").onclick=()=>{const b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="senior-english-12-week-passport.json";a.click();URL.revokeObjectURL(u)};render();
-</script></main></body></html>
+</script></main><script src="/assets/line-friend.js" defer></script>
+</body></html>

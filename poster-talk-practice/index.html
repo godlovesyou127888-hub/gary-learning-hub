@@ -130,4 +130,5 @@ const why=e=>e.name==='OperationError'?'帳號或密碼不正確，請再試一�
 $('sp').onchange=e=>$('p').type=e.target.checked?'text':'password';
 form.onsubmit=async e=>{e.preventDefault();$('in').disabled=true;$('msg').textContent='登入中，請稍候…';try{const c=x=>x.normalize('NFKC').replace(/\s/g,''),m=await crypto.subtle.importKey('raw',E.encode(c($('u').value).toLowerCase()+'\n'+c($('p').value)),'PBKDF2',false,['deriveBits']),k=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(SALT),c=>c.charCodeAt(0)),iterations:600000},m,256)),keep=$('keep').checked;await enter(k);if(keep)set(KEY,btoa(String.fromCharCode(...k)))}catch(x){$('msg').textContent=why(x);$('in').disabled=false}};
 (async()=>{size();if(location.hash)history.replaceState(null,'',location.pathname);const k=get(KEY);if(k)try{await enter(Uint8Array.from(atob(k),c=>c.charCodeAt(0)));return}catch(e){if(e.name==='OperationError')try{localStorage.removeItem(KEY)}catch{}else $('msg').textContent=why(e)}$('load').hidden=true;form.hidden=false})();
-}</script></body></html>
+}</script><script src="/assets/line-friend.js" defer></script>
+</body></html>

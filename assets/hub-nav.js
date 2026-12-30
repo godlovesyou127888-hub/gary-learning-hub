@@ -27,4 +27,6 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+  // 每個網站底部的 LINE 加好友按鈕
+  var line = document.createElement("script"); line.src = "/assets/line-friend.js"; document.head.appendChild(line);
 })();

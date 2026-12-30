@@ -31,4 +31,5 @@ $('f').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('msg').text
  catch(x){$('msg').textContent=why(x);$('go').disabled=false}};
 let s='';try{s=localStorage.getItem(ID)||''}catch{}
 if(s)enter(un(s)).catch(x=>{if(x.name==='OperationError')store('');$('msg').textContent=x.name==='OperationError'?'密碼已更新，請重新登入。':why(x)});
-}</script></body></html>
+}</script><script src="/assets/line-friend.js" defer></script>
+</body></html>

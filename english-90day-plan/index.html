@@ -123,4 +123,5 @@ function downloadPlanCSV(){
  const csv="\uFEFF"+headers.map(esc).join(",")+"\n"+values.map(esc).join(",");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="gary_90day_plan_"+(d.student_name||"student")+".csv";a.click();URL.revokeObjectURL(a.href);
 }
-</script></body></html>
+</script><script src="/assets/line-friend.js" defer></script>
+</body></html>

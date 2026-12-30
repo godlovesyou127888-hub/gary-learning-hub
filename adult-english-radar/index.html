@@ -83,4 +83,5 @@ function prepareDelivery26(){
  return true;
 }
 function downloadCSV(){const r=collect();if(!r){alert("請完成全部 20 題。");return}const h=["timestamp",...qs.map(x=>x[0]),...r.s.map(x=>x.k+"_mean")];const v=[new Date().toISOString(),...r.raw,...r.s.map(x=>x.mean)];const csv="\uFEFF"+h.join(",")+"\n"+v.join(",");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="gary_adult_english_radar.csv";a.click()}
-</script></body></html>
+</script><script src="/assets/line-friend.js" defer></script>
+</body></html>

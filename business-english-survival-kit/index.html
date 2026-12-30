@@ -60,4 +60,5 @@ function grade(){
 }
 function prep(){if(!last)return false;sendName.value=studentName.value.trim();sendEmail.value=studentEmail.value.trim();sendScore.value=last.total+"/15";sendWeakness.value=last.weakest;sendAreas.value=last.ranked.map(x=>x.a+":"+x.score+"/"+x.total).join(" | ");sendTime.value=new Date().toISOString();return true}
 function downloadCSV(){if(!last){alert("請先完成診斷。");return}const rows=[["area","score","total","percent"],...last.ranked.map(x=>[x.a,x.score,x.total,x.pct])],esc=v=>'"'+String(v).replaceAll('"','""')+'"';const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.map(esc).join(",")).join("\n")],{type:"text/csv;charset=utf-8"}));a.download="business_english_survival_kit.csv";a.click()}
-</script></body></html>
+</script><script src="/assets/line-friend.js" defer></script>
+</body></html>

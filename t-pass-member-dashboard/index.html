@@ -100,5 +100,6 @@ $("codeForm").addEventListener("submit", e => { e.preventDefault(); code = $("co
 $("logout").addEventListener("click", () => { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch {} code = null; $("dash").classList.add("hidden"); $("login").classList.remove("hidden"); });
 load();
 </script>
+<script src="/assets/line-friend.js" defer></script>
 </body>
 </html>

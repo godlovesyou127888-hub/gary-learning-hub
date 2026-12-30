@@ -178,4 +178,5 @@ const id='G7-CONTACT-'+Date.now()+'-'+Math.random().toString(36).slice(2,8).toUp
 const post=document.createElement('form');post.method='POST';post.action='https://formsubmit.co/43c5627bc898e872509ffd1b6aa8d728';post.target='_blank';post.style.display='none';for(const [key,value] of Object.entries({name,email,message,submission_id:id,source_page:payload.source_page,_subject:'[國一英語練習站 聯絡站長] '+id,_template:'table',_captcha:'false'})){const input=document.createElement('input');input.type='hidden';input.name=key;input.value=value;post.appendChild(input);}document.body.appendChild(post);
 try{post.submit();status.textContent='已送出寄信請求，請在新分頁核對寄送結果。若未開啟新分頁，請允許彈出視窗後再試。 / Request submitted. Check the delivery result in the new tab. If no tab opens, allow pop-ups and try again. 編號 / ID: '+id;fresh.hidden=false;}catch{status.textContent='寄送未完成，內容仍保留。 / Sending did not complete; your message is preserved.';send.disabled=false;}
 finally{busy=false;setTimeout(()=>post.remove(),5000);}};
-})();</script></body></html>
+})();</script><script src="/assets/line-friend.js" defer></script>
+</body></html>

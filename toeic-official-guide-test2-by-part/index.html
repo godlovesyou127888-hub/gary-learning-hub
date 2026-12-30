@@ -318,5 +318,6 @@ drawParts();drawMap();
 fetch(SRC+'data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;drawResume()}).catch(()=>{$('#msg').textContent='題庫載入失敗，請重新整理頁面。'});
 }
 </script>
+<script src="/assets/line-friend.js" defer></script>
 </body>
 </html>

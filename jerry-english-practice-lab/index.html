@@ -29,4 +29,5 @@ function snap(){return{site:"Jerry English Lab｜國三 U3–U4",version:"V2",da
 $("download").onclick=()=>{const b=new Blob([JSON.stringify(snap(),null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="jerry-u3-u4-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $("print").onclick=()=>window.print();
 $("coach").onclick=()=>{const d=snap(),detail=d.answers.map(x=>"Q"+x.number+"｜"+x.status+"\n題目："+x.question+"\nJerry答案："+x.chosen+"\n正確答案："+x.answer+"\n文法點："+x.type+"\n\n"+x.teaching_detail).join("\n\n====================\n\n");const body="Jerry English Lab｜國三 U3–U4\n姓名："+d.student+"\n模式："+d.mode+"\n分數："+d.score+"/"+d.total+"\n正確："+d.answers.filter(x=>x.correct).length+"｜錯誤："+d.answers.filter(x=>!x.correct).length+"\n\n【逐題完整紀錄】\n"+detail+"\n\n請 Gary 教練協助判讀下一輪複習重點。";window.open("https://mail.google.com/mail/?view=cm&fs=1&to=godlovesyou127888@gmail.com&su="+encodeURIComponent("Jerry English Lab U3-U4｜"+d.score+"/"+d.total)+"&body="+encodeURIComponent(body),"_blank","noopener,noreferrer");$("deliveryStatus").textContent="已建立完整逐題 Gmail 草稿，請確認後寄出。"};showHistory();
-</script></body></html>
+</script><script src="/assets/line-friend.js" defer></script>
+</body></html>

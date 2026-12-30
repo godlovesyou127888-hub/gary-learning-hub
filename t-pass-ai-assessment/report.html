@@ -37,5 +37,6 @@ else fetch(`${T.API}/api/tpass-assessment/reports/${encodeURIComponent(id)}?k=${
     document.getElementById("printBtn").classList.remove("hidden");
   }).catch(() => { out.innerHTML = `<div class="card"><h2>找不到這份報告</h2><p class="note">連結可能不完整，或伺服器正在啟動。請 30 秒後重新整理；仍不行請寫信給 Gary 教練。</p></div>`; });
 </script>
+<script src="/assets/line-friend.js" defer></script>
 </body>
 </html>

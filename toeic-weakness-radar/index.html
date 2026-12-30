@@ -253,4 +253,5 @@ function startWeaknessAppsScriptPilot(){
 function downloadCSV(){const r=collect();if(r&&r.incomplete!=null){focusWeaknessQuestion(r.incomplete,"Q"+(r.incomplete+1)+" 尚未作答。");return}const h=["timestamp","name","email","current_score","target_score",...Q.map(x=>x[0]),...r.scores.map(x=>x.k+"_mean")];const v=[new Date().toISOString(),studentName.value,studentEmail.value,currentScore.value,targetScore.value,...r.raw,...r.scores.map(x=>x.mean)];const esc=x=>'"'+String(x??"").replaceAll('"','""')+'"';const csv="\uFEFF"+h.map(esc).join(",")+"\n"+v.map(esc).join(",");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="toeic_weakness_radar.csv";a.click()}
 </script>
 <script src="/assets/toeic-return.js?v=20261101"></script>
+<script src="/assets/line-friend.js" defer></script>
 </body></html>
